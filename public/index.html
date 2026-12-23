@@ -532,13 +532,25 @@ app.addEventListener("change",e=>{if(halfDate(e.target))return;
   const k=e.target.dataset.dr;if(!k)return;if(k==="from")dfrom=e.target.value;else dto=e.target.value;e.target.blur();render()
 });const su=i=>/^https?:\/\//.test(i)?i:"/api/blob/"+i;
 const imgs=t=>(t.images||[]).map(i=>`<img class="th" src="${esc(su(i))}" data-act="img" data-src="${esc(su(i))}" alt="attachment">`).join("");
+// Makes a large screenshot smaller before upload. Text stays readable. GIFs are left as they are.
+async function shrink(f){
+  if(f.type==="image/gif"||f.size<150*1024)return f;
+  try{
+    const b=await createImageBitmap(f),k=Math.min(1,1920/Math.max(b.width,b.height)),c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));
+    const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(b,0,0,c.width,c.height);b.close();
+    const s=await new Promise(r=>c.toBlob(r,"image/webp",.85));
+    return s&&s.type==="image/webp"&&s.size<f.size?new File([s],f.name,{type:s.type}):f;
+  }catch(e){return f}
+}
 async function upFiles(inp){
-  const files=[...((inp&&inp.files)||[])],ids=[];
+  let files=[...((inp&&inp.files)||[])],ids=[];
   if(files.length>3)throw new Error("Choose no more than 3 images.");
   for(const f of files){
     if(!["image/png","image/jpeg","image/gif","image/webp"].includes(f.type))throw new Error(f.name+" is not a PNG, JPG, GIF or WEBP image.");
-    if(f.size>4*1024*1024)throw new Error(f.name+" is larger than 4 MB.");
   }
+  files=await Promise.all(files.map(shrink));
+  for(const f of files)if(f.size>4*1024*1024)throw new Error(f.name+" is larger than 4 MB.");
   for(const f of files){
     const r=await fetch("/api/upload",{method:"POST",headers:{"Content-Type":f.type},body:f,credentials:"same-origin"});
     const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Upload failed");ids.push(j.id);
@@ -1536,10 +1548,10 @@ async function api(method,url,body){
 }
 const COLS=["users","projects","updates","tasks","meetings","bugs"];
 const subs={},lastSig={},turn={};
-async function sync(c){
+async function sync(c,load=()=>api("GET","/api/c/"+c)){
   const n=turn[c]=(turn[c]||0)+1;
   try{
-    const rows=await api("GET","/api/c/"+c);if(n!==turn[c]||!me)return;   // a newer request or a sign-out replaced this one
+    const rows=await load();if(n!==turn[c]||!me)return;   // a newer request or a sign-out replaced this one
     const arr=rows.map(r=>({id:r.id,...r.data}));
     const sig=JSON.stringify(arr);
     if(sig===lastSig[c])return;
@@ -1566,7 +1578,7 @@ function makeDb(){
       };
     },
     reset(){for(const k in lastSig)delete lastSig[k];for(const k in turn)turn[k]++},
-    refresh:()=>Promise.all(COLS.map(sync))
+    refresh:()=>{const all=api("GET","/api/all");return Promise.all(COLS.map(c=>sync(c,()=>all.then(x=>x[c]))))}
   };
 }
 (async()=>{
@@ -1577,7 +1589,9 @@ function makeDb(){
   db.collection("tasks").onSnapshot(s=>{tasks=s.docs.map(d=>({id:d.id,...d.data()}));render()});
   db.collection("meetings").onSnapshot(s=>{meetings=s.docs.map(d=>({id:d.id,...d.data()}));render()});
   db.collection("bugs").onSnapshot(s=>{bugs=s.docs.map(d=>({id:d.id,...d.data()}));render()});
-  setInterval(()=>{if(!document.hidden&&me)db.refresh()},5000);
+  // Every 15 seconds while the page is in view, and at once when the person comes back to it.
+  let last=0;const poll=()=>{if(!document.hidden&&me&&Date.now()-last>4000){last=Date.now();db.refresh()}};
+  setInterval(poll,15000);document.addEventListener("visibilitychange",poll);
   try{const u=await api("GET","/api/me");me={id:u.id,name:u.name};isAdmin=u.role==="admin";tab=isAdmin?"today":"mytasks";await db.refresh()}catch(e){if(e.status!==401)loginMsg="The app could not load. "+e.message}
   render();
 })();
