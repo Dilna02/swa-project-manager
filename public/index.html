@@ -137,9 +137,6 @@ table.slim{min-width:0}
 .nw{white-space:nowrap}.txt{min-width:200px;overflow-wrap:anywhere}
 td select,td input[type=date]{width:auto;min-width:112px}.pt input[type=date]{width:140px;padding:6px 8px;font-size:13px}.pt select{padding:6px 8px;font-size:13px;max-width:160px}
 .sub{margin-top:8px}.pt button.pn{display:block;min-height:0;font-size:14px;min-width:130px}
-.dates input{display:block}
-.dates label+label,.dates .mu{margin-top:8px}
-.picks{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:8px}
 .cell-actions{display:flex;gap:8px;align-items:center}
 .reason{width:100%;max-width:340px;margin-top:8px}
 .clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -207,14 +204,14 @@ button.lnk{border:0;background:transparent;padding:0;min-height:0;color:var(--ac
 .shots{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}.shots>div{display:flex;flex-direction:column;align-items:center;gap:6px}
 .lb{z-index:95}#toast{z-index:100!important}
 .dcards{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.stack td[data-l=Project]{min-width:130px}.stack td[data-l=Developer],.pt td:nth-child(3){white-space:nowrap}
+.stack td[data-l=Project]{min-width:130px}.stack td[data-l=Developer]{white-space:nowrap}
 @media (min-width:761px) and (max-width:1700px){   /* laptops: tighter tables, so nothing is cut off */
   .side{flex-basis:204px}
   .main{padding:0 20px 24px}.topbar{margin:0 -20px 20px;padding:12px 20px}
   .pt td,.pt th,.stack td,.stack th{padding-left:8px;padding-right:8px}
   .pt .txt,.stack .txt{min-width:130px}.pt button.pn,.stack td[data-l=Project]{min-width:96px}
-  .pt td:nth-child(3),.stack td[data-l=Developer]{white-space:normal}
-  .pt .cell-actions,.stack .cell-actions{flex-direction:column;align-items:stretch}
+  .stack td[data-l=Developer]{white-space:normal}
+  .stack:not(.pt) .cell-actions{flex-direction:column;align-items:stretch}
   .pt select{max-width:136px}.pt input[type=date]{width:128px}.pt button.ic{padding:0 5px}
   .stack td select{min-width:96px}.stack td input[data-t=note]{width:130px}
 }
@@ -244,6 +241,31 @@ button.lnk{border:0;background:transparent;padding:0;min-height:0;color:var(--ac
   .stack td select,.stack td input{flex:1;max-width:220px}.stack td .reason{max-width:none}
   .stack .cell-actions{width:100%}.stack .cell-actions button{flex:1;min-height:36px}
 }
+/* projects list: one line per project */
+.tabrow{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--bd);margin-bottom:16px}
+.tabrow .tabs{flex:1;min-width:0;border:0;margin:0}.tabrow>button{flex:none;margin-bottom:8px}
+.pt td{vertical-align:middle;padding-top:10px;padding-bottom:10px}
+.pt button.pn{min-width:0;font-weight:600}
+.pt .pname{min-width:170px}.pt td[data-l=Developer]{min-width:110px}
+.pt .tsk{width:26%;max-width:0}.pt .pwhy{width:20%}
+.pt .pwhy .clip{-webkit-line-clamp:2;font-weight:400;font-size:13px;line-height:1.4}
+.ot{display:flex;align-items:center;gap:10px;min-width:0}
+.num{flex:none;min-width:24px;text-align:center;padding:2px 7px;border-radius:12px;background:var(--warn);font-size:12px;font-weight:600}
+.one{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt .cell-actions{justify-content:flex-end}
+@media (hover:hover) and (min-width:761px){.pt .ord button.ic{opacity:0}.pt tr:hover .ord button.ic,.pt .ord button.ic:focus-visible{opacity:1}}
+@media (min-width:761px) and (max-width:1500px){
+  .pt .pname{min-width:112px}.pt td[data-l=Developer]{min-width:0}.pt select{max-width:140px}
+  .pt td[data-l=Date] .fl{display:block;width:fit-content;margin-top:4px}
+  .pt .ord{position:relative}.pt .ord button.ic{position:absolute;left:30px;top:calc(50% - 27px);z-index:1}.pt .ord button.ic+button.ic{top:calc(50% + 1px)}
+  .pt .pname,.pt th:nth-child(2){padding-left:24px}
+  .pt .tsk{min-width:190px}.pt .pwhy{min-width:130px}
+}
+@media (max-width:760px){
+  .tabrow{flex-wrap:wrap;gap:12px;border:0}.tabrow .tabs{flex:1 1 100%;border-bottom:1px solid var(--bd)}.tabrow>button{width:100%;margin:0}
+  .stack.pt .ord{display:none}.stack.pt td{width:auto;max-width:none;min-width:0;padding:6px 0;background:none}
+  .stack.pt .pname{font-size:16px}.stack.pt td.pwhy{align-items:flex-start}.stack.pt td.pwhy .clip,.stack.pt .ot{flex:1;text-align:left}
+}
 </style></head><body><div id="printArea"></div>
 <div id="app">Loading…</div>
 <script>
@@ -252,7 +274,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const today=()=>iso(new Date());
 const ST=["Not Started","In Development","Ready for QA","QA In Progress","Bug Fixing","Blocked / On Hold","Released"];
-let db,me=null,isAdmin=false,projects=[],updates=[],users=[],tasks=[],meetings=[],bugs=[],bf={p:"",q:"active",d:"",pr:"",l:""},tf={p:"",d:""},tsub="all",tab="",assigning=null,pending=false,loginMsg="",loginName="",note="",selectedProjectId=null,bugId=null,expandedMeetingId=null,createDrawerKind="",createDrawerProjectId=null,globalSearch="";
+let db,me=null,isAdmin=false,projects=[],updates=[],users=[],tasks=[],meetings=[],bugs=[],bf={p:"",q:"active",d:"",pr:"",l:""},tf={p:"",d:""},tsub="all",tab="",pending=false,loginMsg="",loginName="",note="",selectedProjectId=null,bugId=null,expandedMeetingId=null,createDrawerKind="",createDrawerProjectId=null,globalSearch="";
 const byOrder=(a,b)=>(a.order??1e9)-(b.order??1e9)||a.name.localeCompare(b.name);
 const devs=()=>users.filter(u=>u.role==="developer");
 function nm(id){if(!id)return"Not assigned";const u=users.find(x=>x.id===id);return u?u.name:"Removed user"}
@@ -278,7 +300,7 @@ window.alert=toast;
 const blur=()=>{const a=document.activeElement;if(a&&a.blur)a.blur()};
 function clearState(){
   projects=[];updates=[];users=[];tasks=[];meetings=[];bugs=[];bf={p:"",q:"active",d:"",pr:"",l:""};tf={p:"",d:""};tsub="all";df="all";dfrom="";dto="";pf="";globalSearch="";
-  navOpen=false;assigning=delId=editId=editProjId=selectedProjectId=bugId=expandedMeetingId=createDrawerProjectId=null;createDrawerKind="";exportRows=[];db.reset();
+  navOpen=false;delId=editId=editProjId=selectedProjectId=bugId=expandedMeetingId=createDrawerProjectId=null;createDrawerKind="";exportRows=[];db.reset();
 }
 let delId=null,navOpen=false;
 const ICONS={today:"M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z",update:"M4 20h4L19 9l-4-4L4 16zM13 7l4 4",projects:"M3 6h6l2 2h10v11H3z",mine:"M3 6h6l2 2h10v11H3z",
@@ -414,41 +436,32 @@ function vToday(){
   return`<div class="mu" style="margin-bottom:8px">${nu} assigned project(s) have no update today.</div><div class="scroll"><table><tr><th>Project</th><th>Developer</th><th>Status</th><th>Committed</th><th>Flag</th><th>Updated today</th><th>Latest update</th></tr>${rows||'<tr><td colspan="7">No projects yet.</td></tr>'}</table></div>`;
 }
 function pOpen(p){return tasks.filter(t=>t.projectId===p.id&&t.status!=="Done").sort(tcmp)}
-function lines(arr,n){
-  const top=arr.slice(0,n).map(x=>`<div class="ln">${x}</div>`).join("");
-  const rest=arr.slice(n);
-  return top+(rest.length?`<details><summary>+${rest.length} more</summary>${rest.map(x=>`<div class="ln">${x}</div>`).join("")}</details>`:"");
-}
 function pWhy(p){
-  const u=lastUp(p.id),items=[];
-  pOpen(p).forEach(t=>{if(t.pendingReason)items.push(`<b>${esc(t.title)}</b>: ${esc(t.pendingReason)}`)});
-  if(u&&u.blocker)items.push(`Blocker: ${esc(u.blocker)}`);
-  if(u&&u.reason)items.push(`Delay: ${esc(u.reason)}`);
-  return items.length?lines(items,2):'<span class="mu">\u2014</span>';
+  const u=lastUp(p.id),items=pOpen(p).filter(t=>t.pendingReason).map(t=>t.pendingReason);
+  if(u&&u.blocker)items.push("Blocker: "+u.blocker);
+  if(u&&u.reason)items.push("Delay: "+u.reason);
+  return items.length?`<span class="clip" title="${esc(items.join("\n"))}">${esc(items[0])}</span>${items.length>1?`<span class="mu">+${items.length-1} more</span>`:""}`:'<span class="mu">\u2014</span>';
 }
 function pRem(p){
   const o=pOpen(p);
-  if(!o.length)return'<span class="mu">No open tasks</span>';
-  const items=o.map(t=>`${t.priority==="High"?'<span class="fl bad">HIGH</span> ':""}<span class="clip" title="${esc(t.title)}">${esc(t.title)}</span> <span class="mu">${esc(nm(t.assignee))}${t.due?" \u00b7 "+dt(t.due):""}</span>`);
-  return `<div class="mu">${o.length} open</div>`+lines(items,2);
+  if(!o.length)return'<span class="mu">None</span>';
+  return`<div class="ot" title="${esc(o.map(t=>t.title).join("\n"))}"><span class="num">${o.length}</span><span class="one">${esc(o[0].title)}</span></div>`;
 }
 function vProjects(){
   const sub=projects.slice().sort(byOrder).filter(p=>grp(p)===pgroup);
   const rows=sub.map(p=>`<tr data-row="${p.id}">
   <td class="ord"><span class="hd" draggable="true" data-drag="${p.id}" title="Drag to reorder">\u283f</span><button class="ic" data-act="up" data-id="${p.id}" title="Move up" aria-label="Move up">\u25b2</button><button class="ic" data-act="down" data-id="${p.id}" title="Move down" aria-label="Move down">\u25bc</button></td>
-  <td><button class="pn" data-act="openproj" data-id="${p.id}">${esc(p.name)}</button><select class="sub" data-f="group" data-id="${p.id}" aria-label="Group">${GROUPS.map(g=>`<option ${g===grp(p)?"selected":""}>${g}</option>`).join("")}</select></td>
-  <td><div>${esc(nm(p.assignee))}</div>${!p.assignee&&p.devLabel?`<div class="mu">Planned: ${esc(p.devLabel)}</div>`:""}<button class="btn-sm sub" data-act="assign" data-id="${p.id}">${p.assignee?"Change":"Assign"}</button>
-    ${assigning===p.id?`<div class="picks">${devs().map(d=>`<button class="btn-sm" data-act="pick" data-id="${p.id}" data-uid="${esc(d.id)}">${esc(d.name)}</button>`).join("")||'<div class="mu">Add developers in the Developers tab first.</div>'}${p.assignee?`<button class="btn-sm" data-act="pick" data-id="${p.id}" data-uid="">Unassign</button>`:""}<button class="btn-sm" data-act="assign" data-id="${p.id}">Cancel</button></div>`:""}</td>
-  <td><select data-f="status" data-id="${p.id}" aria-label="Status">${ST.map(s=>`<option ${s===stOf(p)?"selected":""}>${s}</option>`).join("")}</select><div class="sub">${fl(p)}</div></td>
-  <td class="dates"><label>Committed<input type="date" data-f="committed" data-id="${p.id}" value="${esc(p.committed)}"></label><label>Actual<input type="date" data-f="actual" data-id="${p.id}" value="${esc(p.actual)}"></label>
-    <div class="mu">Baseline: ${dt(p.baseline)}${(p.dateLog||[]).length?` \u00b7 changed ${p.dateLog.length}\u00d7`:""}</div></td>
-  <td class="txt">${pWhy(p)}</td>
-  <td class="txt">${pRem(p)}</td>
+  <td class="pname"><button class="pn" data-act="openproj" data-id="${p.id}">${esc(p.name)}</button></td>
+  <td data-l="Developer">${p.assignee?esc(nm(p.assignee)):`<span class="mu">${p.devLabel?"Planned: "+esc(p.devLabel):"Not assigned"}</span>`}</td>
+  <td data-l="Status"><select data-f="status" data-id="${p.id}" aria-label="Status">${ST.map(s=>`<option ${s===stOf(p)?"selected":""}>${s}</option>`).join("")}</select></td>
+  <td data-l="Date" class="nw">${stOf(p)==="Released"?(p.actual?dt(p.actual):dt(p.committed)):p.committed&&p.assignee?dt(p.committed)+" "+(flag(p)[1]==="ok"?"":fl(p)):fl(p)}</td>
+  <td data-l="Open tasks" class="tsk">${pRem(p)}</td>
+  <td data-l="Pending" class="pwhy">${pWhy(p)}</td>
   <td><div class="cell-actions"><button data-act="editproj" data-id="${p.id}" class="btn-sm">Edit</button>${delBtn("delproj",p.id)}</div></td></tr>`).join("");
   const tabs=`<div class="tabs">${GROUPS.map(g=>`<button data-act="ptab" data-k="${g}" class="${pgroup===g?"on":""}">${g} (${projects.filter(p=>grp(p)===g).length})</button>`).join("")}</div>`;
-  return editProjPanel() + tabs + `<div class="list-toolbar">${createTrigger("project","Create project")}</div>
-  <div class="scroll"><table class="pt"><tr><th></th><th>Project</th><th>Developer</th><th>Status</th><th>Dates</th><th>Why pending</th><th>Remaining tasks</th><th></th></tr>${rows||'<tr><td colspan="8" class="mu">No projects in this group yet. Choose Create project, or change a project\'s group.</td></tr>'}</table></div>
-  <div class="hint">Drag \u283f or use \u25b2 \u25bc to reorder. The order also applies to the Dashboard and Weekly summary. Baseline never changes; every committed-date change is counted.</div>`;
+  return editProjPanel() + `<div class="tabrow">${tabs}${createTrigger("project","Create project")}</div>
+  <div class="scroll"><table class="pt stack"><tr><th></th><th>Project</th><th>Developer</th><th>Status</th><th>Date</th><th>Open tasks</th><th>Why pending</th><th></th></tr>${rows||'<tr><td colspan="8" class="mu">No projects in this group yet. Choose Create project, or change a project\'s group.</td></tr>'}</table></div>
+  <div class="hint">Open a project to see all its tasks. Use Edit to change the developer, group or dates. Drag \u283f to reorder.</div>`;
 }
 function projectFileUrl(file){
   return /^https?:\/\//i.test(file.id||"")?file.id:"/api/project-files/"+encodeURIComponent(file.id||"");
@@ -471,7 +484,7 @@ function vProjectDetail(){
     ${p.credentials?`<h2>Credentials</h2><div class="project-text">${esc(p.credentials)}</div>`:""}
     <h2>Test cases</h2>${files.length?`<ul class="project-files">${files.map(f=>`<li><a href="${esc(projectFileUrl(f))}" target="_blank" rel="noopener noreferrer" download="${esc(f.name||"test-case")}">${esc(f.name||"Test case file")}</a>${f.size?` <span class="mu">(${Math.ceil(f.size/1024)} KB)</span>`:""}</li>`).join("")}</ul>`:'<div class="mu">No test-case files added.</div>'}
   </div>
-  <div class="card"><h2>Tasks</h2>${tasksForProject.length?`<div class="scroll"><table class="slim"><tr><th>Task</th><th>Developer</th><th>Status</th><th>Due</th></tr>${tasksForProject.map(t=>`<tr><td>${esc(t.title)}</td><td>${esc(nm(t.assignee))}</td><td>${esc(t.status||"To Do")}</td><td>${dt(t.due)}</td></tr>`).join("")}</table></div>`:'<div class="mu">No tasks added to this project yet.</div>'}</div>
+  <div class="card"><h2>Tasks</h2>${tasksForProject.length?`<div class="scroll"><table class="slim"><tr><th>Task</th><th>Developer</th><th>Status</th><th>Due</th><th>Why pending</th></tr>${tasksForProject.map(t=>`<tr><td>${esc(t.title)}</td><td>${esc(nm(t.assignee))}</td><td>${esc(t.status||"To Do")}</td><td class="nw">${dt(t.due)}</td><td>${t.status!=="Done"&&t.pendingReason?esc(t.pendingReason):"\u2014"}</td></tr>`).join("")}</table></div>`:'<div class="mu">No tasks added to this project yet.</div>'}</div>
   </div>`;
 }
 function vDevs(){
@@ -564,8 +577,12 @@ function editProjPanel(){
   const files=Array.isArray(p.testCases)?p.testCases:[];
   return`<div class="card" data-keep="proj:${p.id}" style="border-color:var(--ac)"><b>Edit project</b><div class="grid" style="margin-top:8px">
     <label>Project Name<input id="ep_name" value="${esc(p.name)}"></label>
+    <label>Group<select id="ep_group">${GROUPS.map(g=>`<option ${g===grp(p)?"selected":""}>${g}</option>`).join("")}</select></label>
+    <label>Developer<select id="ep_who"><option value="">Not assigned</option>${p.assignee&&!devs().some(d=>d.id===p.assignee)?`<option value="${esc(p.assignee)}" selected>${esc(nm(p.assignee))}</option>`:""}${devs().map(d=>`<option value="${esc(d.id)}" ${d.id===p.assignee?"selected":""}>${esc(d.name)}</option>`).join("")}</select></label>
     <label>Planned Developer (If unassigned)<input id="ep_dev" value="${esc(p.devLabel||"")}"></label>
     <label>Baseline Date<input id="ep_base" type="date" value="${esc(p.baseline||"")}"></label>
+    <label>Committed Date${(p.dateLog||[]).length?` (changed ${p.dateLog.length}\u00d7)`:""}<input id="ep_comm" type="date" value="${esc(p.committed||"")}"></label>
+    <label>Actual Date<input id="ep_act" type="date" value="${esc(p.actual||"")}"></label>
     <label>Project URL<input id="ep_url" type="url" value="${esc(p.projectUrl||"")}" placeholder="https://"></label>
   </div><div class="grid" style="margin-top:8px">
     <label>Overview / Summary<textarea id="ep_summary" rows="4">${esc(p.summary||"")}</textarea></label>
@@ -1326,7 +1343,7 @@ app.addEventListener("click",async e=>{
   else if(a==="logout"){try{await api("POST","/api/logout")}catch(x){}me=null;isAdmin=false;clearState();render()}
   else if(a==="navopen"){navOpen=true;render()}
   else if(a==="navclose"){navOpen=false;render()}
-  else if(a==="tab"){tab=b.dataset.k;navOpen=false;if(globalSearch)globalSearch="";bf={p:"",q:"active",d:"",pr:"",l:""};scrollTo(0,0);assigning=null;selectedProjectId=bugId=null;editProjId=null;createDrawerKind="";createDrawerProjectId=null;render()}
+  else if(a==="tab"){tab=b.dataset.k;navOpen=false;if(globalSearch)globalSearch="";bf={p:"",q:"active",d:"",pr:"",l:""};scrollTo(0,0);selectedProjectId=bugId=null;editProjId=null;createDrawerKind="";createDrawerProjectId=null;render()}
   else if(a==="delcancel"){delId=null;render()}
   else if(a==="createopen"){createDrawerKind=b.dataset.k;createDrawerProjectId=b.dataset.id||null;render()}
   else if(a==="createclose"){createDrawerKind="";createDrawerProjectId=null;render()}
@@ -1334,9 +1351,7 @@ app.addEventListener("click",async e=>{
   else if(a==="projectback"){selectedProjectId=null;editProjId=null;render()}
   else if(a==="meetingtoggle"){expandedMeetingId=expandedMeetingId===id?null:id;render()}
   else if(a==="up"||a==="down"){const list=projects.slice().sort(byOrder),sub=list.filter(p=>grp(p)===pgroup),i=sub.findIndex(p=>p.id===id),j=a==="up"?i-1:i+1;if(i<0||j<0||j>=sub.length)return;const x=list.indexOf(sub[i]),y=list.indexOf(sub[j]);[list[x],list[y]]=[list[y],list[x]];await saveOrder(list)}
-  else if(a==="ptab"){pgroup=b.dataset.k;assigning=null;render()}
-  else if(a==="assign"){assigning=assigning===id?null:id;render()}
-  else if(a==="pick"){await db.doc("projects/"+id).update({assignee:b.dataset.uid||null});assigning=null;render()}
+  else if(a==="ptab"){pgroup=b.dataset.k;render()}
   else if(a==="add"){
     const n=$("#np").value.trim(),d=$("#nd").value,url=$("#nurl").value.trim();
     if(!n){alert("Project name is required.");return}
@@ -1471,11 +1486,18 @@ app.addEventListener("click",async e=>{
     const n=$("#ep_name").value.trim(), dl=$("#ep_dev").value.trim(), bs=$("#ep_base").value,url=$("#ep_url").value.trim();
     if(!n){alert("Project name is required.");return;}
     if(!validProjectUrl(url)){alert("Enter a valid http or https project URL.");return}
+    if(["#ep_base","#ep_comm","#ep_act"].some(x=>halfDate($(x))||$(x).validity.badInput)){alert("Enter the full date, or clear it.");return}
+    // Only send these when they were changed here, so a change made elsewhere meanwhile is kept.
+    const more={},g=$("#ep_group"),w=$("#ep_who"),cm=$("#ep_comm"),ac=$("#ep_act");
+    if(!g.selectedOptions[0].defaultSelected)more.group=g.value;
+    if(w.value!==(([...w.options].find(o=>o.defaultSelected)||{}).value||""))more.assignee=w.value||null;
+    if(cm.value!==cm.defaultValue){more.committed=cm.value;more.dateLog=[...(p.dateLog||[]),{on:today(),from:p.committed||"",to:cm.value}]}
+    if(ac.value!==ac.defaultValue)more.actual=ac.value;
     const removed=new Set([...document.querySelectorAll("[data-remove-file]:checked")].map(x=>Number(x.dataset.removeFile)));
     const testCases=(Array.isArray(p.testCases)?p.testCases:[]).filter((_,i)=>!removed.has(i));
     if(testCases.length+$("#ep_files").files.length>10){alert("A project can have no more than 10 test-case files.");return}
     testCases.push(...await uploadProjectFiles($("#ep_files")));
-    await db.doc("projects/"+id).update({name:n,devLabel:dl,baseline:bs,projectUrl:url,summary:$("#ep_summary").value.trim(),documentation:$("#ep_documentation").value.trim(),credentials:$("#ep_credentials").value.trim(),testCases});
+    await db.doc("projects/"+id).update({name:n,devLabel:dl,baseline:bs,projectUrl:url,summary:$("#ep_summary").value.trim(),documentation:$("#ep_documentation").value.trim(),credentials:$("#ep_credentials").value.trim(),testCases,...more});
     editProjId=null; note="Project updated"; render();
   }
   else if(a==="adddev"){
@@ -1498,10 +1520,9 @@ app.addEventListener("click",async e=>{
   finally{delete b.dataset.busy}
 });
 app.addEventListener("change",async e=>{
-  const f=e.target.dataset.f,id=e.target.dataset.id;if(!f||!isAdmin||halfDate(e.target))return;const p=projects.find(x=>x.id===id),v=e.target.value;
+  const f=e.target.dataset.f,id=e.target.dataset.id;if(!f||!isAdmin||halfDate(e.target))return;const v=e.target.value;
   try{
-    if(f==="committed")await db.doc("projects/"+id).update({committed:v,dateLog:[...(p.dateLog||[]),{on:today(),from:p.committed||"",to:v}]});
-    else await db.doc("projects/"+id).update(f==="status"?{status:v,statusTs:Date.now()}:{[f]:v});
+    await db.doc("projects/"+id).update(f==="status"?{status:v,statusTs:Date.now()}:{[f]:v});
     if(e.target.tagName==="SELECT")e.target.blur();toast("Saved");render();
   }catch(err){alert(err.message||String(err));blur();render()}
 });
