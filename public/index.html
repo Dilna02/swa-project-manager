@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SWA Project Manager</title>
+<title>SWA QAHub</title>
 <style>
 :root{--bg:#f4f6f9;--cd:#fff;--tx:#1b1f24;--mu:#5f6b7a;--bd:#d5dbe3;--ac:#1f4e9c;--acx:#fff;--ok:#cfeed3;--bad:#ffd0d0;--warn:#E9EEF6;--blk:#E9E3F5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181d;--cd:#1e242b;--tx:#e8ecf1;--mu:#98a4b3;--bd:#33404d;--ac:#7fb0ff;--acx:#0d1722;--ok:#1f4a2b;--bad:#5a2323;--warn:#2B323C;--blk:#3A2F52;color-scheme:dark}}
@@ -292,7 +292,7 @@ function getTheme(){try{return localStorage.getItem(themeKey)||"auto"}catch(e){r
 function applyTheme(t){const r=document.documentElement;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t)}
 function themeLabel(){const t=getTheme();return t==="light"?"☀ Light":t==="dark"?"☾ Dark":"◐ Auto"}
 applyTheme(getTheme());
-function vLogin(){return`<div class="card" style="max-width:380px;margin:14vh auto 0"><h1>SWA Project Manager</h1>
+function vLogin(){return`<div class="card" style="max-width:380px;margin:14vh auto 0"><h1>SWA QAHub</h1>
 <div class="mu" style="margin:6px 0 12px">Sign in with the username and password given by your admin.</div>
 <label>Username<input id="lu" value="${esc(loginName)}" autocomplete="username" autocapitalize="none"></label>
 <label style="margin-top:8px">Password<input id="lp" type="password" autocomplete="current-password"></label>
@@ -316,7 +316,7 @@ function render(){
   
   document.body.classList.add("in");
   app.innerHTML=`<div class="shell ${navOpen?"nav-open":""}">
-  <aside class="side" id="side"><div class="brand"><span class="logo">SWA</span><span>Project Manager</span></div>
+  <aside class="side" id="side"><div class="brand"><span class="logo">SWA</span><span>QAHub</span></div>
     <nav aria-label="Main menu">${tabs.map(([k,l])=>`<button data-act="tab" data-k="${k}" class="${tab===k?"on":""}" ${tab===k?'aria-current="page"':""}>${icon(k)}<span>${l}</span></button>`).join("")}</nav>
     <div class="side-foot"><div><b>${esc(me.name)}</b><div class="mu">${isAdmin?"Admin":"Developer"}</div></div>
       <div class="row"><button class="btn-sm" data-act="theme" title="Switch light / dark">${themeLabel()}</button><button class="btn-sm" data-act="logout">Sign out</button></div></div></aside>

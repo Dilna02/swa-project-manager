@@ -1,4 +1,4 @@
-# SWA Project Manager: deploy to Vercel (public-safe)
+# SWA QAHub: deploy to Vercel (public-safe)
 
 This repository contains only code. Your project data never goes to GitHub. It is imported once into the database from your own computer.
 
