@@ -191,6 +191,7 @@ select.bst{background-color:var(--sc);color:#fff;border-color:transparent;font-w
 .bug{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}.bpane{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:20px}
 .bpane h3{font-size:13px;margin:22px 0 6px}.bprops{display:flex;flex-direction:column;gap:18px}.bprops h3{margin:0 0 6px}.bprops select{width:100%}
 .team{border:0;padding:0;margin:14px 0 6px;display:flex;flex-wrap:wrap;gap:8px 18px}.team legend{font-size:13px;color:var(--mu);padding:0;margin-bottom:6px}.team label{display:flex;flex-direction:row;align-items:center;gap:8px;margin:0}
+.pwbox{position:relative;margin-top:4px}.pwbox input{width:100%;padding-right:46px}.pwbox input::-ms-reveal{display:none}.pwbox button{position:absolute;right:3px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--mu);padding:0;width:38px;min-height:0;height:34px;display:grid;place-items:center}.pwbox .slash{display:none}.pwbox [aria-pressed=true] .slash{display:inline}
 .bprops fieldset{border:0;padding:0;margin:0}.bprops legend{font-size:13px;font-weight:700;padding:0;margin-bottom:6px}.bprops fieldset label{display:flex;flex-direction:row;align-items:center;gap:10px;padding:4px 0;margin:0}.bprops input[type=radio]{width:16px;height:16px;min-height:0;margin:0}.bprops .off{opacity:.4}
 .bmain h2{font-size:18px;margin:0;overflow-wrap:anywhere}.tlc{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--bd)}.tlc>div{min-width:0;flex:1}.tle{padding:10px 0;border-top:1px solid var(--bd);font-size:13px}
 .av{flex:0 0 32px;height:32px;border-radius:50%;background:var(--ac);color:var(--acx);display:grid;place-items:center;font-weight:700}
@@ -319,10 +320,17 @@ function getTheme(){try{return localStorage.getItem(themeKey)||"auto"}catch(e){r
 function applyTheme(t){const r=document.documentElement;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t)}
 function themeLabel(){const t=getTheme();return t==="light"?"☀ Light":t==="dark"?"☾ Dark":"◐ Auto"}
 applyTheme(getTheme());
+const EYE='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg>';
+app.addEventListener("click",e=>{
+  const b=e.target.closest("#pweye");if(!b)return;
+  const i=$("#lp"),show=i.type==="password",at=i.selectionStart;i.type=show?"text":"password";
+  b.setAttribute("aria-pressed",show);b.title=show?"Hide password":"Show password";b.setAttribute("aria-label",b.title);
+  i.focus();i.setSelectionRange(at,at);
+});
 function vLogin(){return`<div class="card" style="max-width:380px;margin:14vh auto 0"><h1>SWA QAHub</h1>
 <div class="mu" style="margin:6px 0 12px">Sign in with your email or username, and the password given by your admin.</div>
 <label>Email or username<input id="lu" value="${esc(loginName)}" autocomplete="username" autocapitalize="none"></label>
-<label style="margin-top:8px">Password<input id="lp" type="password" autocomplete="current-password"></label>
+<label for="lp" style="margin-top:8px">Password</label><div class="pwbox"><input id="lp" type="password" autocomplete="current-password"><button type="button" id="pweye" aria-label="Show password" title="Show password" aria-pressed="false">${EYE}</button></div>
 <div class="row" style="margin-top:16px;justify-content:space-between"><button class="pri" data-act="login">Sign in</button><button data-act="theme" title="Switch light / dark">${themeLabel()}</button></div>
 ${loginMsg?`<div class="msg-bad" role="alert">${esc(loginMsg)}</div>`:""}</div>`}
 async function doLogin(){
