@@ -19,7 +19,7 @@ You need accounts on GitHub, Vercel and Neon (all free to start), plus Node.js 2
 
 ## Step 3: Create image storage (Vercel Blob)
 
-1. In Vercel, click **Storage → Create → Blob**.
+1. In Vercel, click **Storage → Create → Blob** and choose **Private**. Files are shown only to people who are signed in.
 2. Connect it to your project once the project exists (Step 5).
 
 ## Step 4: Import your data (one time, on your computer)
