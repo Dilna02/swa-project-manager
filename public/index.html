@@ -315,8 +315,8 @@ function applyTheme(t){const r=document.documentElement;if(t==="auto")r.removeAt
 function themeLabel(){const t=getTheme();return t==="light"?"☀ Light":t==="dark"?"☾ Dark":"◐ Auto"}
 applyTheme(getTheme());
 function vLogin(){return`<div class="card" style="max-width:380px;margin:14vh auto 0"><h1>SWA QAHub</h1>
-<div class="mu" style="margin:6px 0 12px">Sign in with the username and password given by your admin.</div>
-<label>Username<input id="lu" value="${esc(loginName)}" autocomplete="username" autocapitalize="none"></label>
+<div class="mu" style="margin:6px 0 12px">Sign in with your email or username, and the password given by your admin.</div>
+<label>Email or username<input id="lu" value="${esc(loginName)}" autocomplete="username" autocapitalize="none"></label>
 <label style="margin-top:8px">Password<input id="lp" type="password" autocomplete="current-password"></label>
 <div class="row" style="margin-top:16px;justify-content:space-between"><button class="pri" data-act="login">Sign in</button><button data-act="theme" title="Switch light / dark">${themeLabel()}</button></div>
 ${loginMsg?`<div class="msg-bad" role="alert">${esc(loginMsg)}</div>`:""}</div>`}
@@ -488,10 +488,10 @@ function vProjectDetail(){
   </div>`;
 }
 function vDevs(){
-  const rows=devs().map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${esc(d.id)}</td><td>${d.noLogin?'<span class="fl warn">No password yet</span>':'<span class="fl ok">Can sign in</span>'}</td><td>${projects.filter(p=>p.assignee===d.id).map(p=>esc(p.name)).join(", ")||"—"}</td>
+  const rows=devs().map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${esc(d.id)}${d.email?`<div class="mu">${esc(d.email)}</div>`:""}</td><td>${d.noLogin?'<span class="fl warn">No password yet</span>':'<span class="fl ok">Can sign in</span>'}</td><td>${projects.filter(p=>p.assignee===d.id).map(p=>esc(p.name)).join(", ")||"—"}</td>
   <td><div class="cell-actions"><input type="text" id="rp_${esc(d.id)}" data-keep="rp:${esc(d.id)}" aria-label="New password for ${esc(d.name)}" autocomplete="off" placeholder="New password"><button class="btn-sm" data-act="reset" data-id="${esc(d.id)}">${d.noLogin?"Create login":"Reset"}</button>${editBtn("devedit",d.id)}${delBtn("remove",d.id,"Remove")}</div></td></tr>`).join("");
   return`<div class="list-toolbar">${createTrigger("developer","Create developer")}</div>
-  <div class="scroll"><table><tr><th>Name</th><th>Username</th><th>Login</th><th>Assigned projects</th><th>Actions</th></tr>${rows||'<tr><td colspan="5">No developers yet.</td></tr>'}</table></div>
+  <div class="scroll"><table><tr><th>Name</th><th>Username / email</th><th>Login</th><th>Assigned projects</th><th>Actions</th></tr>${rows||'<tr><td colspan="5">No developers yet.</td></tr>'}</table></div>
   <div class="hint">To let a developer sign in, type a password and choose Create login. Then send them the web address, their username and that password.</div>`;
 }
 const TS=["To Do","In Progress","Done"];
@@ -967,7 +967,7 @@ function createFormContent(){
   if(["bug","bugedit"].includes(createDrawerKind))return bugForm(createDrawerKind,cancel);
   if(createDrawerKind==="devedit"){
     const d=users.find(x=>x.id===eid);if(!d)return"";
-    return`<div class="card"><div class="grid"><label>Full name<input id="de_name" value="${esc(d.name)}"></label><label>Username (cannot be changed)<input value="${esc(d.id)}" disabled></label></div>
+    return`<div class="card"><div class="grid"><label>Full name<input id="de_name" value="${esc(d.name)}"></label><label>Email (can be used to sign in)<input id="de_email" type="email" value="${esc(d.email||"")}" autocapitalize="none" autocomplete="off"></label><label>Username (cannot be changed)<input value="${esc(d.id)}" disabled></label></div>
       <div class="row" style="margin-top:16px"><button class="pri" data-act="devsave" data-id="${esc(d.id)}">Save changes</button>${cancel}</div></div>`;
   }
   if(createDrawerKind==="meetingedit"){
@@ -1436,7 +1436,7 @@ app.addEventListener("click",async e=>{
   }
   else if(a==="devsave"){
     const name=$("#de_name").value.trim();if(!name){alert("Enter the developer’s name.");return}
-    await api("PATCH","/api/users/"+encodeURIComponent(id),{name});await sync("users");
+    await api("PATCH","/api/users/"+encodeURIComponent(id),{name,email:$("#de_email").value.trim()});await sync("users");
     note="Developer updated";createDrawerKind="";createDrawerProjectId=null;render();
   }
   else if(a==="meetingsave"){
