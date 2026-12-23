@@ -192,6 +192,7 @@ select.bst{background-color:var(--sc);color:#fff;border-color:transparent;font-w
 .bpane h3{font-size:13px;margin:22px 0 6px}.bprops{display:flex;flex-direction:column;gap:18px}.bprops h3{margin:0 0 6px}.bprops select{width:100%}
 .team{border:0;padding:0;margin:14px 0 6px;display:flex;flex-wrap:wrap;gap:8px 18px}.team legend{font-size:13px;color:var(--mu);padding:0;margin-bottom:6px}.team label{display:flex;flex-direction:row;align-items:center;gap:8px;margin:0}
 .pwbox{position:relative;margin-top:4px}.pwbox input{width:100%;padding-right:46px}.pwbox input::-ms-reveal{display:none}.pwbox button{position:absolute;right:3px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--mu);padding:0;width:38px;min-height:0;height:34px;display:grid;place-items:center}.pwbox .slash{display:none}.pwbox [aria-pressed=true] .slash{display:inline}
+.new{color:var(--ac)}
 .bprops fieldset{border:0;padding:0;margin:0}.bprops legend{font-size:13px;font-weight:700;padding:0;margin-bottom:6px}.bprops fieldset label{display:flex;flex-direction:row;align-items:center;gap:10px;padding:4px 0;margin:0}.bprops input[type=radio]{width:16px;height:16px;min-height:0;margin:0}.bprops .off{opacity:.4}
 .bmain h2{font-size:18px;margin:0;overflow-wrap:anywhere}.tlc{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--bd)}.tlc>div{min-width:0;flex:1}.tle{padding:10px 0;border-top:1px solid var(--bd);font-size:13px}
 .av{flex:0 0 32px;height:32px;border-radius:50%;background:var(--ac);color:var(--acx);display:grid;place-items:center;font-weight:700}
@@ -337,7 +338,7 @@ async function doLogin(){
   const u=$("#lu").value.trim(),pw=$("#lp").value;loginName=u;blur();
   if(!u||!pw){loginMsg="Enter your username and password.";pending=false;render();return}
   try{const r=await api("POST","/api/login",{username:u,password:pw});
-    me={id:r.id,name:r.name};isAdmin=r.role==="admin";tab=isAdmin?"today":"mytasks";loginMsg="";loginName="";pending=false;clearState();await db.refresh();render()}
+    me={id:r.id,name:r.name};isAdmin=r.role==="admin";tab=isAdmin?"today":"mytasks";loginMsg="";loginName="";pending=false;clearState();df=isAdmin?"all":"todo";await db.refresh();render()}
   catch(e){loginMsg=e.message;pending=false;render()}
 }
 function render(){
@@ -519,17 +520,18 @@ const opts=(arr,sel)=>arr.map(([v,l])=>`<option value="${esc(v)}" ${v===sel?"sel
 const PR=["High","Medium","Low"],prk=t=>{const i=PR.indexOf(t.priority);return i<0?1:i};
 const psel=t=>`<select data-t="priority" data-id="${t.id}" class="pr pr-${esc(t.priority||"Medium")}">${PR.map(s=>`<option ${s===(t.priority||"Medium")?"selected":""}>${s}</option>`).join("")}</select>`;
 const prs=t=>t.status!=="Done"?`<div><input class="reason" data-t="pendingReason" data-id="${t.id}" value="${esc(t.pendingReason)}" placeholder="Why is it pending?"></div>`:"";
-const tcmp=(a,b)=>(a.status==="Done")-(b.status==="Done")||prk(a)-prk(b)||String(a.due||"9").localeCompare(String(b.due||"9"));
+const tcmp=(a,b)=>(a.status==="Done")-(b.status==="Done")||prk(a)-prk(b)||String(a.due||"9").localeCompare(String(b.due||"9"))||String(b.createdOn||"").localeCompare(String(a.createdOn||""));   // newest first when the rest is equal
 let df="all",dfrom="",dto="",pf="";
 function dm(t,k){
   const T=today(),open=t.status!=="Done";
-  if(k==="today")return t.due===T;
+  // Today and This week: due then, or given then. Many tasks have no due date.
+  if(k==="today")return t.due===T||t.createdOn===T;
   if(k==="upcoming")return open&&!!t.due&&t.due>T;
   if(k==="overdue")return open&&!!t.due&&t.due<T;
   if(k==="todo")return t.status==="To Do"||t.status==="Pending";
   if(k==="nodate")return !t.due;
   if(k==="done")return t.status==="Done";
-  if(k==="week"){const n=new Date(),a=new Date(n);a.setDate(n.getDate()-((n.getDay()+6)%7));const b=new Date(a);b.setDate(a.getDate()+6);return !!t.due&&t.due>=iso(a)&&t.due<=iso(b)}
+  if(k==="week"){const n=new Date(),a=new Date(n);a.setDate(n.getDate()-((n.getDay()+6)%7));const b=new Date(a);b.setDate(a.getDate()+6);const inw=d=>!!d&&d>=iso(a)&&d<=iso(b);return inw(t.due)||inw(t.createdOn)}
   return true;
 }
 const dateOk=t=>dm(t,df)&&(!dfrom||(!!t.due&&t.due>=dfrom))&&(!dto||(!!t.due&&t.due<=dto))&&(!pf||(t.priority||"Medium")===pf);
@@ -539,6 +541,7 @@ function dfBar(list){
   <div class="row" style="margin-bottom:8px"><span class="mu">Priority:</span>${["","High","Medium","Low"].map(k=>`<button data-act="pf" data-k="${k}" class="${pf===k?"on":""}">${k||"All"} (${list.filter(t=>!k||(t.priority||"Medium")===k).length})</button>`).join("")}</div>
   <div class="row" style="margin-bottom:10px"><label style="display:inline">Due from <input type="date" data-dr="from" value="${esc(dfrom)}"></label><label style="display:inline">to <input type="date" data-dr="to" value="${esc(dto)}"></label><button data-act="dfclear">Clear filters</button></div>`;
 }
+const givenOn=t=>!t.createdOn?"":t.createdOn===today()?' · <b class="new">Today</b>':" · "+dt(t.createdOn);
 const halfDate=el=>el.type==="date"&&!!el.value&&el.value<"1990";   // the year is still being typed
 app.addEventListener("change",e=>{if(halfDate(e.target))return;
   const flt=e.target.dataset.filter;if(flt){if(flt==="df")df=e.target.value;else pf=e.target.value;e.target.blur();render();return}
@@ -762,7 +765,7 @@ function vReports() {
 }
 function vTasks(){
   const list=tasks.filter(t=>(!tf.p||t.projectId===tf.p)&&(!tf.d||t.assignee===tf.d)&&(tsub==="all"||(tsub==="dev")===(t.createdByRole==="developer"))).sort((a,b)=>porder(a.projectId)-porder(b.projectId)||tcmp(a,b));
-  const rows=list.filter(dateOk).map(t=>`<tr><td data-l="Project"><b>${esc(pname(t.projectId))}</b></td><td class="txt" data-l="Task"><div>${esc(t.title)}${odTag(t)}</div>${t.note?`<div class="mu">${esc(t.note)}</div>`:""}${imgs(t)}${prs(t)}</td><td data-l="Developer">${esc(nm(t.assignee))}<div class="mu">${t.createdByRole==="admin"?"Assigned by admin":"Added by developer"}</div></td><td data-l="Due"><input type="date" data-t="due" data-id="${t.id}" value="${esc(t.due)}"></td><td data-l="Priority">${psel(t)}</td><td data-l="Status">${tsel(t)}</td><td><div class="cell-actions"><button class="btn-sm" data-act="edit" data-id="${t.id}">Edit</button>${delBtn("deltask",t.id)}</div></td></tr>`).join("");
+  const rows=list.filter(dateOk).map(t=>`<tr><td data-l="Project"><b>${esc(pname(t.projectId))}</b></td><td class="txt" data-l="Task"><div>${esc(t.title)}${odTag(t)}</div>${t.note?`<div class="mu">${esc(t.note)}</div>`:""}${imgs(t)}${prs(t)}</td><td data-l="Developer">${esc(nm(t.assignee))}<div class="mu">${t.createdByRole==="admin"?"Assigned by admin":"Added by developer"}${givenOn(t)}</div></td><td data-l="Due"><input type="date" data-t="due" data-id="${t.id}" value="${esc(t.due)}"></td><td data-l="Priority">${psel(t)}</td><td data-l="Status">${tsel(t)}</td><td><div class="cell-actions"><button class="btn-sm" data-act="edit" data-id="${t.id}">Edit</button>${delBtn("deltask",t.id)}</div></td></tr>`).join("");
   const po=projects.slice().sort(byOrder).map(p=>[p.id,p.name]),dv=devs().map(d=>[d.id,d.name]);
 
   const C=[["all","All"],["today","Today"],["week","This week"],["upcoming","Upcoming"],["overdue","Overdue"],["todo","To Do"],["nodate","No due date"],["done","Done"]];
@@ -920,7 +923,7 @@ function vMeetings(){
 }
 function vMyTasks(){
   const list=tasks.filter(t=>t.assignee===me.id).sort(tcmp);
-  const rows=list.filter(dateOk).map(t=>`<tr><td data-l="Project"><b>${esc(pname(t.projectId))}</b></td><td class="txt" data-l="Task"><div>${esc(t.title)}${odTag(t)}</div><div class="mu">${t.createdByRole==="admin"?"Assigned by admin":"Added by you"}</div>${imgs(t)}${prs(t)}</td><td class="nw" data-l="Due">${dt(t.due)}</td><td data-l="Priority">${psel(t)}</td><td data-l="Status">${tsel(t)}</td><td data-l="Note"><input data-t="note" data-id="${t.id}" value="${esc(t.note)}" aria-label="Note" placeholder="Add a note"></td><td><div class="cell-actions"><button class="btn-sm" data-act="edit" data-id="${t.id}">Edit</button>${t.createdByRole==="developer"?delBtn("deltask",t.id):""}</div></td></tr>`).join("");
+  const rows=list.filter(dateOk).map(t=>`<tr><td data-l="Project"><b>${esc(pname(t.projectId))}</b></td><td class="txt" data-l="Task"><div>${esc(t.title)}${odTag(t)}</div><div class="mu">${t.createdByRole==="admin"?"Assigned by admin":"Added by you"}${givenOn(t)}</div>${imgs(t)}${prs(t)}</td><td class="nw" data-l="Due">${dt(t.due)}</td><td data-l="Priority">${psel(t)}</td><td data-l="Status">${tsel(t)}</td><td data-l="Note"><input data-t="note" data-id="${t.id}" value="${esc(t.note)}" aria-label="Note" placeholder="Add a note"></td><td><div class="cell-actions"><button class="btn-sm" data-act="edit" data-id="${t.id}">Edit</button>${t.createdByRole==="developer"?delBtn("deltask",t.id):""}</div></td></tr>`).join("");
   const cnt=f=>list.filter(f).length,late=cnt(isOd);
   const tile=(n,l,c="")=>`<div class="tile ${c}"><div class="tn">${n}</div><div class="tl">${l}</div></div>`;
   const tiles=`<div class="tiles">${tile(cnt(t=>t.status!=="Done"&&t.status!=="In Progress"),"To do")}${tile(cnt(t=>t.status==="In Progress"),"In progress")}${tile(late,"Overdue",late?"bad":"")}${tile(cnt(t=>t.status==="Done"),"Done","ok")}</div>`;
@@ -1613,7 +1616,7 @@ function makeDb(){
   // Every 15 seconds while the page is in view, and at once when the person comes back to it.
   let last=0;const poll=()=>{if(!document.hidden&&me&&Date.now()-last>4000){last=Date.now();db.refresh()}};
   setInterval(poll,15000);document.addEventListener("visibilitychange",poll);
-  try{const u=await api("GET","/api/me");me={id:u.id,name:u.name};isAdmin=u.role==="admin";tab=isAdmin?"today":"mytasks";await db.refresh()}catch(e){if(e.status!==401)loginMsg="The app could not load. "+e.message}
+  try{const u=await api("GET","/api/me");me={id:u.id,name:u.name};isAdmin=u.role==="admin";tab=isAdmin?"today":"mytasks";df=isAdmin?"all":"todo";await db.refresh()}catch(e){if(e.status!==401)loginMsg="The app could not load. "+e.message}
   render();
 })();
 </script></body></html>
