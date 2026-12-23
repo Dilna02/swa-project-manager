@@ -568,7 +568,7 @@ async function upFiles(inp){
   files=await Promise.all(files.map(shrink));
   for(const f of files)if(f.size>4*1024*1024)throw new Error(f.name+" is larger than 4 MB.");
   for(const f of files){
-    const r=await fetch("/api/upload",{method:"POST",headers:{"Content-Type":f.type},body:f,credentials:"same-origin"});
+    const r=await fetch("/api/upload",{method:"POST",headers:{...pageUser(),"Content-Type":f.type},body:f,credentials:"same-origin"});
     const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Upload failed");ids.push(j.id);
   }
   return ids;
@@ -586,7 +586,7 @@ async function uploadProjectFiles(inp){
     const ext=file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
     if(!PROJECT_FILE_EXTS.has(ext))throw new Error("Unsupported test-case file: "+file.name);
     if(file.size>4*1024*1024)throw new Error(file.name+" is larger than 4 MB.");
-    const r=await fetch("/api/project-files/upload",{method:"POST",headers:{"Content-Type":"application/octet-stream","X-File-Name":encodeURIComponent(file.name)},body:file,credentials:"same-origin"});
+    const r=await fetch("/api/project-files/upload",{method:"POST",headers:{...pageUser(),"Content-Type":"application/octet-stream","X-File-Name":encodeURIComponent(file.name)},body:file,credentials:"same-origin"});
     const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||`Test-case upload failed (${r.status}).`);
     uploaded.push(j.file);
   }
@@ -828,7 +828,7 @@ function bugTable(list,all,empty){
   return`<div class="scroll"><table class="stack bugs"><tr><th>ID</th>${all?"<th>Project</th>":""}<th>Summary</th><th>Assigned</th><th>Status</th><th>Priority</th><th>Created</th><th>Updated</th></tr>${rows||`<tr><td colspan="8">${empty}</td></tr>`}</table></div>`;
 }
 function vBugHome(){
-  if(!projects.length)return`<div class="card">No projects yet. Bugs are kept under a project, so ${isAdmin?"create a project first":"ask your admin to assign one to you"}.</div>`;
+  if(!projects.some(p=>isAdmin||worksOn(p)||bugs.some(b=>b.projectId===p.id)))return`<div class="card">No projects yet. Bugs are kept under a project, so ${isAdmin?"create a project first":"ask your admin to assign one to you"}.</div>`;
   const act=bugs.filter(bugOpen),urg=act.filter(bugUrgent),wk=Date.now()-7*864e5;
   const closed=bugs.filter(b=>!bugOpen(b)&&(b.history||[]).some(h=>h.ts>=wk&&["Closed","Won't Do"].includes(h.status))).length;
   const avg=act.length?since(act.reduce((t,b)=>t+b.createdTs,0)/act.length):"\u2014";
@@ -837,9 +837,10 @@ function vBugHome(){
     const n=f=>list.filter(f).length,u=n(bugUrgent),open=n(bugOpen),shut=list.length-open;
     return`<button class="pcard" data-act="bugproj" data-id="${esc(id)}"><span class="pc-top"><b>${esc(name)}</b><span class="count">${open}</span></span><span class="mu">${esc(sub)}</span>
       <span class="sb"><i class="d" style="width:${list.length?shut/list.length*100:0}%"></i></span><span class="mu">${u?`<b class="late">${u} urgent</b> \u00b7 `:""}${n(b=>b.status==="Ready for Testing")} to test \u00b7 ${shut} closed</span></button>`};
-  const openIn=p=>act.filter(b=>b.projectId===p.id).length,ps=projects.slice().sort((a,b)=>openIn(b)-openIn(a)||byOrder(a,b));
+  // A developer sees only projects given to them, or where a bug is theirs.
+  const openIn=p=>act.filter(b=>b.projectId===p.id).length,ps=projects.filter(p=>isAdmin||worksOn(p)||bugs.some(b=>b.projectId===p.id)).sort((a,b)=>openIn(b)-openIn(a)||byOrder(a,b));
   const mine=act.filter(b=>b.assignee===me.id).sort(bugSort),recent=act.slice().sort((a,b)=>b.updatedTs-a.updatedTs).slice(0,10);
-  return`<div class="tiles">${tile(act.length,"Active tickets",`in ${new Set(act.map(b=>b.projectId)).size} of ${projects.length} projects`)}${isAdmin?tile(act.filter(b=>!b.assignee).length,"Not assigned","need a developer"):tile(mine.length,"Assigned to me",mine.filter(b=>b.status==="In progress").length+" in progress")}
+  return`<div class="tiles">${tile(act.length,"Active tickets",`in ${new Set(act.map(b=>b.projectId)).size} of ${ps.length} projects`)}${isAdmin?tile(act.filter(b=>!b.assignee).length,"Not assigned","need a developer"):tile(mine.length,"Assigned to me",mine.filter(b=>b.status==="In progress").length+" in progress")}
     ${tile(urg.length,"Urgent",urg.filter(b=>b.priority==="Emergency").length+" emergency",urg.length?"bad":"")}${tile(act.filter(b=>b.status==="Ready for Testing").length,"Ready to test","waiting for a check")}${tile("+"+bugs.filter(b=>b.createdTs>=wk).length+" / "+closed,"Last 7 days","created / closed")}${tile(avg,"Average age","of active tickets")}</div>
   <h2 class="bh">Projects</h2><div class="pcards">${ps.map(p=>card(p.id,p.name,teamOf(p).length?(teamOf(p).length>1?"Developers: ":"Developer: ")+teamNm(p):p.taskOnly?grp(p):"No developer assigned",bugs.filter(b=>b.projectId===p.id))).join("")}${card("*","All projects","Every ticket in one list",bugs)}</div>
   <h2 class="bh">${isAdmin?"Recently updated tickets":"My assigned tickets"}</h2>${bugTable(isAdmin?recent:mine,true,isAdmin?"No active tickets.":"Nothing is assigned to you.")}`;
@@ -1563,9 +1564,13 @@ app.addEventListener("change",async e=>{
   }catch(err){alert(err.message||String(err));blur();render()}
 });
 
+const pageUser=()=>me?{"X-Page-User":encodeURIComponent(me.id)}:{};
+// Another tab signed in as someone else: start again as that person instead of mixing the two.
+function switched(j){if(j&&j.switched){me=null;clearState();location.reload()}}
 async function api(method,url,body){
-  const r=await fetch(url,{method,headers:body!==undefined?{"Content-Type":"application/json"}:{},body:body!==undefined?JSON.stringify(body):undefined,credentials:"same-origin"});
+  const r=await fetch(url,{method,headers:{...pageUser(),...(body!==undefined?{"Content-Type":"application/json"}:{})},body:body!==undefined?JSON.stringify(body):undefined,credentials:"same-origin"});
   let j=null;try{j=await r.json()}catch(e){}
+  switched(j);
   if(r.status===401&&me&&url!=="/api/login"){me=null;isAdmin=false;clearState();blur();loginMsg="Your session expired. Please sign in again.";render()}
   if(!r.ok)throw Object.assign(new Error((j&&j.error)||("Request failed ("+r.status+")")),{status:r.status});
   return j;
