@@ -49,8 +49,8 @@ You need accounts on GitHub, Vercel and Neon (all free to start), plus Node.js 2
 ## Step 6: Check and secure
 
 1. Open the address Vercel gives you (for example `swa-project-manager.vercel.app`).
-2. Sign in as **dilna@gmail.com** with password **123**. This is the imported admin account.
-3. **Change the password right away** in the **Account** tab. The old password is public knowledge to anyone who has read this guide.
+2. Sign in with the admin account from your imported data, or with `ADMIN_USER` and `ADMIN_PASSWORD`.
+3. **Change the password right away** in the **Account** tab if it is short or shared.
 4. Check **Projects** shows 19 projects and **Tasks** shows 16 tasks.
 5. Add a test task with an image. If the thumbnail appears, image storage works.
 

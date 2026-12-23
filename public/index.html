@@ -66,7 +66,7 @@ tr:hover td{background:color-mix(in srgb,var(--ac) 5%,transparent)}
 .create-head h2{margin:0}
 .create-panel .grid{grid-template-columns:1fr}
 .create-panel label{margin-top:8px}
-.list-toolbar{display:flex;justify-content:flex-end;align-items:center;margin:10px 0}
+.list-toolbar{display:flex;justify-content:flex-end;align-items:center;margin:0 0 16px}
 .global-search{display:flex;gap:8px;align-items:center;margin:0 0 12px}
 .global-search input{flex:1;min-width:120px}
 .global-search-status{min-width:100px}
@@ -112,6 +112,138 @@ button.ic{padding:1px 6px;font-size:11px;line-height:1.4;margin:0 1px;border-rad
 .chart{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:8px}
 .chart>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
 .chart .bar{width:100%;max-width:34px;background:var(--ac);border-radius:4px 4px 0 0;min-height:2px}
+
+/* layout: one spacing scale (4, 8, 12, 16, 24) for every page */
+[hidden]{display:none!important}
+body{padding:24px;max-width:1440px}
+.mu{line-height:1.45}
+h2{font-size:16px;margin:24px 0 12px}
+.top{padding-bottom:16px;margin-bottom:16px}
+.global-search{margin-bottom:16px}.global-search-status{min-width:0}.global-search-status:empty{display:none}
+.tabs{gap:4px;margin-bottom:24px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs button{white-space:nowrap;padding:10px 14px}
+.tabs button:hover{filter:none;color:var(--tx)}
+button,input,select{min-height:36px;box-sizing:border-box}
+input[type=checkbox]{min-height:0;width:auto}
+textarea{box-sizing:border-box;resize:vertical}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+label input,label select,label textarea{margin-top:4px}
+.btn-sm{min-height:30px;padding:4px 12px;font-size:13px;border-radius:8px;margin:0;white-space:nowrap}
+button.ic{min-height:26px;padding:0 7px}
+button.dgr{background:#c62828;border-color:#c62828;color:#fff}
+.card{padding:20px;margin-bottom:16px}.grid{gap:12px 16px}
+.scroll{margin-bottom:16px}.card .scroll{margin-bottom:0;box-shadow:none}
+th{padding:12px 16px;white-space:nowrap}td,.pt td{padding:14px 16px;font-size:14px}.pt th{padding:12px 16px}
+table.slim{min-width:0}
+.nw{white-space:nowrap}.txt{min-width:200px;overflow-wrap:anywhere}
+td select,td input[type=date]{width:auto;min-width:112px}.pt input[type=date]{width:140px;padding:6px 8px;font-size:13px}.pt select{padding:6px 8px;font-size:13px;max-width:160px}
+.sub{margin-top:8px}.pt button.pn{display:block;min-height:0;font-size:14px;min-width:130px}
+.dates input{display:block}
+.dates label+label,.dates .mu{margin-top:8px}
+.picks{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:8px}
+.cell-actions{display:flex;gap:8px;align-items:center}
+.reason{width:100%;max-width:340px;margin-top:8px}
+.clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pt .txt .ln{margin:0 0 8px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:16px}
+.filters label select{min-width:130px;max-width:220px}.filters label input{width:150px}
+.filters label input,.filters label select{display:block}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+html{scrollbar-gutter:stable}
+.project-title{font-size:16px;font-weight:600}
+.tiles{gap:16px;margin-bottom:24px}.tile{padding:16px 20px}.tile .tl{margin-top:2px}
+.dcards{gap:16px;margin-bottom:24px}.dc{padding:16px}.dsh{gap:16px;margin-bottom:0}
+.hint{color:var(--mu);font-size:13px;margin:0 0 16px}
+.notice{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--warn);border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin-bottom:16px}
+.msg-bad{margin-top:16px;padding:10px 12px;border-radius:8px;background:var(--bad)}
+.report h2{margin:0 0 16px}.report h3{font-size:14px;margin:24px 0 12px}.report ul{margin:0;padding-left:20px}
+.create-panel{padding:24px}.create-panel .grid+.grid,.create-panel .grid+label{margin-top:12px}.create-panel label{margin-top:0}
+#printArea{--tx:#1b1f24;--mu:#5f6b7a;--bd:#999;--cd:#fff;--bg:#fff;--ok:#cfeed3;--bad:#ffd0d0;--warn:#E9EEF6}
+/* app shell: menu on the left, page fills the rest of the screen */
+body.in{padding:0;max-width:none}
+html{scrollbar-gutter:auto}
+.shell{display:flex;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;height:100dvh;flex:0 0 232px;box-sizing:border-box;display:flex;flex-direction:column;background:var(--cd);border-right:1px solid var(--bd);padding:20px 12px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;white-space:nowrap;padding:0 8px 20px}
+.logo{background:var(--ac);color:var(--acx);border-radius:8px;padding:6px 8px;font-size:12px;letter-spacing:.04em}
+.side nav{display:flex;flex-direction:column;gap:4px;flex:1;overflow-y:auto;min-height:0}
+.side nav button{display:flex;align-items:center;gap:12px;flex:0 0 auto;width:100%;min-height:42px;padding:8px 12px;border:0;background:transparent;color:var(--mu);font-weight:500;text-align:left}
+.side nav button:hover{filter:none;color:var(--tx);background:color-mix(in srgb,var(--mu) 10%,transparent)}
+.side nav button.on{color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);font-weight:600}
+.side nav svg{flex:0 0 20px}
+.side-foot{border-top:1px solid var(--bd);padding:16px 8px 0;display:grid;gap:12px}
+.main{flex:1;min-width:0;padding:0 32px 32px}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;background:var(--bg);margin:0 -32px 24px;padding:14px 32px;border-bottom:1px solid var(--bd)}
+.topbar h1{font-size:20px;line-height:1.3}.bar-title{white-space:nowrap}
+.topbar .global-search{margin:0 0 0 auto;flex:0 1 360px}
+.menu{display:none;border:0;background:transparent;padding:8px;line-height:0}
+.shade{display:none}
+.project-page{max-width:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.st0{--sc:#8250b8}.st1{--sc:#2f6fc4}.st2{--sc:#a86400}.st3{--sc:#0b7f72}.st4{--sc:#3d7d1f}.st5{--sc:#4b5563}.st6{--sc:#7a4b4b}
+span.bst{display:inline-block;background:var(--sc);color:#fff;border-radius:5px;padding:2px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+select.bst{background-color:var(--sc);color:#fff;border-color:transparent;font-weight:600;min-width:150px}select.bst option{background:var(--cd);color:var(--tx)}
+.blabel{display:inline-block;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700;color:#fff;background:#5f6b7a}.lb-Bug{background:#c93a10}.lb-Enhancement{background:#2f6fc4}
+.pri-tag{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.pri-tag i{width:10px;height:10px;border-radius:50%;background:#8a94a3}.pri-tag .pr0,.pri-tag .pr1{background:#d32f2f}.pri-tag .pr0{border-radius:2px;transform:rotate(45deg)}.pri-tag .pr2{background:#ef8a1f}.pri-tag .pr3{background:#2f6fc4}
+.nw{white-space:nowrap}.bugs tr.hot td{background:color-mix(in srgb,var(--bad) 35%,transparent)}
+.btabs{display:flex;overflow-x:auto;background:var(--cd);border:1px solid var(--bd);border-radius:12px;margin-bottom:16px}
+.btab{flex:1 0 auto;min-width:88px;border:0;border-bottom:3px solid var(--sc,var(--bd));border-radius:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 12px;color:var(--tx)}
+.btab b{font-size:20px}.btab span{font-size:12px;color:var(--mu);white-space:nowrap}.btab.on{background:var(--warn);color:var(--tx)}.btab.on b{color:var(--tx)}
+.bmain img.th{width:auto;max-width:220px;height:120px;object-fit:contain}.btab.on span{color:var(--tx);font-weight:600}
+.quick{display:flex;gap:8px;flex:1 1 260px;align-self:flex-end}.quick input{flex:1;min-width:0}
+.bh{font-size:15px;margin:28px 0 12px}.count{background:var(--warn);border-radius:20px;padding:2px 10px;font-weight:700}
+.bug{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}.bpane{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:20px}
+.bpane h3{font-size:13px;margin:22px 0 6px}.bprops{display:flex;flex-direction:column;gap:18px}.bprops h3{margin:0 0 6px}.bprops select{width:100%}
+.bprops fieldset{border:0;padding:0;margin:0}.bprops legend{font-size:13px;font-weight:700;padding:0;margin-bottom:6px}.bprops fieldset label{display:flex;flex-direction:row;align-items:center;gap:10px;padding:4px 0;margin:0}.bprops input[type=radio]{width:16px;height:16px;min-height:0;margin:0}.bprops .off{opacity:.4}
+.bmain h2{font-size:18px;margin:0;overflow-wrap:anywhere}.tlc{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--bd)}.tlc>div{min-width:0;flex:1}.tle{padding:10px 0;border-top:1px solid var(--bd);font-size:13px}
+.av{flex:0 0 32px;height:32px;border-radius:50%;background:var(--ac);color:var(--acx);display:grid;place-items:center;font-weight:700}
+.cbox{border-top:1px solid var(--bd);padding-top:16px}.cbox textarea{width:100%;margin-bottom:10px}.cbox .row{justify-content:space-between}
+@media(max-width:760px){.bug{grid-template-columns:1fr}.bugs tr.hot td{background:transparent}.crumb .actions{margin-left:0}}
+button.lnk{border:0;background:transparent;padding:0;min-height:0;color:var(--ac);font-weight:600;text-align:left;overflow-wrap:anywhere}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.pcard{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:left;background:var(--cd);border-radius:12px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.pcard:hover{filter:none;border-color:var(--ac)}.pc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:24px}.pc-top b{overflow-wrap:anywhere}
+.pcard .sb{margin:4px 0}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:16px}.crumb .actions{margin-left:auto}
+.shots{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}.shots>div{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lb{z-index:95}#toast{z-index:100!important}
+.dcards{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.stack td[data-l=Project]{min-width:130px}.stack td[data-l=Developer],.pt td:nth-child(3){white-space:nowrap}
+@media (min-width:761px) and (max-width:1700px){   /* laptops: tighter tables, so nothing is cut off */
+  .side{flex-basis:204px}
+  .main{padding:0 20px 24px}.topbar{margin:0 -20px 20px;padding:12px 20px}
+  .pt td,.pt th,.stack td,.stack th{padding-left:8px;padding-right:8px}
+  .pt .txt,.stack .txt{min-width:130px}.pt button.pn,.stack td[data-l=Project]{min-width:96px}
+  .pt td:nth-child(3),.stack td[data-l=Developer]{white-space:normal}
+  .pt .cell-actions,.stack .cell-actions{flex-direction:column;align-items:stretch}
+  .pt select{max-width:136px}.pt input[type=date]{width:128px}.pt button.ic{padding:0 5px}
+  .stack td select{min-width:96px}.stack td input[data-t=note]{width:130px}
+}
+@media (max-width:1000px){
+  .side{position:fixed;left:0;z-index:80;width:264px;transform:translateX(-100%);visibility:hidden;transition:transform .18s}
+  .nav-open .side{transform:none;visibility:visible}
+  .nav-open .shade{display:block;position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:75}
+  .menu{display:block;margin-left:-8px}
+  .main{padding:0 24px 24px}.topbar{margin:0 -24px 24px;padding:12px 24px}
+}
+@media (max-width:760px){
+  .main{padding:0 16px 24px}.topbar{margin:0 -16px 16px;padding:10px 16px;flex-wrap:wrap;gap:8px 12px}
+  .topbar .global-search{flex:1 1 100%}
+  body:not(.in){padding:16px}
+  .tabs{margin-bottom:16px}
+  .tiles{grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .filters label{flex:1 1 calc(50% - 6px)}.filters label select,.filters label input{width:100%;min-width:0;max-width:none}
+  .actions{margin-left:0;width:100%}.actions button{flex:1}
+  input,select,textarea{font-size:16px}
+  .scroll:has(>.stack){background:transparent;border:0;box-shadow:none;overflow:visible}
+  .stack{min-width:0;display:block}.stack tbody{display:block}
+  .stack tr{display:block;background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin-bottom:12px}
+  .stack tr:has(th){display:none}
+  .stack td{display:flex;gap:12px;align-items:center;justify-content:space-between;border:0;padding:6px 0}
+  .stack td[data-l]::before{content:attr(data-l);color:var(--mu);font-size:12px;flex:0 0 72px}
+  .stack td.txt{display:block}.stack td.txt::before{display:none}
+  .stack td select,.stack td input{flex:1;max-width:220px}.stack td .reason{max-width:none}
+  .stack .cell-actions{width:100%}.stack .cell-actions button{flex:1;min-height:36px}
+}
 </style></head><body><div id="printArea"></div>
 <div id="app">Loading…</div>
 <script>
@@ -120,12 +252,13 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const today=()=>iso(new Date());
 const ST=["Not Started","In Development","Ready for QA","QA In Progress","Bug Fixing","Blocked / On Hold","Released"];
-let db,me=null,isAdmin=false,projects=[],updates=[],users=[],tasks=[],meetings=[],tf={p:"",d:""},tsub="all",tab="",assigning=null,pending=false,loginMsg="",note="",selectedProjectId=null,expandedMeetingId=null,createDrawerKind="",createDrawerProjectId=null,globalSearch="";
+let db,me=null,isAdmin=false,projects=[],updates=[],users=[],tasks=[],meetings=[],bugs=[],bf={p:"",q:"active",d:"",pr:"",l:""},tf={p:"",d:""},tsub="all",tab="",assigning=null,pending=false,loginMsg="",loginName="",note="",selectedProjectId=null,bugId=null,expandedMeetingId=null,createDrawerKind="",createDrawerProjectId=null,globalSearch="";
 const byOrder=(a,b)=>(a.order??1e9)-(b.order??1e9)||a.name.localeCompare(b.name);
 const devs=()=>users.filter(u=>u.role==="developer");
 function nm(id){if(!id)return"Not assigned";const u=users.find(x=>x.id===id);return u?u.name:"Removed user"}
 function lastUp(pid){return updates.find(u=>u.projectId===pid)}
-function stOf(p){const l=lastUp(p.id);return p.status==="Released"?"Released":(l&&l.status)||p.status}
+// The newest of "status set by the admin" and "status in the latest daily update" wins.
+function stOf(p){const l=lastUp(p.id);return p.status==="Released"?"Released":l&&l.status&&(l.ts||0)>=(p.statusTs||0)?l.status:p.status}
 function flag(p){
   const s=stOf(p);
   if(s==="Released")return["DONE","ok"];
@@ -136,47 +269,72 @@ function flag(p){
   return["ON TRACK","ok"];
 }
 const fl=p=>{const[t,c]=flag(p);return`<span class="fl ${c}">${t}</span>`};
-const dt=d=>d?esc(d):"—";
+const dt=d=>d?esc(fmtD(d)):"—";
+const isOd=t=>t.status!=="Done"&&!!t.due&&t.due<today();
+const odTag=t=>isOd(t)?' <span class="fl bad">Overdue</span>':"";
 
 function toast(m){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#222;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;max-width:90%;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,.3)";document.body.append(t)}t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display="none"},5000)}
 window.alert=toast;
-let delId=null;
+const blur=()=>{const a=document.activeElement;if(a&&a.blur)a.blur()};
+function clearState(){
+  projects=[];updates=[];users=[];tasks=[];meetings=[];bugs=[];bf={p:"",q:"active",d:"",pr:"",l:""};tf={p:"",d:""};tsub="all";df="all";dfrom="";dto="";pf="";globalSearch="";
+  navOpen=false;assigning=delId=editId=editProjId=selectedProjectId=bugId=expandedMeetingId=createDrawerProjectId=null;createDrawerKind="";exportRows=[];db.reset();
+}
+let delId=null,navOpen=false;
+const ICONS={today:"M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z",update:"M4 20h4L19 9l-4-4L4 16zM13 7l4 4",projects:"M3 6h6l2 2h10v11H3z",mine:"M3 6h6l2 2h10v11H3z",
+tasks:"M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8",developers:"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.5 2.500-6 6-6s6 2.500 6 6M16 4.500a3.500 3.500 0 0 1 0 6M18 14.500c2 .8 3 2.800 3 5.500",
+meetings:"M4 5h16v15H4zM4 10h16M8 3v4M16 3v4",weekly:"M4 20V10M10 20V4M16 20v-8M21 20H3",reports:"M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",account:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.500-6 8-6s8 2 8 6",menu:"M4 6h16M4 12h16M4 18h16"};
+ICONS.bugs="M8 9a4 4 0 0 1 8 0M7 9h10v6a5 5 0 0 1-10 0zM12 11v9M3 13h4M17 13h4M4 7l3 3M20 7l-3 3M4 20l3-3M20 20l-3-3";
+ICONS.mytasks=ICONS.tasks;
+const icon=k=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[k]||""}"/></svg>`;
 const themeKey="swa_theme";
 function getTheme(){try{return localStorage.getItem(themeKey)||"auto"}catch(e){return"auto"}}
 function applyTheme(t){const r=document.documentElement;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t)}
 function themeLabel(){const t=getTheme();return t==="light"?"☀ Light":t==="dark"?"☾ Dark":"◐ Auto"}
 applyTheme(getTheme());
-function vLogin(){return`<div class="card" style="max-width:360px;margin:40px auto"><h1>SWA Project Manager</h1>
+function vLogin(){return`<div class="card" style="max-width:380px;margin:14vh auto 0"><h1>SWA Project Manager</h1>
 <div class="mu" style="margin:6px 0 12px">Sign in with the username and password given by your admin.</div>
-<label>Username<input id="lu" autocomplete="username" autocapitalize="none"></label>
+<label>Username<input id="lu" value="${esc(loginName)}" autocomplete="username" autocapitalize="none"></label>
 <label style="margin-top:8px">Password<input id="lp" type="password" autocomplete="current-password"></label>
-<div class="row" style="margin-top:10px"><button class="pri" data-act="login">Sign in</button><button data-act="theme" title="Switch light / dark">${themeLabel()}</button></div>
-${loginMsg?`<div style="margin-top:8px"><span class="fl bad">${esc(loginMsg)}</span></div>`:""}</div>`}
+<div class="row" style="margin-top:16px;justify-content:space-between"><button class="pri" data-act="login">Sign in</button><button data-act="theme" title="Switch light / dark">${themeLabel()}</button></div>
+${loginMsg?`<div class="msg-bad" role="alert">${esc(loginMsg)}</div>`:""}</div>`}
 async function doLogin(){
-  const u=$("#lu").value.trim(),pw=$("#lp").value;
-  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  const u=$("#lu").value.trim(),pw=$("#lp").value;loginName=u;blur();
+  if(!u||!pw){loginMsg="Enter your username and password.";pending=false;render();return}
   try{const r=await api("POST","/api/login",{username:u,password:pw});
-    me={id:r.id,name:r.name};isAdmin=r.role==="admin";tab=isAdmin?"today":"mine";loginMsg="";pending=false;db.reset();await db.refresh();render()}
+    me={id:r.id,name:r.name};isAdmin=r.role==="admin";tab=isAdmin?"today":"mytasks";loginMsg="";loginName="";pending=false;clearState();await db.refresh();render()}
   catch(e){loginMsg=e.message;pending=false;render()}
 }
 function render(){
   const a=document.activeElement;
   if(a&&app.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){pending=true;return}
   pending=false;
-  if(!me){app.innerHTML=vLogin();return}
-  const tabs=isAdmin?[["today","Dashboard"],["update","Add update"],["projects","Projects"],["tasks","Tasks"],["developers","Developers"],["meetings","Meetings"],["weekly","Weekly summary"],["reports","Reports"],["account","Account"]]:[["mine","My projects"],["mytasks","My tasks"],["meetings","Meetings"],["account","Account"]];
+  if(!me){document.body.classList.remove("in");app.innerHTML=vLogin();return}
+  // Open forms are kept as they are, so a background refresh never clears what someone is typing.
+  const kept=new Map([...app.querySelectorAll("[data-keep]")].map(n=>[n.dataset.keep,n])),panel=$(".create-panel"),panelTop=panel?panel.scrollTop:0;
+  const tabs=isAdmin?[["today","Dashboard"],["update","Add update"],["projects","Projects"],["tasks","Tasks"],["bugs","Bugs"],["developers","Developers"],["meetings","Meetings"],["weekly","Weekly summary"],["reports","Reports"],["account","Account"]]:[["mytasks","My tasks"],["mine","My projects"],["bugs","Bugs"],["meetings","Meetings"],["account","Account"]];
   
-  app.innerHTML=`<div class="top"><div><h1>SWA Project Manager</h1><div class="mu">${esc(me.name)} · ${isAdmin?"Admin":"Developer"} · ${today()}</div></div><div class="row"><button data-act="theme" title="Switch light / dark">${themeLabel()}</button><button data-act="logout">Sign out</button></div></div>
-  <div class="global-search"><input id="globalSearch" type="search" aria-label="Search this page" placeholder="Search this page…" value="${esc(globalSearch)}"><button type="button" data-act="searchclear" aria-label="Clear search">Clear</button><span id="globalSearchStatus" class="mu global-search-status" aria-live="polite"></span></div>
-  <div class="tabs">${tabs.map(([k,l])=>`<button data-act="tab" data-k="${k}" class="${tab===k?"on":""}">${l}</button>`).join("")}</div>
-  <div id="page-content">${selectedProjectId?vProjectDetail():tab==="today"?vDash():tab==="projects"?vProjects():tab==="tasks"?vTasks():tab==="update"?vAdminUpdate():tab==="mytasks"?vMyTasks():tab==="developers"?vDevs():tab==="meetings"?vMeetings():tab==="weekly"?vWeekly():tab==="reports"?vReports():tab==="account"?vAccount():vMine()}</div>
-  ${createDrawer()}`;
+  document.body.classList.add("in");
+  app.innerHTML=`<div class="shell ${navOpen?"nav-open":""}">
+  <aside class="side" id="side"><div class="brand"><span class="logo">SWA</span><span>Project Manager</span></div>
+    <nav aria-label="Main menu">${tabs.map(([k,l])=>`<button data-act="tab" data-k="${k}" class="${tab===k?"on":""}" ${tab===k?'aria-current="page"':""}>${icon(k)}<span>${l}</span></button>`).join("")}</nav>
+    <div class="side-foot"><div><b>${esc(me.name)}</b><div class="mu">${isAdmin?"Admin":"Developer"}</div></div>
+      <div class="row"><button class="btn-sm" data-act="theme" title="Switch light / dark">${themeLabel()}</button><button class="btn-sm" data-act="logout">Sign out</button></div></div></aside>
+  <div class="shade" data-act="navclose"></div>
+  <main class="main"><header class="topbar"><button class="menu" data-act="navopen" aria-label="Open menu" aria-controls="side" aria-expanded="${navOpen}">${icon("menu")}</button>
+    <div class="bar-title"><h1>${(tabs.find(t=>t[0]===tab)||["",""])[1]}</h1><div class="mu">${fmtD(today())}</div></div>
+    <div class="global-search"><span id="globalSearchStatus" class="mu global-search-status" aria-live="polite"></span><input id="globalSearch" type="search" aria-label="Search this page" placeholder="Search this page…" value="${esc(globalSearch)}"></div></header>
+  <div id="page-content">${selectedProjectId?vProjectDetail():tab==="today"?vDash():tab==="projects"?vProjects():tab==="tasks"?vTasks():tab==="update"?vAdminUpdate():tab==="mytasks"?vMyTasks():tab==="bugs"?vBugs():tab==="developers"?vDevs():tab==="meetings"?vMeetings():tab==="weekly"?vWeekly():tab==="reports"?vReports():tab==="account"?vAccount():vMine()}</div>
+  </main></div>${createDrawer()}`;
+  app.querySelectorAll("[data-keep]").forEach(n=>{const o=kept.get(n.dataset.keep);if(o)n.replaceWith(o)});
+  if($(".create-panel"))$(".create-panel").scrollTop=panelTop;
+  if(a&&a!==document.activeElement&&a.isConnected&&app.contains(a))a.focus({preventScroll:true});
   applyPageSearch();
 }
 function applyPageSearch(){
   const content=$("#page-content"),status=$("#globalSearchStatus"),query=globalSearch.trim().toLocaleLowerCase();
   if(!content||!status)return;
-  const targets=Array.from(content.querySelectorAll("tr, .card, .xr, .tile, .ev, .tk, .at"));
+  const targets=Array.from(content.querySelectorAll("tr, .card, .xr, .tile, .dc, .pcard, .ev, .tk, .at"));
   if(!query){
     targets.forEach(el=>{el.hidden=false});
     content.hidden=false;
@@ -224,6 +382,7 @@ function vDash(){
   const all=tasks,doneN=all.filter(t=>!open(t)).length,odN=all.filter(od).length,penN=all.length-doneN;
   const upN=rows.filter(r=>r.up).length;
   const tile=(n,l,c)=>`<div class="tile ${c||""}"><div class="tn">${n}</div><div class="tl">${l}</div></div>`;
+  const nologin=dv.filter(d=>d.noLogin).length;
   const cards=rows.map(r=>{const t=r.total||1,lb={r:"Overdue",y:"Needs a look",g:"On track"}[r.c];
     return`<div class="dc"><div><span class="sd ${r.c}"></span><b>${esc(r.d.name)}</b></div><div class="mu">${lb} · ${r.up?"updated today":"no update today"}</div>
     <div class="sb"><i class="d" style="width:${r.done/t*100}%"></i><i class="o" style="width:${r.ontime/t*100}%"></i><i class="l" style="width:${r.late/t*100}%"></i></div>
@@ -233,13 +392,13 @@ function vDash(){
   const chart=days.map((d,i)=>`<div title="${cnt[i]} done on ${d}"><span class="mu">${cnt[i]}</span><div class="bar" style="height:${cnt[i]/mx*90}px"></div><span class="mu">${new Date(d+"T00:00").toLocaleDateString(undefined,{weekday:"short"})}</span></div>`).join("");
   const late=all.filter(od).sort((a,b)=>a.due.localeCompare(b.due)).map(t=>{
     const n=Math.round((new Date(T+"T00:00")-new Date(t.due+"T00:00"))/864e5);
-    return`<tr><td>${esc(nm(t.assignee))}</td><td>${esc(t.title)}</td><td>${esc(pname(t.projectId))}</td><td>${esc(t.due)}</td><td><span class="fl bad">${n} day${n===1?"":"s"} late</span></td></tr>`}).join("");
+    return`<tr><td>${esc(nm(t.assignee))}</td><td>${esc(t.title)}</td><td>${esc(pname(t.projectId))}</td><td class="nw">${dt(t.due)}</td><td><span class="fl bad">${n} day${n===1?"":"s"} late</span></td></tr>`}).join("");
   const grps=GROUPS.map(g=>{const ps=projects.filter(p=>grp(p)===g);
     return`<tr><td><b>${g}</b></td><td>${ps.length}</td><td>${ps.filter(p=>stOf(p)==="Released").length}</td><td>${ps.filter(p=>flag(p)[0]==="OVERDUE").length}</td></tr>`}).join("");
-  return`<div class="tiles">${tile(all.length,"Total tasks")}${tile(doneN,"Done","ok")}${tile(penN,"Pending")}${tile(odN,"Overdue",odN?"bad":"")}${tile(upN+" / "+dv.length,"Developers updated today")}</div>
-  <h3 style="margin:14px 0 8px">Developers</h3><div class="dcards" style="margin-bottom:12px">${cards}</div>
+  return`${nologin?`<div class="notice"><span>${nologin} developer(s) cannot sign in yet, because they have no password.</span><button data-act="tab" data-k="developers">Set passwords</button></div>`:""}<div class="tiles">${tile(all.length,"Total tasks")}${tile(doneN,"Done","ok")}${tile(penN,"Pending")}${tile(odN,"Overdue",odN?"bad":"")}${tile(bugs.filter(bugOpen).length,"Active bugs")}${tile(upN+" / "+dv.length,"Developers updated today")}</div>
+  <h2>Developers</h2><div class="dcards">${cards}</div>
   <div class="dsh"><div class="card"><b>Tasks completed, last 7 days</b><div class="chart">${chart}</div></div>
-  <div class="card"><b>Projects by group</b><div class="scroll" style="margin-top:8px"><table style="min-width:0"><tr><th>Group</th><th>Projects</th><th>Released</th><th>Late</th></tr>${grps}</table></div></div></div>
+  <div class="card"><b>Projects by group</b><div class="scroll" style="margin-top:8px"><table class="slim"><tr><th>Group</th><th>Projects</th><th>Released</th><th>Late</th></tr>${grps}</table></div></div></div>
   <div class="card"><b>Needs attention: overdue tasks</b><div class="scroll" style="margin-top:8px"><table><tr><th>Developer</th><th>Task</th><th>Project</th><th>Due</th><th>Late by</th></tr>${late||'<tr><td colspan="5">Nothing overdue.</td></tr>'}</table></div></div>
   <div class="mu" style="margin-bottom:12px">Status rule: red = at least one overdue task. Yellow = none overdue, but work due today, open work with no due date, or open work and no update today. Green = on track.</div>
   <details class="card"><summary>Project updates today</summary><div style="margin-top:8px">${vToday()}</div></details>`;
@@ -247,7 +406,7 @@ function vDash(){
 function vToday(){
   const rows=projects.slice().sort(byOrder).map(p=>{
     const l=lastUp(p.id),ud=l&&l.date===today();
-    const hist=updates.filter(u=>u.projectId===p.id).slice(0,5).map(u=>`<div class="mu">${u.date} · ${esc(nm(u.userId))} · ${esc(u.status)} · ${esc(u.task)} → ${esc(u.next)} (${dt(u.nextDate)}) · final ${dt(u.finalDate)}${u.blocker?" · blocker: "+esc(u.blocker):""}${u.remark?" · "+esc(u.remark):""}</div>`).join("");
+    const hist=updates.filter(u=>u.projectId===p.id).slice(0,5).map(u=>`<div class="mu">${esc(u.date)} · ${esc(nm(u.userId))} · ${esc(u.status)} · ${esc(u.task)} → ${esc(u.next)} (${dt(u.nextDate)}) · final ${dt(u.finalDate)}${u.blocker?" · blocker: "+esc(u.blocker):""}${u.remark?" · "+esc(u.remark):""}</div>`).join("");
     const useBtn=l&&l.finalDate&&l.finalDate!==p.committed?` <button data-act="use" data-id="${p.id}">Use ${esc(l.finalDate)}</button>`:"";
     return`<tr><td><b>${esc(p.name)}</b></td><td>${esc(nm(p.assignee))}${!p.assignee&&p.devLabel?`<div class="mu">planned: ${esc(p.devLabel)}</div>`:""}</td><td>${esc(stOf(p))}</td><td>${dt(p.committed)}</td><td>${fl(p)}</td><td>${ud?"✓ Yes":"✗ No"}</td>
     <td>${l?`<b>${esc(l.task||"(no task text)")}</b>${l.next?`<div>Next: ${esc(l.next)}</div>`:""}<div class="mu">${esc(nm(l.userId))} · ${esc(l.date)} · Dev ${l.dev===""||l.dev==null?"—":esc(l.dev)}% · QA ${l.qa===""||l.qa==null?"—":esc(l.qa)}% · final ${dt(l.finalDate)}${esc(l.blocker?" · blocker: "+l.blocker:"")}${esc(l.reason?" · reason: "+l.reason:"")}${esc(l.remark?" · "+l.remark:"")}</div>${useBtn}`:'<span class="mu">no update yet</span>'}<details><summary>History</summary>${hist||'<div class="mu">none</div>'}</details></td></tr>`}).join("");
@@ -270,29 +429,26 @@ function pWhy(p){
 function pRem(p){
   const o=pOpen(p);
   if(!o.length)return'<span class="mu">No open tasks</span>';
-  const items=o.map(t=>`${t.priority==="High"?'<span class="fl bad">HIGH</span> ':""}<span class="clip" title="${esc(t.title)}">${esc(t.title)}</span> <span class="mu">${esc(nm(t.assignee))}${t.due?" \u00b7 "+esc(t.due):""}</span>`);
+  const items=o.map(t=>`${t.priority==="High"?'<span class="fl bad">HIGH</span> ':""}<span class="clip" title="${esc(t.title)}">${esc(t.title)}</span> <span class="mu">${esc(nm(t.assignee))}${t.due?" \u00b7 "+dt(t.due):""}</span>`);
   return `<div class="mu">${o.length} open</div>`+lines(items,2);
 }
 function vProjects(){
   const sub=projects.slice().sort(byOrder).filter(p=>grp(p)===pgroup);
   const rows=sub.map(p=>`<tr data-row="${p.id}">
-  <td class="ord"><span class="hd" draggable="true" data-drag="${p.id}" title="Drag to reorder">\u283f</span><button class="ic" data-act="up" data-id="${p.id}" title="Move up">\u25b2</button><button class="ic" data-act="down" data-id="${p.id}" title="Move down">\u25bc</button></td>
-  <td><button class="pn" data-act="openproj" data-id="${p.id}">${esc(p.name)}</button>${!p.assignee&&p.devLabel?`<div class="mu">planned: ${esc(p.devLabel)}</div>`:""}</td>
-  <td><select data-f="group" data-id="${p.id}">${GROUPS.map(g=>`<option ${g===grp(p)?"selected":""}>${g}</option>`).join("")}</select></td>
-  <td><div>${esc(nm(p.assignee))}</div><button class="btn-sm" data-act="assign" data-id="${p.id}">${p.assignee?"Change":"Assign"}</button>
-    ${assigning===p.id?`<div style="margin-top:6px">${devs().map(d=>`<div><button class="btn-sm" data-act="pick" data-id="${p.id}" data-uid="${d.id}">${esc(d.name)}</button></div>`).join("")||'<div class="mu">Add developers in the Developers tab first.</div>'}</div>`:""}</td>
-  <td><select data-f="status" data-id="${p.id}">${ST.map(s=>`<option ${s===p.status?"selected":""}>${s}</option>`).join("")}</select></td>
-  <td class="mu nw">${dt(p.baseline)}</td>
-  <td><input class="dt" type="date" data-f="committed" data-id="${p.id}" value="${esc(p.committed)}"></td>
-  <td><input class="dt" type="date" data-f="actual" data-id="${p.id}" value="${esc(p.actual)}"></td>
-  <td class="why">${pWhy(p)}</td>
-  <td class="why">${pRem(p)}</td>
-  <td class="mu">${(p.dateLog||[]).length}</td>
-  <td><div style="display:flex;gap:4px;flex-direction:column;"><button data-act="editproj" data-id="${p.id}" class="btn-sm">Edit</button><button data-act="delproj" data-id="${p.id}" class="btn-sm ${delId==p.id?"pri":""}">${delId==p.id?"Confirm":"Delete"}</button></div></td></tr>`).join("");
+  <td class="ord"><span class="hd" draggable="true" data-drag="${p.id}" title="Drag to reorder">\u283f</span><button class="ic" data-act="up" data-id="${p.id}" title="Move up" aria-label="Move up">\u25b2</button><button class="ic" data-act="down" data-id="${p.id}" title="Move down" aria-label="Move down">\u25bc</button></td>
+  <td><button class="pn" data-act="openproj" data-id="${p.id}">${esc(p.name)}</button><select class="sub" data-f="group" data-id="${p.id}" aria-label="Group">${GROUPS.map(g=>`<option ${g===grp(p)?"selected":""}>${g}</option>`).join("")}</select></td>
+  <td><div>${esc(nm(p.assignee))}</div>${!p.assignee&&p.devLabel?`<div class="mu">Planned: ${esc(p.devLabel)}</div>`:""}<button class="btn-sm sub" data-act="assign" data-id="${p.id}">${p.assignee?"Change":"Assign"}</button>
+    ${assigning===p.id?`<div class="picks">${devs().map(d=>`<button class="btn-sm" data-act="pick" data-id="${p.id}" data-uid="${esc(d.id)}">${esc(d.name)}</button>`).join("")||'<div class="mu">Add developers in the Developers tab first.</div>'}${p.assignee?`<button class="btn-sm" data-act="pick" data-id="${p.id}" data-uid="">Unassign</button>`:""}<button class="btn-sm" data-act="assign" data-id="${p.id}">Cancel</button></div>`:""}</td>
+  <td><select data-f="status" data-id="${p.id}" aria-label="Status">${ST.map(s=>`<option ${s===stOf(p)?"selected":""}>${s}</option>`).join("")}</select><div class="sub">${fl(p)}</div></td>
+  <td class="dates"><label>Committed<input type="date" data-f="committed" data-id="${p.id}" value="${esc(p.committed)}"></label><label>Actual<input type="date" data-f="actual" data-id="${p.id}" value="${esc(p.actual)}"></label>
+    <div class="mu">Baseline: ${dt(p.baseline)}${(p.dateLog||[]).length?` \u00b7 changed ${p.dateLog.length}\u00d7`:""}</div></td>
+  <td class="txt">${pWhy(p)}</td>
+  <td class="txt">${pRem(p)}</td>
+  <td><div class="cell-actions"><button data-act="editproj" data-id="${p.id}" class="btn-sm">Edit</button>${delBtn("delproj",p.id)}</div></td></tr>`).join("");
   const tabs=`<div class="tabs">${GROUPS.map(g=>`<button data-act="ptab" data-k="${g}" class="${pgroup===g?"on":""}">${g} (${projects.filter(p=>grp(p)===g).length})</button>`).join("")}</div>`;
   return editProjPanel() + tabs + `<div class="list-toolbar">${createTrigger("project","Create project")}</div>
-  <div class="scroll"><table class="pt">${sub.length?"":'<tr><td colspan="12" class="mu">No projects in this group yet. Add one below, or change a project\'s group.</td></tr>'}<tr><th></th><th>Project</th><th>Group</th><th>Developer</th><th>Status</th><th>Baseline</th><th>Committed</th><th>Actual</th><th>Why pending</th><th>Remaining tasks</th><th>Changes</th><th>Action</th></tr>${rows}</table></div>
-  <div class="mu" style="margin-top:8px">Drag \u283f or use \u25b2 \u25bc to reorder. The order also applies to the Today and Weekly tabs. Baseline never changes; every committed-date change is counted.</div>`;
+  <div class="scroll"><table class="pt"><tr><th></th><th>Project</th><th>Developer</th><th>Status</th><th>Dates</th><th>Why pending</th><th>Remaining tasks</th><th></th></tr>${rows||'<tr><td colspan="8" class="mu">No projects in this group yet. Choose Create project, or change a project\'s group.</td></tr>'}</table></div>
+  <div class="hint">Drag \u283f or use \u25b2 \u25bc to reorder. The order also applies to the Dashboard and Weekly summary. Baseline never changes; every committed-date change is counted.</div>`;
 }
 function projectFileUrl(file){
   return /^https?:\/\//i.test(file.id||"")?file.id:"/api/project-files/"+encodeURIComponent(file.id||"");
@@ -315,23 +471,28 @@ function vProjectDetail(){
     ${p.credentials?`<h2>Credentials</h2><div class="project-text">${esc(p.credentials)}</div>`:""}
     <h2>Test cases</h2>${files.length?`<ul class="project-files">${files.map(f=>`<li><a href="${esc(projectFileUrl(f))}" target="_blank" rel="noopener noreferrer" download="${esc(f.name||"test-case")}">${esc(f.name||"Test case file")}</a>${f.size?` <span class="mu">(${Math.ceil(f.size/1024)} KB)</span>`:""}</li>`).join("")}</ul>`:'<div class="mu">No test-case files added.</div>'}
   </div>
-  <div class="card"><h2>Tasks</h2>${tasksForProject.length?`<div class="scroll"><table style="min-width:0"><tr><th>Task</th><th>Developer</th><th>Status</th><th>Due</th></tr>${tasksForProject.map(t=>`<tr><td>${esc(t.title)}</td><td>${esc(nm(t.assignee))}</td><td>${esc(t.status||"To Do")}</td><td>${dt(t.due)}</td></tr>`).join("")}</table></div>`:'<div class="mu">No tasks added to this project yet.</div>'}</div>
+  <div class="card"><h2>Tasks</h2>${tasksForProject.length?`<div class="scroll"><table class="slim"><tr><th>Task</th><th>Developer</th><th>Status</th><th>Due</th></tr>${tasksForProject.map(t=>`<tr><td>${esc(t.title)}</td><td>${esc(nm(t.assignee))}</td><td>${esc(t.status||"To Do")}</td><td>${dt(t.due)}</td></tr>`).join("")}</table></div>`:'<div class="mu">No tasks added to this project yet.</div>'}</div>
   </div>`;
 }
 function vDevs(){
-  const rows=devs().map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${esc(d.id)}${d.noLogin?' <span class="mu">(no login)</span>':""}</td><td>${projects.filter(p=>p.assignee===d.id).map(p=>esc(p.name)).join(", ")||"—"}</td>
-  <td><div class="row"><input type="text" id="rp_${esc(d.id)}" placeholder="New password"><button data-act="reset" data-id="${esc(d.id)}">Reset</button><button data-act="remove" data-id="${esc(d.id)}" class="${delId===d.id?"pri":""}">${delId===d.id?"Confirm remove":"Remove"}</button></div></td></tr>`).join("");
+  const rows=devs().map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${esc(d.id)}</td><td>${d.noLogin?'<span class="fl warn">No password yet</span>':'<span class="fl ok">Can sign in</span>'}</td><td>${projects.filter(p=>p.assignee===d.id).map(p=>esc(p.name)).join(", ")||"—"}</td>
+  <td><div class="cell-actions"><input type="text" id="rp_${esc(d.id)}" data-keep="rp:${esc(d.id)}" aria-label="New password for ${esc(d.name)}" autocomplete="off" placeholder="New password"><button class="btn-sm" data-act="reset" data-id="${esc(d.id)}">${d.noLogin?"Create login":"Reset"}</button>${editBtn("devedit",d.id)}${delBtn("remove",d.id,"Remove")}</div></td></tr>`).join("");
   return`<div class="list-toolbar">${createTrigger("developer","Create developer")}</div>
-  <div class="scroll"><table><tr><th>Name</th><th>Username</th><th>Assigned projects</th><th>Password / remove</th></tr>${rows||'<tr><td colspan="4">No developers yet.</td></tr>'}</table></div>`;
+  <div class="scroll"><table><tr><th>Name</th><th>Username</th><th>Login</th><th>Assigned projects</th><th>Actions</th></tr>${rows||'<tr><td colspan="5">No developers yet.</td></tr>'}</table></div>
+  <div class="hint">To let a developer sign in, type a password and choose Create login. Then send them the web address, their username and that password.</div>`;
 }
 const TS=["To Do","In Progress","Done"];
 const pname=id=>{const p=projects.find(x=>x.id===id);return p?p.name:"Deleted project"};
 const porder=id=>{const i=projects.slice().sort(byOrder).findIndex(x=>x.id===id);return i<0?999:i};
+const delBtn=(act,id,label="Delete")=>delId===id
+  ?`<button class="btn-sm dgr" data-act="${act}" data-id="${esc(id)}">Confirm</button><button class="btn-sm" data-act="delcancel" data-id="${esc(id)}">Cancel</button>`
+  :`<button class="btn-sm" data-act="${act}" data-id="${esc(id)}">${label}</button>`;
+const editBtn=(kind,id)=>`<button class="btn-sm" data-act="createopen" data-k="${kind}" data-id="${esc(id)}">Edit</button>`;
 const tsel=t=>`<select data-t="status" data-id="${t.id}">${TS.map(s=>`<option ${s===t.status?"selected":""}>${s}</option>`).join("")}</select>`;
 const opts=(arr,sel)=>arr.map(([v,l])=>`<option value="${esc(v)}" ${v===sel?"selected":""}>${esc(l)}</option>`).join("");
 const PR=["High","Medium","Low"],prk=t=>{const i=PR.indexOf(t.priority);return i<0?1:i};
-const psel=t=>`<select data-t="priority" data-id="${t.id}" class="pr pr-${t.priority||"Medium"}">${PR.map(s=>`<option ${s===(t.priority||"Medium")?"selected":""}>${s}</option>`).join("")}</select>`;
-const prs=t=>t.status==="To Do"||t.status==="Pending"?`<div><input data-t="pendingReason" data-id="${t.id}" value="${esc(t.pendingReason)}" placeholder="Why is it pending?"></div>`:"";
+const psel=t=>`<select data-t="priority" data-id="${t.id}" class="pr pr-${esc(t.priority||"Medium")}">${PR.map(s=>`<option ${s===(t.priority||"Medium")?"selected":""}>${s}</option>`).join("")}</select>`;
+const prs=t=>t.status!=="Done"?`<div><input class="reason" data-t="pendingReason" data-id="${t.id}" value="${esc(t.pendingReason)}" placeholder="Why is it pending?"></div>`:"";
 const tcmp=(a,b)=>(a.status==="Done")-(b.status==="Done")||prk(a)-prk(b)||String(a.due||"9").localeCompare(String(b.due||"9"));
 let df="all",dfrom="",dto="",pf="";
 function dm(t,k){
@@ -352,13 +513,19 @@ function dfBar(list){
   <div class="row" style="margin-bottom:8px"><span class="mu">Priority:</span>${["","High","Medium","Low"].map(k=>`<button data-act="pf" data-k="${k}" class="${pf===k?"on":""}">${k||"All"} (${list.filter(t=>!k||(t.priority||"Medium")===k).length})</button>`).join("")}</div>
   <div class="row" style="margin-bottom:10px"><label style="display:inline">Due from <input type="date" data-dr="from" value="${esc(dfrom)}"></label><label style="display:inline">to <input type="date" data-dr="to" value="${esc(dto)}"></label><button data-act="dfclear">Clear filters</button></div>`;
 }
-app.addEventListener("change",e=>{
+const halfDate=el=>el.type==="date"&&!!el.value&&el.value<"1990";   // the year is still being typed
+app.addEventListener("change",e=>{if(halfDate(e.target))return;
   const flt=e.target.dataset.filter;if(flt){if(flt==="df")df=e.target.value;else pf=e.target.value;e.target.blur();render();return}
   const k=e.target.dataset.dr;if(!k)return;if(k==="from")dfrom=e.target.value;else dto=e.target.value;e.target.blur();render()
 });const su=i=>/^https?:\/\//.test(i)?i:"/api/blob/"+i;
 const imgs=t=>(t.images||[]).map(i=>`<img class="th" src="${esc(su(i))}" data-act="img" data-src="${esc(su(i))}" alt="attachment">`).join("");
 async function upFiles(inp){
-  const files=[...((inp&&inp.files)||[])].filter(f=>f.type.startsWith("image/")).slice(0,3),ids=[];
+  const files=[...((inp&&inp.files)||[])],ids=[];
+  if(files.length>3)throw new Error("Choose no more than 3 images.");
+  for(const f of files){
+    if(!["image/png","image/jpeg","image/gif","image/webp"].includes(f.type))throw new Error(f.name+" is not a PNG, JPG, GIF or WEBP image.");
+    if(f.size>4*1024*1024)throw new Error(f.name+" is larger than 4 MB.");
+  }
   for(const f of files){
     const r=await fetch("/api/upload",{method:"POST",headers:{"Content-Type":f.type},body:f,credentials:"same-origin"});
     const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Upload failed");ids.push(j.id);
@@ -377,7 +544,7 @@ async function uploadProjectFiles(inp){
   for(const file of files){
     const ext=file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
     if(!PROJECT_FILE_EXTS.has(ext))throw new Error("Unsupported test-case file: "+file.name);
-    if(file.size>10*1024*1024)throw new Error(file.name+" is larger than 10 MB.");
+    if(file.size>4*1024*1024)throw new Error(file.name+" is larger than 4 MB.");
     const r=await fetch("/api/project-files/upload",{method:"POST",headers:{"Content-Type":"application/octet-stream","X-File-Name":encodeURIComponent(file.name)},body:file,credentials:"same-origin"});
     const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||`Test-case upload failed (${r.status}).`);
     uploaded.push(j.file);
@@ -395,7 +562,7 @@ function editProjPanel(){
   const p=editProjId&&projects.find(x=>x.id===editProjId);
   if(!p)return"";
   const files=Array.isArray(p.testCases)?p.testCases:[];
-  return`<div class="card" style="border-color:var(--ac)"><b>Edit Project</b><div class="grid" style="margin-top:8px">
+  return`<div class="card" data-keep="proj:${p.id}" style="border-color:var(--ac)"><b>Edit project</b><div class="grid" style="margin-top:8px">
     <label>Project Name<input id="ep_name" value="${esc(p.name)}"></label>
     <label>Planned Developer (If unassigned)<input id="ep_dev" value="${esc(p.devLabel||"")}"></label>
     <label>Baseline Date<input id="ep_base" type="date" value="${esc(p.baseline||"")}"></label>
@@ -405,7 +572,7 @@ function editProjPanel(){
     <label>Documentation (URL or notes)<textarea id="ep_documentation" rows="4">${esc(p.documentation||"")}</textarea></label>
     <label>Credentials<textarea id="ep_credentials" rows="4" autocomplete="off">${esc(p.credentials||"")}</textarea></label>
   </div>
-  <label style="margin-top:8px">Test cases (up to 10 files, 10 MB each: PDF, Word, Excel, CSV, TXT, JSON, FEATURE or ZIP)<input id="ep_files" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.json,.feature,.zip"></label>
+  <label style="margin-top:8px">Test cases (up to 10 files, 4 MB each: PDF, Word, Excel, CSV, TXT, JSON, FEATURE or ZIP)<input id="ep_files" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.json,.feature,.zip"></label>
   ${files.length?`<div class="mu" style="margin-top:8px">Current test-case files — select any to remove on save:</div><ul class="project-files">${files.map((f,i)=>`<li><label style="display:inline"><input type="checkbox" data-remove-file="${i}"> ${esc(f.name||"Test case file")}</label></li>`).join("")}</ul>`:""}
   <div class="row" style="margin-top:10px"><button class="pri" data-act="ep_save" data-id="${p.id}">Save changes</button><button data-act="ep_cancel">Cancel</button></div></div>`;
 }
@@ -413,9 +580,10 @@ function editPanel(devView){
   const t=editId&&tasks.find(x=>x.id===editId);
   if(!t)return"";
   const canTitle=isAdmin||t.createdByRole==="developer";
-  const projOpts=projects.slice().sort(byOrder).map(p=>`<option value="${p.id}" ${p.id===t.projectId?"selected":""}>${esc(p.name)}</option>`).join("");
-  const devOpts=devs().map(d=>`<option value="${d.id}" ${d.id===t.assignee?"selected":""}>${esc(d.name)}</option>`).join("");
-  return`<div class="card" style="border-color:var(--ac)"><b>Edit task</b><div class="grid" style="margin-top:8px">
+  const lost=(list,id,label)=>list.some(x=>x.id===id)?"":`<option value="${esc(id||"")}" selected>${label}</option>`;
+  const projOpts=lost(projects,t.projectId,"Deleted project")+projects.slice().sort(byOrder).map(p=>`<option value="${p.id}" ${p.id===t.projectId?"selected":""}>${esc(p.name)}</option>`).join("");
+  const devOpts=lost(devs(),t.assignee,nm(t.assignee))+devs().map(d=>`<option value="${d.id}" ${d.id===t.assignee?"selected":""}>${esc(d.name)}</option>`).join("");
+  return`<div class="card" data-keep="task:${t.id}" style="border-color:var(--ac)"><b>Edit task</b><div class="grid" style="margin-top:8px">
     <label>Task<input id="ed_title" value="${esc(t.title)}" ${canTitle?"":"disabled"}></label>
     ${isAdmin?`<label>Project<select id="ed_project">${projOpts}</select></label><label>Developer<select id="ed_assignee">${devOpts}</select></label>`:`<label>Project<input value="${esc(pname(t.projectId))}" disabled></label>`}
     <label>Due date<input id="ed_due" type="date" value="${esc(t.due||"")}"></label>
@@ -429,8 +597,9 @@ function editPanel(devView){
 const EXH=["Project","Task","Developer","Added by","Priority","Status","Due","Created","Done on","Pending reason","Note"];
 const exRow=t=>[pname(t.projectId),t.title,nm(t.assignee),t.createdByRole==="admin"?"Assigned by admin":"Added by developer",t.priority||"Medium",t.status||"To Do",t.due||"",t.createdOn||"",t.doneOn||"",t.pendingReason||"",t.note||""];
 function fileName(t){return (t||"tasks").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+today()}
-function exportCsv(rows,title){
-  const lines=[EXH,...rows.map(exRow)].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(","));
+const exportCsv=(rows,title)=>csvFile(EXH,rows.map(exRow),title);
+function csvFile(head,body,title){
+  const lines=[head,...body].map(r=>r.map(v=>'"'+String(v??"").replace(/^(?=[=+\-@\t])/,"'").replace(/"/g,'""')+'"').join(","));
   const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fileName(title)+".csv";
   document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
@@ -445,7 +614,7 @@ function exportBar(scope,list){
   exportTitle=scope==="mine"?"My tasks":(tf.d?nm(tf.d):"All developers")+(tf.p?" - "+pname(tf.p):"");
   return ""; 
 }
-let repType = "weekly", repStart = today(), repEnd = today();
+let repType = "weekly", repStart = "", repEnd = "";
 
 function setRepDates(type) {
   const d = new Date();
@@ -474,14 +643,16 @@ app.addEventListener("click", e => {
 });
 
 app.addEventListener("change", e => {
-  if (e.target.id === "rs") { repStart = e.target.value; render(); }
-  if (e.target.id === "re") { repEnd = e.target.value; render(); }
+  if (!["rs","re"].includes(e.target.id) || halfDate(e.target)) return;
+  if (e.target.id === "rs") repStart = e.target.value; else repEnd = e.target.value;
+  if (repStart && repEnd && repStart > repEnd) { if (e.target.id === "rs") repEnd = repStart; else repStart = repEnd; }
+  blur(); render();
 });
 
 function printReport(title) {
   const pa = document.getElementById("printArea");
   const content = document.getElementById("reportContent").innerHTML;
-  pa.innerHTML = `<div style="padding:20px; font-family:sans-serif;"><h2>${title}</h2><div style="color:#555; margin-bottom:20px;">Generated: ${today()} | Period: ${repStart} to ${repEnd}</div>${content}</div>`;
+  pa.innerHTML = `<div style="padding:20px; font-family:sans-serif;"><h2>${title}</h2><div style="color:#555; margin-bottom:20px;">Generated ${fmtD(today())} · ${fmtD(repStart)} to ${fmtD(repEnd)}</div>${content}</div>`;
   window.print();
 }
 
@@ -490,24 +661,27 @@ function vReports() {
   
   // Filtering Logic
   const inPeriod = d => d >= repStart && d <= repEnd;
-  const repTasks = tasks.filter(t => inPeriod(t.createdOn) || inPeriod(t.doneOn) || (t.status !== "Done" && t.createdOn <= repEnd));
+  // Open at the end of the period: not done yet, or finished after it.
+  const openAtEnd = t => (t.createdOn || "") <= repEnd && (t.status !== "Done" || (t.doneOn || "") > repEnd);
+  const cut = repEnd < today() ? iso(new Date(new Date(repEnd + "T00:00").getTime() + 36 * 36e5)) : today();
+  const repTasks = tasks.filter(t => inPeriod(t.createdOn) || inPeriod(t.doneOn) || openAtEnd(t));
   
   const created = repTasks.filter(t => inPeriod(t.createdOn));
   const completed = repTasks.filter(t => t.status === "Done" && inPeriod(t.doneOn));
-  const pending = repTasks.filter(t => t.status !== "Done" && t.createdOn <= repEnd);
-  const overdue = pending.filter(t => t.due && t.due < repEnd);
+  const pending = repTasks.filter(openAtEnd);
+  const overdue = pending.filter(t => t.due && t.due < cut);
   
   // Developer Breakdown
   const devStats = devs().map(d => {
     const dTasks = repTasks.filter(t => t.assignee === d.id);
     const dDone = dTasks.filter(t => t.status === "Done" && inPeriod(t.doneOn)).length;
-    const dPend = dTasks.filter(t => t.status !== "Done" && t.createdOn <= repEnd).length;
+    const dPend = dTasks.filter(openAtEnd).length;
     return `<tr><td>${esc(d.name)}</td><td>${dTasks.length}</td><td>${dDone}</td><td>${dPend}</td></tr>`;
   }).join("");
 
   // Period Updates & Blockers
   const repUpdates = updates.filter(u => inPeriod(u.date));
-  const blockers = repUpdates.filter(u => u.blocker).map(u => `<li><b>${esc(pname(u.projectId))}:</b> ${esc(u.blocker)} (${esc(nm(u.userId))})</li>`).join("") || "<li>No blockers reported in this period.</li>";
+  const blockers = repUpdates.filter(u => u.blocker || u.reason).map(u => `<li><b>${esc(pname(u.projectId))}:</b> ${esc([u.blocker, u.reason].filter(Boolean).join(" · "))} (${esc(nm(u.userId))})</li>`).join("") || "<li>No blockers reported in this period.</li>";
 
   const rTitle = repType.charAt(0).toUpperCase() + repType.slice(1) + " Executive Summary";
 
@@ -518,42 +692,35 @@ function vReports() {
     <button data-rep="monthly" class="${repType==="monthly"?"on":""}">Monthly</button>
   </div>
   
-  <div class="card row" style="justify-content:space-between;">
-    <div>
-      <label style="display:inline">Start: <input type="date" id="rs" value="${repStart}"></label>
-      <label style="display:inline; margin-left:10px;">End: <input type="date" id="re" value="${repEnd}"></label>
-    </div>
-    <button class="pri" onclick="printReport('${rTitle}')">Export PDF / Print</button>
+  <div class="filters">
+    <label>Start<input type="date" id="rs" value="${repStart}"></label>
+    <label>End<input type="date" id="re" value="${repEnd}"></label>
+    <div class="actions"><button class="pri" onclick="printReport('${rTitle}')">Export PDF / Print</button></div>
   </div>
 
-  <div id="reportContent" class="card" style="background:#fff;">
-    <h2 style="margin-top:0; color:var(--ac);">${rTitle}</h2>
-    <div class="grid" style="margin-bottom:20px;">
-      <div style="background:var(--bg); padding:12px; border-radius:8px;"><b>${created.length}</b> New Tasks</div>
-      <div style="background:var(--ok); padding:12px; border-radius:8px;"><b>${completed.length}</b> Completed</div>
-      <div style="background:var(--warn); padding:12px; border-radius:8px;"><b>${pending.length}</b> In Progress</div>
-      <div style="background:var(--bad); padding:12px; border-radius:8px; color:#fff;"><b>${overdue.length}</b> Overdue</div>
+  <div id="reportContent" class="card report">
+    <h2>${rTitle}</h2>
+    <div class="tiles">
+      <div class="tile"><div class="tn">${created.length}</div><div class="tl">New tasks</div></div>
+      <div class="tile ok"><div class="tn">${completed.length}</div><div class="tl">Completed</div></div>
+      <div class="tile"><div class="tn">${pending.length}</div><div class="tl">Pending</div></div>
+      <div class="tile ${overdue.length?"bad":""}"><div class="tn">${overdue.length}</div><div class="tl">Overdue</div></div>
     </div>
 
-    <h3>Developer Breakdown</h3>
-    <table style="width:100%; border-collapse:collapse; margin-bottom:20px;" border="1">
-      <tr style="background:#eee;"><th>Developer</th><th>Total Touched</th><th>Completed</th><th>Pending at Period End</th></tr>
-      ${devStats}
-    </table>
+    <h3>Developer breakdown</h3>
+    <div class="scroll"><table class="slim"><tr><th>Developer</th><th>Total touched</th><th>Completed</th><th>Pending at period end</th></tr>${devStats||'<tr><td colspan="4">No developers yet.</td></tr>'}</table></div>
 
-    <h3>Active Blockers & Delays Logged</h3>
-    <ul style="margin:0 0 20px 20px; padding:0;">${blockers}</ul>
+    <h3>Blockers and delays</h3>
+    <ul>${blockers}</ul>
 
-    <h3>Task Log (${repStart} to ${repEnd})</h3>
-    <table style="width:100%; border-collapse:collapse; font-size:12px;" border="1">
-      <tr style="background:#eee;"><th>Task</th><th>Project</th><th>Status</th><th>Created</th><th>Done On</th></tr>
-      ${repTasks.map(t => `<tr><td>${esc(t.title)}</td><td>${esc(pname(t.projectId))}</td><td>${esc(t.status)}</td><td>${esc(t.createdOn)}</td><td>${esc(t.doneOn||"—")}</td></tr>`).join("")}
-    </table>
+    <h3>Task log (${fmtD(repStart)} to ${fmtD(repEnd)})</h3>
+    <div class="scroll"><table class="slim"><tr><th>Task</th><th>Project</th><th>Status</th><th>Created</th><th>Done on</th></tr>
+      ${repTasks.map(t => `<tr><td>${esc(t.title)}</td><td>${esc(pname(t.projectId))}</td><td>${esc(t.status)}</td><td class="nw">${dt(t.createdOn)}</td><td class="nw">${dt(t.doneOn)}</td></tr>`).join("")||'<tr><td colspan="5">No tasks in this period.</td></tr>'}</table></div>
   </div>`;
 }
 function vTasks(){
   const list=tasks.filter(t=>(!tf.p||t.projectId===tf.p)&&(!tf.d||t.assignee===tf.d)&&(tsub==="all"||(tsub==="dev")===(t.createdByRole==="developer"))).sort((a,b)=>porder(a.projectId)-porder(b.projectId)||tcmp(a,b));
-  const rows=list.filter(dateOk).map(t=>`<tr><td><b>${esc(pname(t.projectId))}</b></td><td>${esc(t.title)}${t.note?`<div class="mu">${esc(t.note)}</div>`:""}<div>${imgs(t)}</div>${prs(t)}</td><td>${esc(nm(t.assignee))}</td><td>${t.createdByRole==="admin"?"Admin":"Developer"}</td><td><input type="date" data-t="due" data-id="${t.id}" value="${esc(t.due)}"></td><td>${psel(t)}</td><td>${tsel(t)}</td><td><button data-act="edit" data-id="${t.id}">Edit</button> <button data-act="deltask" data-id="${t.id}" class="${delId===t.id?"pri":""}">${delId===t.id?"Confirm delete":"Delete"}</button></td></tr>`).join("");
+  const rows=list.filter(dateOk).map(t=>`<tr><td data-l="Project"><b>${esc(pname(t.projectId))}</b></td><td class="txt" data-l="Task"><div>${esc(t.title)}${odTag(t)}</div>${t.note?`<div class="mu">${esc(t.note)}</div>`:""}${imgs(t)}${prs(t)}</td><td data-l="Developer">${esc(nm(t.assignee))}<div class="mu">${t.createdByRole==="admin"?"Assigned by admin":"Added by developer"}</div></td><td data-l="Due"><input type="date" data-t="due" data-id="${t.id}" value="${esc(t.due)}"></td><td data-l="Priority">${psel(t)}</td><td data-l="Status">${tsel(t)}</td><td><div class="cell-actions"><button class="btn-sm" data-act="edit" data-id="${t.id}">Edit</button>${delBtn("deltask",t.id)}</div></td></tr>`).join("");
   const po=projects.slice().sort(byOrder).map(p=>[p.id,p.name]),dv=devs().map(d=>[d.id,d.name]);
 
   const C=[["all","All"],["today","Today"],["week","This week"],["upcoming","Upcoming"],["overdue","Overdue"],["todo","To Do"],["nodate","No due date"],["done","Done"]];
@@ -561,33 +728,149 @@ function vTasks(){
   const pfOpts = ["","High","Medium","Low"].map(k=>`<option value="${k}" ${pf===k?"selected":""}>${k||"All"}</option>`).join("");
 
   return `${editPanel(false)}<div class="tabs">${[["all","All Tasks"],["admin","Assigned by Admin"],["dev","Logged by Developers"]].map(([k,l])=>`<button data-act="tsub" data-k="${k}" class="${tsub===k?"on":""}">${l}</button>`).join("")}</div>
-  <div class="row" style="margin-bottom:12px; align-items:flex-end;">
-    <label style="display:inline">Project <select data-tf="p"><option value="">All</option>${opts(po,tf.p)}</select></label>
-    <label style="display:inline">Developer <select data-tf="d"><option value="">All</option>${opts(dv,tf.d)}</select></label>
-    <label style="display:inline">Timeline <select data-filter="df">${dfOpts}</select></label>
-    <label style="display:inline">Priority <select data-filter="pf">${pfOpts}</select></label>
-    <div style="display:flex; gap:6px; align-items:center;">
-      <span class="mu">Due:</span>
-      <input type="date" data-dr="from" value="${esc(dfrom)}" style="width:110px">
-      <span class="mu">to</span>
-      <input type="date" data-dr="to" value="${esc(dto)}" style="width:110px">
-      <button data-act="dfclear" style="margin-left:4px;">Clear</button>
-    </div>
-    <div style="margin-left:auto; display:flex; gap:6px;">
-      ${tsub==="dev"?"":createTrigger("task","Create task")}
-      <button class="pri" data-act="exp" data-k="csv">Export CSV</button>
-      <button class="pri" data-act="exp" data-k="pdf">PDF</button>
-    </div>
+  <div class="filters">
+    <label>Project<select data-tf="p"><option value="">All</option>${opts(po,tf.p)}</select></label>
+    <label>Developer<select data-tf="d"><option value="">All</option>${opts(dv,tf.d)}</select></label>
+    <label>Timeline<select data-filter="df">${dfOpts}</select></label>
+    <label>Priority<select data-filter="pf">${pfOpts}</select></label>
+    <label>Due from<input type="date" data-dr="from" value="${esc(dfrom)}"></label>
+    <label>Due to<input type="date" data-dr="to" value="${esc(dto)}"></label>
+    <button data-act="dfclear">Clear</button>
+    <div class="actions"><button data-act="exp" data-k="csv">Export CSV</button><button data-act="exp" data-k="pdf">PDF</button>${createTrigger("task","Create task")}</div>
   </div>
-  ${exportBar("admin",list)}<div class="scroll"><table><tr><th>Project</th><th>Task</th><th>Developer</th><th>Added by</th><th>Due</th><th>Priority</th><th>Status</th><th></th></tr>${rows||'<tr><td colspan="8">No tasks yet.</td></tr>'}</table></div>`;
+  ${exportBar("admin",list)}<div class="scroll"><table class="stack"><tr><th>Project</th><th>Task</th><th>Developer</th><th>Due</th><th>Priority</th><th>Status</th><th></th></tr>${rows||`<tr><td colspan="7">${list.length?"No tasks match these filters.":"No tasks yet."}</td></tr>`}</table></div>`;
 }
+// Bugs follow the way uBugtrack works: tickets under a project, status tabs with counts, a label, a priority and one timeline.
+const BS=["Waiting","Open","In progress","Fixed/Done","Ready for Testing","Closed","Won't Do"],BP=["Emergency","Urgent","High","Normal","Low"],BL=["Bug","Enhancement","Task"];
+const bopts=(arr,sel)=>arr.map(x=>`<option ${x===sel?"selected":""}>${esc(x)}</option>`).join("");
+const stKey=x=>"st"+BS.indexOf(x);
+const bugNo=b=>"#"+(b.no||0);
+const bugOpen=b=>!["Closed","Won't Do"].includes(b.status);
+const bugUrgent=b=>bugOpen(b)&&["Emergency","Urgent"].includes(b.priority);
+const bugsIn=()=>bugs.filter(b=>bf.p==="*"||b.projectId===bf.p);   // "*" means all projects
+const bugTag=b=>`<span class="lb-${esc(b.label)} blabel">${esc(b.label)}</span>`;
+const priTag=b=>`<span class="pri-tag"><i class="pr${BP.indexOf(b.priority)}"></i>${esc(b.priority)}</span>`;
+const bugDev=b=>b.assignee?b.assigneeName||"Removed user":"Not assigned";
+const day=ts=>ts?fmtD(iso(new Date(ts))):"\u2014";
+const when=ts=>day(ts)+", "+new Date(ts).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+function since(ts){const m=Math.max(0,Math.floor((Date.now()-ts)/60000)),u=(n,w)=>n+" "+w+(n===1?"":"s");
+  return m<1?"just now":m<60?u(m,"min"):m<1440?u(Math.floor(m/60),"hour"):m<43200?u(Math.floor(m/1440),"day"):u(Math.floor(m/43200),"month")}
+const BQ={active:["Active",bugOpen],mine:["Assigned to me",b=>bugOpen(b)&&b.assignee===me.id],total:["Total",()=>true]};
+const bugQ=k=>BQ[k]||[k,b=>b.status===k];
+// The developer moves a ticket up to Ready for Testing. The admin or the person who reported it closes or reopens it.
+function bugNext(b){
+  if(isAdmin)return BS;
+  const can=[...(b.assignee===me.id?BS.slice(0,5):[]),...(b.createdBy===me.id?["Open","Closed","Won't Do"]:[])];
+  return BS.filter(x=>x===b.status||can.includes(x));
+}
+const bugCanDelete=b=>isAdmin||(b.createdBy===me.id&&b.status==="Open");
+const bugOwn=b=>isAdmin||b.createdBy===me.id;
+const bugSort=(a,b)=>BP.indexOf(a.priority)-BP.indexOf(b.priority)||b.updatedTs-a.updatedTs;
+function bugList(){
+  return bugsIn().filter(b=>bugQ(bf.q)[1](b)&&(!bf.d||(b.assignee||"none")===bf.d)&&(!bf.pr||b.priority===bf.pr)&&(!bf.l||b.label===bf.l))
+    .sort((a,b)=>bugOpen(b)-bugOpen(a)||bugSort(a,b));
+}
+function bugDevOpts(b,first){
+  const dv=devs().map(d=>[d.id,d.name]);if(b.assignee&&!dv.some(x=>x[0]===b.assignee))dv.unshift([b.assignee,bugDev(b)]);
+  return`<option value="">${first}</option>${opts(dv,b.assignee)}`;
+}
+function bugTable(list,all,empty){
+  const rows=list.map(b=>{const c=(b.comments||[]).length;return`<tr class="${b.priority==="Emergency"&&bugOpen(b)?"hot":""}"><td data-l="ID" class="mu">${bugNo(b)}</td>${all?`<td data-l="Project"><button class="lnk" data-act="bugproj" data-id="${esc(b.projectId)}">${esc(pname(b.projectId))}</button></td>`:""}
+    <td class="txt" data-l="Summary">${bugTag(b)} <button class="lnk" data-act="bugview" data-id="${b.id}">${esc(b.title)}</button>${c?` <span class="mu">${c} comment${c===1?"":"s"}</span>`:""}</td>
+    <td data-l="Assigned">${isAdmin?`<select data-bk="assignee" data-id="${b.id}" aria-label="Assigned to">${bugDevOpts(b,"Not assigned")}</select>`:esc(bugDev(b))}</td>
+    <td data-l="Status"><select class="bst ${stKey(b.status)}" data-bk="status" data-id="${b.id}" aria-label="Status">${bopts(bugNext(b),b.status)}</select></td>
+    <td data-l="Priority">${priTag(b)}</td><td data-l="Created" class="nw" title="${when(b.createdTs)}">${since(b.createdTs)}</td><td data-l="Updated" class="nw" title="${when(b.updatedTs)}">${since(b.updatedTs)}</td></tr>`}).join("");
+  return`<div class="scroll"><table class="stack bugs"><tr><th>ID</th>${all?"<th>Project</th>":""}<th>Summary</th><th>Assigned</th><th>Status</th><th>Priority</th><th>Created</th><th>Updated</th></tr>${rows||`<tr><td colspan="8">${empty}</td></tr>`}</table></div>`;
+}
+function vBugHome(){
+  if(!projects.length)return`<div class="card">No projects yet. Bugs are kept under a project, so ${isAdmin?"create a project first":"ask your admin to assign one to you"}.</div>`;
+  const act=bugs.filter(bugOpen),urg=act.filter(bugUrgent),wk=Date.now()-7*864e5;
+  const closed=bugs.filter(b=>!bugOpen(b)&&(b.history||[]).some(h=>h.ts>=wk&&["Closed","Won't Do"].includes(h.status))).length;
+  const avg=act.length?since(act.reduce((t,b)=>t+b.createdTs,0)/act.length):"\u2014";
+  const tile=(n,l,sub,c="")=>`<div class="tile ${c}"><div class="tl">${l}</div><div class="tn">${n}</div><div class="tl">${sub}</div></div>`;
+  const card=(id,name,sub,list)=>{
+    const n=f=>list.filter(f).length,u=n(bugUrgent),open=n(bugOpen),shut=list.length-open;
+    return`<button class="pcard" data-act="bugproj" data-id="${esc(id)}"><span class="pc-top"><b>${esc(name)}</b><span class="count">${open}</span></span><span class="mu">${esc(sub)}</span>
+      <span class="sb"><i class="d" style="width:${list.length?shut/list.length*100:0}%"></i></span><span class="mu">${u?`<b class="late">${u} urgent</b> \u00b7 `:""}${n(b=>b.status==="Ready for Testing")} to test \u00b7 ${shut} closed</span></button>`};
+  const openIn=p=>act.filter(b=>b.projectId===p.id).length,ps=projects.slice().sort((a,b)=>openIn(b)-openIn(a)||byOrder(a,b));
+  const mine=act.filter(b=>b.assignee===me.id).sort(bugSort),recent=act.slice().sort((a,b)=>b.updatedTs-a.updatedTs).slice(0,10);
+  return`<div class="tiles">${tile(act.length,"Active tickets",`in ${new Set(act.map(b=>b.projectId)).size} of ${projects.length} projects`)}${isAdmin?tile(act.filter(b=>!b.assignee).length,"Not assigned","need a developer"):tile(mine.length,"Assigned to me",mine.filter(b=>b.status==="In progress").length+" in progress")}
+    ${tile(urg.length,"Urgent",urg.filter(b=>b.priority==="Emergency").length+" emergency",urg.length?"bad":"")}${tile(act.filter(b=>b.status==="Ready for Testing").length,"Ready to test","waiting for a check")}${tile("+"+bugs.filter(b=>b.createdTs>=wk).length+" / "+closed,"Last 7 days","created / closed")}${tile(avg,"Average age","of active tickets")}</div>
+  <h2 class="bh">Projects</h2><div class="pcards">${ps.map(p=>card(p.id,p.name,p.assignee?"Developer: "+nm(p.assignee):p.taskOnly?grp(p):"No developer assigned",bugs.filter(b=>b.projectId===p.id))).join("")}${card("*","All projects","Every ticket in one list",bugs)}</div>
+  <h2 class="bh">${isAdmin?"Recently updated tickets":"My assigned tickets"}</h2>${bugTable(isAdmin?recent:mine,true,isAdmin?"No active tickets.":"Nothing is assigned to you.")}`;
+}
+function vBugs(){
+  if(bugId){const b=bugs.find(x=>x.id===bugId);if(b)return vBug(b);bugId=null}
+  if(!bf.p)return vBugHome();
+  const all=bf.p==="*",scope=bugsIn();
+  const tabs=[...BS,"active",...(isAdmin?[]:["mine"]),"total"].map(k=>{const [l,f]=bugQ(k);return`<button class="btab ${BS.includes(k)?stKey(k):""} ${bf.q===k?"on":""}" data-act="bugq" data-k="${esc(k)}" aria-pressed="${bf.q===k}"><b>${scope.filter(f).length}</b><span>${esc(l)}</span></button>`}).join("");
+  const sel=(k,label,arr)=>`<label>${label}<select data-bf="${k}"><option value="">All</option>${opts(arr,bf[k])}</select></label>`;
+  return`<div class="crumb"><button data-act="bugback">\u2190 Bugs</button><select data-bf="p" aria-label="Project">${opts([...projects.slice().sort(byOrder).map(p=>[p.id,p.name]),["*","All projects"]],bf.p)}</select>
+    <div class="actions"><button data-act="bugcsv">Export CSV</button>${createTrigger("bug","Report bug")}</div></div>
+  <div class="btabs">${tabs}</div>
+  <div class="filters">${isAdmin?sel("d","Assigned",[...devs().map(d=>[d.id,d.name]),["none","Not assigned"]]):""}${sel("pr","Priority",BP.map(x=>[x,x]))}${sel("l","Label",BL.map(x=>[x,x]))}<button data-act="bfclear">Clear</button>
+    ${all?"":`<div class="quick" data-keep="quick:${esc(bf.p)}:${scope.length}"><input id="b_quick" aria-label="New ticket title" placeholder="Type a title to add a ticket quickly"><button data-act="bugquick">Create</button></div>`}</div>
+  ${bugTable(bugList(),all,scope.length?"No tickets match this view.":"No tickets in this project yet. Choose Report bug to add the first one.")}`;
+}
+function vBug(b){
+  const own=bugOwn(b),text=(l,v)=>v?`<h3>${l}</h3><div class="project-text">${esc(v)}</div>`:"";
+  const line=[...(b.comments||[]).map(c=>({...c,c:1})),...(b.history||[])].sort((x,y)=>x.ts-y.ts);
+  const by=n=>`<span class="av" aria-hidden="true">${esc(String(n||"?").trim().charAt(0).toUpperCase())}</span>`;
+  const next=bugNext(b);
+  const tl=line.map(h=>h.c?`<div class="tlc">${by(h.by)}<div><b>${esc(h.by)}</b> <span class="mu">${when(h.ts)}</span>${h.text?`<div class="project-text">${esc(h.text)}</div>`:""}${imgs(h)}</div></div>`
+    :`<div class="tle"><b>${esc(h.by)}</b> ${h.assigned?h.assigned==="nobody"?"removed the developer":`assigned this to <b>${esc(h.assigned)}</b>`:h===b.history[0]?"reported this":`changed the status to <span class="bst ${stKey(h.status)}">${esc(h.status)}</span>`} <span class="mu">${when(h.ts)}</span></div>`).join("");
+  const pick=(k,arr,v)=>own?`<select data-bk="${k}" data-id="${b.id}" aria-label="${k}">${bopts(arr,v)}</select>`:"";
+  return`<div class="crumb"><button data-act="bugclose">\u2190 ${bf.p?(bf.p==="*"?"All projects":esc(pname(bf.p))):"Bugs"}</button><span class="mu">${esc(pname(b.projectId))} ${bugNo(b)}</span>
+    <div class="actions">${own||b.assignee===me.id?editBtn("bugedit",b.id):""}${bugCanDelete(b)?delBtn("delbug",b.id):""}</div></div>
+  <div class="bug"><aside class="bpane bprops">
+    <fieldset><legend>Status</legend>${BS.map(x=>`<label class="${next.includes(x)?"":"off"}"><input type="radio" name="bst" value="${esc(x)}" data-bk="status" data-id="${b.id}" ${x===b.status?"checked":""} ${next.includes(x)?"":"disabled"}><span class="bst ${stKey(x)}">${esc(x)}</span></label>`).join("")}</fieldset>
+    <div><h3>Label</h3>${pick("label",BL,b.label)||bugTag(b)}</div><div><h3>Priority</h3>${pick("priority",BP,b.priority)||priTag(b)}</div>
+    <div><h3>Assigned to</h3>${isAdmin?`<select data-bk="assignee" data-id="${b.id}" aria-label="Assigned to">${bugDevOpts(b,"Not assigned")}</select>`:esc(bugDev(b))}</div>
+    <div><h3>Reported by</h3>${esc(b.reporterName)}<div class="mu">${day(b.createdTs)}</div></div></aside>
+  <section class="bpane bmain"><h2>${bugTag(b)} ${esc(b.title)}</h2>
+    ${text("Steps to reproduce",b.steps)}${text("Actual result",b.actualResult)}${text("Expected result",b.expectedResult)}${text("Developer note",b.fixNote)}
+    ${b.steps||b.actualResult||b.expectedResult?"":'<div class="mu">No steps written yet. Choose Edit to add them.</div>'}
+    ${(b.images||[]).length?`<h3>Screenshots</h3><div class="shots">${imgs(b)}</div>`:""}
+    <h3>Comments and activity</h3>${tl}
+    <div class="cbox" data-keep="cmt:${b.id}:${(b.comments||[]).length}"><textarea id="b_comment" rows="3" aria-label="Comment" placeholder="Write a comment"></textarea>
+      <div class="row"><input id="b_cfiles" type="file" aria-label="Add screenshots to the comment" accept="image/png,image/jpeg,image/gif,image/webp" multiple><button class="pri" data-act="bugcomment" data-id="${b.id}">Add comment</button></div></div></section></div>`;
+}
+function bugForm(kind,cancel){
+  const b=kind==="bug"?{priority:"Normal",label:"Bug",status:"Open",projectId:bf.p==="*"?"":bf.p}:bugs.find(x=>x.id===createDrawerProjectId);
+  if(!b)return"";
+  const add=kind==="bug",own=add||isAdmin||b.createdBy===me.id,note=!add&&(isAdmin||b.assignee===me.id),dis=own?"":"disabled";
+  const po=projects.slice().sort(byOrder).map(p=>[p.id,p.name]);
+  if(!add&&!po.some(x=>x[0]===b.projectId))po.unshift([b.projectId,pname(b.projectId)]);
+  const dv=devs().map(d=>[d.id,d.name]);if(b.assignee&&!dv.some(x=>x[0]===b.assignee))dv.unshift([b.assignee,bugDev(b)]);
+  const area=(id,label,v)=>`<label>${label}<textarea id="${id}" rows="${id==="b_steps"?5:3}" ${dis}>${esc(v||"")}</textarea></label>`;
+  return`<div class="card"><div class="grid">
+    ${add?"":`<div class="mu">${bugNo(b)}</div>`}<label>Title<input id="b_title" value="${esc(b.title||"")}" ${dis}></label>
+    <label>Project<select id="b_project" ${add||isAdmin?"":"disabled"}>${add?'<option value="">Select\u2026</option>':""}${opts(po,b.projectId)}</select></label>
+    ${isAdmin?`<label>Developer<select id="b_dev"><option value="">${add?"Same as the project\u2019s developer":"Not assigned"}</option>${opts(dv,b.assignee)}</select></label>`:""}
+    <div class="two"><label>Label<select id="b_label" ${dis}>${bopts(BL,b.label)}</select></label><label>Priority<select id="b_pri" ${dis}>${bopts(BP,b.priority)}</select></label></div>
+    ${add?"":`<label>Status<select id="b_status">${bopts(bugNext(b),b.status)}</select></label>`}
+    ${area("b_steps","Steps to reproduce",b.steps)}${area("b_actual","Actual result",b.actualResult)}${area("b_expected","Expected result",b.expectedResult)}
+    ${(b.images||[]).length?`<div><div class="mu">Screenshots${own?" (tick any to remove)":""}</div><div class="shots">${b.images.map((i,k)=>`<div>${imgs({images:[i]})}${own?`<input type="checkbox" data-rmshot="${k}" aria-label="Remove screenshot ${k+1}">`:""}</div>`).join("")}</div></div>`:""}
+    ${own?'<label>Add screenshots (optional, up to 3, 4 MB each)<input id="b_files" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple></label>':""}
+    ${note?`<label>Developer note (what was fixed)<textarea id="b_note" rows="3">${esc(b.fixNote||"")}</textarea></label>`:""}
+  </div><div class="row" style="margin-top:16px"><button class="pri" data-act="${add?"addbug":"bugsave"}" data-id="${b.id||""}">${add?"Report bug":"Save changes"}</button>${cancel}</div></div>`;
+}
+app.addEventListener("change",async e=>{
+  const k=e.target.dataset.bf,bk=e.target.dataset.bk,id=e.target.dataset.id;
+  if(k){bf[k]=e.target.value;blur();render();return}
+  if(!bk)return;
+  const v=e.target.value;blur();
+  try{await db.doc("bugs/"+id).update({[bk]:v||null});toast(bk==="status"?"Status changed to "+v:bk==="assignee"?(v?"Assigned to "+nm(v):"Developer removed"):"Saved")}catch(err){alert(err.message||String(err))}
+  render();
+});
+app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="b_quick"){e.preventDefault();$("[data-act=bugquick]").click()}});
 function vMeetings(){
   const list = meetings.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"") || (b.createdTs||0) - (a.createdTs||0));
   const rows = list.map(m=>`<tr data-meeting-row="${m.id}" style="cursor:pointer">
     <td><button data-act="meetingtoggle" data-id="${m.id}" aria-expanded="${expandedMeetingId===m.id}" style="border:0;background:transparent;padding:0;text-align:left"><span aria-hidden="true">${expandedMeetingId===m.id?"▾":"▸"}</span> <b>${esc(pname(m.projectId))}</b></button></td>
     <td style="white-space:nowrap">${dt(m.date)}</td>
     <td>${esc(String(m.mom||"").replace(/\s+/g," ").slice(0,100))}${String(m.mom||"").length>100?"…":""}</td>
-    <td><button data-act="delmeeting" data-id="${m.id}" class="btn-sm ${delId===m.id?"pri":""}">${delId===m.id?"Confirm":"Delete"}</button></td>
+    <td>${isAdmin||m.createdBy===me.id?`<div class="cell-actions">${editBtn("meetingedit",m.id)}${delBtn("delmeeting",m.id)}</div>`:""}</td>
   </tr>${expandedMeetingId===m.id?`<tr><td colspan="4" style="white-space:pre-wrap">${esc(m.mom||"")}</td></tr>`:""}`).join("");
 
   return `<div class="list-toolbar">${createTrigger("meeting","Create meeting")}</div>
@@ -595,46 +878,34 @@ function vMeetings(){
 }
 function vMyTasks(){
   const list=tasks.filter(t=>t.assignee===me.id).sort(tcmp);
-  const rows=list.filter(dateOk).map(t=>`<tr><td><b>${esc(pname(t.projectId))}</b></td><td>${esc(t.title)}<div>${imgs(t)}</div>${prs(t)}</td><td>${t.createdByRole==="admin"?"Assigned by admin":"Added by you"}</td><td>${dt(t.due)}</td><td>${psel(t)}</td><td>${tsel(t)}</td><td><input data-t="note" data-id="${t.id}" value="${esc(t.note)}" placeholder="Add a note"></td><td><button data-act="edit" data-id="${t.id}">Edit</button> ${t.createdByRole==="developer"?`<button data-act="deltask" data-id="${t.id}" class="${delId===t.id?"pri":""}">${delId===t.id?"Confirm delete":"Delete"}</button>`:""}</td></tr>`).join("");
+  const rows=list.filter(dateOk).map(t=>`<tr><td data-l="Project"><b>${esc(pname(t.projectId))}</b></td><td class="txt" data-l="Task"><div>${esc(t.title)}${odTag(t)}</div><div class="mu">${t.createdByRole==="admin"?"Assigned by admin":"Added by you"}</div>${imgs(t)}${prs(t)}</td><td class="nw" data-l="Due">${dt(t.due)}</td><td data-l="Priority">${psel(t)}</td><td data-l="Status">${tsel(t)}</td><td data-l="Note"><input data-t="note" data-id="${t.id}" value="${esc(t.note)}" aria-label="Note" placeholder="Add a note"></td><td><div class="cell-actions"><button class="btn-sm" data-act="edit" data-id="${t.id}">Edit</button>${t.createdByRole==="developer"?delBtn("deltask",t.id):""}</div></td></tr>`).join("");
+  const cnt=f=>list.filter(f).length,late=cnt(isOd);
+  const tile=(n,l,c="")=>`<div class="tile ${c}"><div class="tn">${n}</div><div class="tl">${l}</div></div>`;
+  const tiles=`<div class="tiles">${tile(cnt(t=>t.status!=="Done"&&t.status!=="In Progress"),"To do")}${tile(cnt(t=>t.status==="In Progress"),"In progress")}${tile(late,"Overdue",late?"bad":"")}${tile(cnt(t=>t.status==="Done"),"Done","ok")}</div>`;
 
   const C=[["all","All"],["today","Today"],["week","This week"],["upcoming","Upcoming"],["overdue","Overdue"],["todo","To Do"],["nodate","No due date"],["done","Done"]];
   const dfOpts = C.map(([k,l])=>`<option value="${k}" ${df===k?"selected":""}>${l}</option>`).join("");
   const pfOpts = ["","High","Medium","Low"].map(k=>`<option value="${k}" ${pf===k?"selected":""}>${k||"All"}</option>`).join("");
 
-  return `${editPanel(true)}<div class="row" style="margin-bottom:12px; align-items:flex-end;">
-    <label style="display:inline">Timeline <select data-filter="df">${dfOpts}</select></label>
-    <label style="display:inline">Priority <select data-filter="pf">${pfOpts}</select></label>
-    <div style="display:flex; gap:6px; align-items:center;">
-      <span class="mu">Due:</span>
-      <input type="date" data-dr="from" value="${esc(dfrom)}" style="width:110px">
-      <span class="mu">to</span>
-      <input type="date" data-dr="to" value="${esc(dto)}" style="width:110px">
-      <button data-act="dfclear" style="margin-left:4px;">Clear</button>
-    </div>
-    <div style="margin-left:auto; display:flex; gap:6px;">
-      ${projects.some(p=>p.assignee===me.id)?createTrigger("task","Create task"):""}
-      <button class="pri" data-act="exp" data-k="csv">Export CSV</button>
-      <button class="pri" data-act="exp" data-k="pdf">PDF</button>
-    </div>
+  return `${editPanel(true)}${tiles}<div class="filters">
+    <label>Timeline<select data-filter="df">${dfOpts}</select></label>
+    <label>Priority<select data-filter="pf">${pfOpts}</select></label>
+    <label>Due from<input type="date" data-dr="from" value="${esc(dfrom)}"></label>
+    <label>Due to<input type="date" data-dr="to" value="${esc(dto)}"></label>
+    <button data-act="dfclear">Clear</button>
+    <div class="actions"><button data-act="exp" data-k="csv">Export CSV</button><button data-act="exp" data-k="pdf">PDF</button>${projects.some(p=>p.assignee===me.id)?createTrigger("task","Create task"):""}</div>
   </div>
-  ${exportBar("mine",list)}<div class="scroll"><table><tr><th>Project</th><th>Task</th><th>Source</th><th>Due / date</th><th>Priority</th><th>Status</th><th>Note</th><th></th></tr>${rows||'<tr><td colspan="8">No tasks yet. Tasks your admin assigns appear here.</td></tr>'}</table></div>`;
+  ${exportBar("mine",list)}<div class="scroll"><table class="stack"><tr><th>Project</th><th>Task</th><th>Due</th><th>Priority</th><th>Status</th><th>Note</th><th></th></tr>${rows||`<tr><td colspan="7">${list.length?"No tasks match these filters.":"No tasks yet. Tasks your admin assigns appear here."}</td></tr>`}</table></div>`;
 }
 app.addEventListener("change",async e=>{
   const k=e.target.dataset.tf;if(k){tf[k]=e.target.value;e.target.blur();render();return}
-  const t=e.target.dataset.t,id=e.target.dataset.id;if(!t)return;
-  const v=e.target.value;
-  const taskObj = tasks.find(x => x.id === id);
-  const u={[t]:v,updatedTs:Date.now()};
-  
-  if(t==="status"){
-    u.doneOn=v==="Done"?today():"";
-    const hist = taskObj.statusHistory || [];
-    u.statusHistory = [...hist, {status: v, ts: Date.now(), date: today()}];
-  }
-  
-  try{await db.doc("tasks/"+id).update(u)}catch(err){alert("Could not save: "+(err.message||err.code||err))}
+  const t=e.target.dataset.t,id=e.target.dataset.id;if(!t||halfDate(e.target))return;
+  const v=e.target.value,u={[t]:v,updatedTs:Date.now()};
+  if(t==="status")u.doneOn=v==="Done"?today():"";
+  if(e.target.tagName==="SELECT")e.target.blur();
+  try{await db.doc("tasks/"+id).update(u);toast("Saved")}catch(err){alert(err.message||String(err));render()}
 });
-function vAccount(){return`<div class="card" style="max-width:380px"><b>Change my password</b><label style="margin-top:8px">New password<input id="np1" type="password"></label><div class="row" style="margin-top:8px"><button class="pri" data-act="chpw">Save password</button>${note?`<span class="fl ok">${esc(note)}</span>`:""}</div></div>`}
+function vAccount(){return`<div class="card" style="max-width:380px"><b>Change my password</b><label style="margin-top:8px">New password<input id="np1" data-keep="np1" type="password" autocomplete="new-password"></label><div class="row" style="margin-top:8px"><button class="pri" data-act="chpw">Save password</button></div></div>`}
 function weekDays(){const d=[];for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()-i);d.push(iso(x))}return d}
 const openX=new Set();
 app.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.x){d.open?openX.add(d.dataset.x):openX.delete(d.dataset.x)}},true);
@@ -654,92 +925,115 @@ const fd=d=>{const x=new Date(d+"T00:00:00");return x.toLocaleDateString(undefin
 function ago(ts){if(!ts)return"never";const n=Math.floor((Date.now()-ts)/864e5);return n<=0?"today":n===1?"yesterday":n+" days ago"}
 function vAdminUpdate(){
   const rows=updates.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.ts||0)-(a.ts||0)).map(u=>`<tr>
-    <td style="white-space:nowrap">${dt(u.date)}</td><td>${esc(pname(u.projectId))}</td><td>${esc(nm(u.userId))}</td><td>${esc(u.status||"—")}</td><td>${esc(u.task||"—")}</td>
+    <td style="white-space:nowrap">${dt(u.date)}</td><td>${esc(pname(u.projectId))}</td><td>${esc(nm(u.userId))}</td><td>${esc(u.status||"—")}</td><td class="txt">${esc(u.task||"—")}</td><td><div class="cell-actions">${editBtn("updateedit",u.id)}${delBtn("delupdate",u.id)}</div></td>
   </tr>`).join("");
   return`<div class="list-toolbar">${createTrigger("update","Create update")}</div>
-  <div class="scroll"><table><tr><th>Date</th><th>Project</th><th>Developer</th><th>Status</th><th>Work done</th></tr>${rows||'<tr><td colspan="5" class="mu">No updates added yet.</td></tr>'}</table></div>`;
+  <div class="scroll"><table><tr><th>Date</th><th>Project</th><th>Developer</th><th>Status</th><th>Work done</th><th>Actions</th></tr>${rows||'<tr><td colspan="6" class="mu">No updates added yet.</td></tr>'}</table></div>`;
 }
 function createTrigger(kind,label,id){
   return`<button class="pri" data-act="createopen" data-k="${kind}"${id?` data-id="${id}"`:""}>${label}</button>`;
 }
 function createFormContent(){
+  const eid=createDrawerProjectId,cancel='<button data-act="createclose">Cancel</button>';
+  if(["bug","bugedit"].includes(createDrawerKind))return bugForm(createDrawerKind,cancel);
+  if(createDrawerKind==="devedit"){
+    const d=users.find(x=>x.id===eid);if(!d)return"";
+    return`<div class="card"><div class="grid"><label>Full name<input id="de_name" value="${esc(d.name)}"></label><label>Username (cannot be changed)<input value="${esc(d.id)}" disabled></label></div>
+      <div class="row" style="margin-top:16px"><button class="pri" data-act="devsave" data-id="${esc(d.id)}">Save changes</button>${cancel}</div></div>`;
+  }
+  if(createDrawerKind==="meetingedit"){
+    const m=meetings.find(x=>x.id===eid);if(!m)return"";
+    const po=projects.filter(p=>isAdmin||p.assignee===me.id).sort(byOrder).map(p=>[p.id,p.name]);
+    if(!po.some(x=>x[0]===m.projectId))po.unshift([m.projectId,pname(m.projectId)]);
+    return`<div class="card"><div class="grid"><label>Project<select id="me_proj">${opts(po,m.projectId)}</select></label><label>Date<input id="me_date" type="date" value="${esc(m.date)}"></label></div>
+      <label>Minutes of Meeting (MOM)<textarea id="me_mom" rows="10">${esc(m.mom)}</textarea></label>
+      <div class="row" style="margin-top:16px"><button class="pri" data-act="meetingsave" data-id="${m.id}">Save changes</button>${cancel}</div></div>`;
+  }
+  if(createDrawerKind==="updateedit"){
+    const u=updates.find(x=>x.id===eid);if(!u)return"";
+    const f=(n,lb,ty="text")=>`<label>${lb}<input name="${n}" type="${ty}" ${ty==="number"?'min="0" max="100"':""} value="${esc(u[n]??"")}"></label>`;
+    return`<div class="card" data-upd><div class="mu" style="margin-bottom:12px">${esc(pname(u.projectId))} · ${esc(nm(u.userId))} · ${dt(u.date)}</div><div class="grid">
+      ${f("task","Task / what happened")}<label>Status<select name="status">${ST.map(s=>`<option ${s===u.status?"selected":""}>${s}</option>`).join("")}</select></label>
+      ${f("dev","Dev %","number")}${f("qa","QA %","number")}${f("blocker","Blocker")}${f("reason","Why delayed (reason)")}${f("next","Next action")}${f("nextDate","Corresponding date","date")}${f("finalDate","Final date","date")}${f("remark","Remark")}</div>
+      <div class="row" style="margin-top:16px"><button class="pri" data-act="updatesave" data-id="${esc(u.id)}">Save changes</button>${cancel}</div></div>`;
+  }
   if(createDrawerKind==="project")return`<div class="card"><div class="grid">
     <label>Project name<input id="np" placeholder="Project name"></label><label>Committed date<input id="nd" type="date"></label><label>Project URL<input id="nurl" type="url" placeholder="https://"></label>
   </div><div class="grid">
     <label>Overview / Summary<textarea id="nsummary" rows="3"></textarea></label><label>Documentation (URL or notes)<textarea id="ndocumentation" rows="3"></textarea></label><label>Credentials<textarea id="ncredentials" rows="3" autocomplete="off"></textarea></label>
-  </div><label>Test cases (up to 10 files, 10 MB each: PDF, Word, Excel, CSV, TXT, JSON, FEATURE or ZIP)<input id="nfiles" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.json,.feature,.zip"></label>
-  <div class="row" style="margin-top:12px"><button class="pri" data-act="add">Create project</button></div></div>`;
+  </div><label>Test cases (up to 10 files, 4 MB each: PDF, Word, Excel, CSV, TXT, JSON, FEATURE or ZIP)<input id="nfiles" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.json,.feature,.zip"></label>
+  <div class="row" style="margin-top:12px"><button class="pri" data-act="add">Create project</button><button data-act="createclose">Cancel</button></div></div>`;
   if(createDrawerKind==="task"&&isAdmin){
     const po=projects.slice().sort(byOrder).map(p=>[p.id,p.name]),dv=devs().map(d=>[d.id,d.name]);
     return`<div class="card"><div class="grid">
       <label>Project<select id="tp"><option value="">Select…</option>${opts(po)}</select></label><label>Developer<select id="tw"><option value="">Select…</option>${opts(dv)}</select></label>
       <label>Task<input id="tt"></label><label>Due date<input id="td" type="date"></label><label>Priority<select id="tpr">${PR.map(s=>`<option ${s==="Medium"?"selected":""}>${s}</option>`).join("")}</select></label><label>Note (optional)<input id="tn"></label>
-      <label>Images (optional, up to 3)<input id="ti" type="file" accept="image/*" multiple></label></div>
-      <div class="row" style="margin-top:12px"><button class="pri" data-act="addtask">Create task</button></div></div>`;
+      <label>Images (optional, up to 3, 4 MB each)<input id="ti" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple></label></div>
+      <div class="row" style="margin-top:12px"><button class="pri" data-act="addtask">Create task</button><button data-act="createclose">Cancel</button></div></div>`;
   }
   if(createDrawerKind==="task"&&!isAdmin){
     const assigned=projects.filter(p=>p.assignee===me.id).sort(byOrder);
     if(!assigned.length)return`<div class="card"><div class="mu">No projects are assigned to you yet.</div></div>`;
     return`<div class="card"><div class="grid">
       <label>Project<select id="mp">${assigned.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></label><label>Task<input id="mt"></label>
-      <label>Status<select id="ms">${TS.map(s=>`<option ${s==="Done"?"selected":""}>${s}</option>`).join("")}</select></label><label>Date<input id="md" type="date" value="${today()}"></label>
+      <label>Status<select id="ms">${TS.map(s=>`<option>${s}</option>`).join("")}</select></label><label>Due date<input id="md" type="date" value="${today()}"></label>
       <label>Priority<select id="mpr">${PR.map(s=>`<option ${s==="Medium"?"selected":""}>${s}</option>`).join("")}</select></label><label>Note (optional)<input id="mn"></label>
-      <label>Images (optional, up to 3)<input id="mi" type="file" accept="image/*" multiple></label></div>
-      <div class="row" style="margin-top:12px"><button class="pri" data-act="addmine">Create task</button></div></div>`;
+      <label>Images (optional, up to 3, 4 MB each)<input id="mi" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple></label></div>
+      <div class="row" style="margin-top:12px"><button class="pri" data-act="addmine">Create task</button><button data-act="createclose">Cancel</button></div></div>`;
   }
   if(createDrawerKind==="developer")return`<div class="card"><div class="grid">
     <label>Full name<input id="dn"></label><label>Username (optional)<input id="du" autocapitalize="none"></label><label>Password (optional)<input id="dp" type="text"></label></div>
-    <div class="row" style="margin-top:12px"><button class="pri" data-act="adddev">Create developer</button></div>
+    <div class="row" style="margin-top:12px"><button class="pri" data-act="adddev">Create developer</button><button data-act="createclose">Cancel</button></div>
     <div class="mu" style="margin-top:8px">Leave the password empty to add a developer by name only, with no login. If you add a password, they can sign in and update on their own.</div></div>`;
   if(createDrawerKind==="meeting"){
-    const po=projects.slice().sort(byOrder).map(p=>[p.id,p.name]);
+    const po=projects.filter(p=>isAdmin||p.assignee===me.id).sort(byOrder).map(p=>[p.id,p.name]);
     return`<div class="card"><div class="grid"><label>Project<select id="m_proj"><option value="">Select Project…</option>${opts(po)}</select></label><label>Date<input id="m_date" type="date" value="${today()}"></label></div>
       <label>Minutes of Meeting (MOM)<textarea id="m_mom" rows="8" placeholder="Type meeting notes here..."></textarea></label>
-      <div class="row" style="margin-top:12px"><button class="pri" data-act="addmeeting">Create meeting</button></div></div>`;
+      <div class="row" style="margin-top:12px"><button class="pri" data-act="addmeeting">Create meeting</button><button data-act="createclose">Cancel</button></div></div>`;
   }
   if(createDrawerKind==="update"){
     const po=projects.slice().sort(byOrder).map(p=>[p.id,p.name]),dv=devs().map(d=>[d.id,d.name]);
-    const f=(i,lb,ty="text")=>`<label>${lb}<input id="${i}" type="${ty}"></label>`;
+    const f=(i,lb,ty="text")=>`<label>${lb}<input id="${i}" type="${ty}" ${ty==="number"?'min="0" max="100"':""}></label>`;
     return`<div class="card"><div class="grid">
       <label>Project<select id="ap"><option value="">Select…</option>${opts(po)}</select></label>
       <label>Developer<select id="ad"><option value="">Same as the project’s developer</option>${opts(dv)}</select></label>
       <label>Date<input id="adt" type="date" value="${today()}"></label>${f("at","Task / what happened")}
       <label>Status<select id="as">${ST.map(s=>`<option>${s}</option>`).join("")}</select></label>
       ${f("adv","Dev %","number")}${f("aq","QA %","number")}${f("ab","Blocker")}${f("ar","Why delayed (reason)")}${f("an","Next action")}${f("and","Corresponding date","date")}${f("af","Final date","date")}${f("am","Remark")}</div>
-      <div class="row" style="margin-top:12px"><button class="pri" data-act="adminupd">Create update</button></div>
+      <div class="row" style="margin-top:12px"><button class="pri" data-act="adminupd">Create update</button><button data-act="createclose">Cancel</button></div>
       <div class="mu" style="margin-top:8px">One update per project per day. Saving again for the same date replaces it.</div></div>`;
   }
   if(createDrawerKind==="mineupdate"){
     const p=projects.find(x=>x.id===createDrawerProjectId);
     if(!p||p.assignee!==me.id)return`<div class="card"><div class="mu">This project is not assigned to you.</div></div>`;
     const current=updates.find(u=>u.projectId===p.id&&u.date===today())||lastUp(p.id)||{};
-    const f=(n,lb,ty="text")=>`<label>${lb}<input name="${n}" type="${ty}" value="${esc(current[n]??"")}"></label>`;
+    const f=(n,lb,ty="text")=>`<label>${lb}<input name="${n}" type="${ty}" ${ty==="number"?'min="0" max="100"':""} value="${esc(current[n]??"")}"></label>`;
     return`<div class="card" data-pid="${p.id}"><div class="mu" style="margin-bottom:8px">${esc(p.name)} · ${today()}</div><div class="grid">
       ${f("task","Task (what you are working on)")}
       <label>Status<select name="status">${ST.map(s=>`<option ${s===(current.status||p.status)?"selected":""}>${s}</option>`).join("")}</select></label>
       ${f("dev","Dev %","number")}${f("qa","QA %","number")}${f("blocker","Blocker")}${f("reason","Why delayed (reason)")}
       ${f("next","Next action you will deliver")}${f("nextDate","Corresponding date","date")}${f("finalDate","Final date (ready)","date")}${f("remark","Remark")}</div>
-      <div class="row" style="margin-top:12px"><button class="pri" data-act="save" data-id="${p.id}">Save today’s update</button></div></div>`;
+      <div class="row" style="margin-top:12px"><button class="pri" data-act="save" data-id="${p.id}">Save today’s update</button><button data-act="createclose">Cancel</button></div></div>`;
   }
   return"";
 }
 function createDrawer(){
   if(!createDrawerKind)return"";
-  const titles={project:"Create project",task:"Create task",developer:"Create developer",meeting:"Create meeting",update:"Create update",mineupdate:"Create update"};
+  const titles={project:"Create project",task:"Create task",developer:"Create developer",meeting:"Create meeting",update:"Create update",mineupdate:"Today’s update",devedit:"Edit developer",meetingedit:"Edit meeting",updateedit:"Edit update",bug:"Report bug",bugedit:"Edit bug"};
   const form=createFormContent();
   if(!form)return"";
-  return`<div class="create-overlay"><button class="create-backdrop" data-act="createclose" aria-label="Close create form"></button><aside class="create-panel" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+  return`<div class="create-overlay" data-keep="create:${createDrawerKind}:${createDrawerProjectId||""}"><button class="create-backdrop" data-act="createclose" aria-label="Close create form"></button><aside class="create-panel" role="dialog" aria-modal="true" aria-labelledby="createTitle">
     <div class="create-head"><h2 id="createTitle">${titles[createDrawerKind]||"Create"}</h2><button data-act="createclose" aria-label="Close">Close</button></div>${form}
   </aside></div>`;
 }
-const fmtD=s=>{if(!s)return"\u2014";const[y,m,d]=s.split("-");const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return(+d)+" "+M[+m-1]+" "+y};
+const fmtD=s=>{if(!s)return"\u2014";if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return String(s);const[y,m,d]=s.split("-");const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return(+d)+" "+M[+m-1]+" "+y};
 function rOwner(p){if(p.assignee){const n=nm(p.assignee);if(n!=="Removed user")return n}return p.devLabel?p.devLabel+" (not assigned in app)":"Not assigned"}
 function rData(){
   const _P=allP(),_T=allT(),_gid=new Set(_P.filter(p=>grp(p)===pgroup).map(p=>p.id));
   const projects=_P.filter(p=>_gid.has(p.id)),tasks=_T.filter(t=>_gid.has(t.projectId));
-  const T=today(),ps=projects.slice().sort(byOrder).map(p=>({p,rel:p.status==="Released"}));
+  const T=today(),ps=projects.slice().sort(byOrder).map(p=>({p,rel:stOf(p)==="Released"}));
   const pend=tasks.filter(t=>t.status!=="Done").sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999")),done=tasks.filter(t=>t.status==="Done").sort((a,b)=>String(a.doneOn||"").localeCompare(String(b.doneOn||"")));
-  const late=p=>p.status!=="Released"&&!!p.committed&&p.committed<T;
+  const late=p=>late0(p,T);
   const od=pend.filter(t=>t.due&&t.due<T),dt=pend.filter(t=>t.due===T),nod=pend.filter(t=>!t.due);
   const S={projects:projects.length,released:ps.filter(x=>x.rel).length,done:done.length,pending:pend.length,overdue:od.length,dueToday:dt.length};
   const att=[];
@@ -762,7 +1056,7 @@ function reportHTML(){
   const tbl=(hs,rows,ws)=>`<table width="100%" style="border-collapse:collapse;width:100%;font-size:10pt;margin-bottom:10px"><tr>${hs.map((h,i)=>th(h,ws&&ws[i])).join("")}</tr>${rows}</table>`;
   const tile=(n,l,bg,c)=>`<td style="background:${bg};text-align:center;padding:10px;border:1px solid #BFC7D5"><div style="font-size:22pt;font-weight:bold;color:${c}">${n}</div><div style="font-size:9pt;color:#5F6B7A">${l}</div></td>`;
   const tiles=`<table style="width:100%;border-collapse:separate;border-spacing:6px;margin-bottom:12px"><tr>${tile(R.S.projects,`Projects (${R.S.released} released)`,"#EEF2F8","#1F3864")}${tile(R.S.done,"Tasks done","#E8F5E9","#1E7D32")}${tile(R.S.pending,"Tasks pending","#FDECEA","#C62828")}${tile(R.S.overdue,"Pending and overdue","#FDECEA","#C62828")}</tr></table>`;
-  const prow=R.ps.map((x,i)=>{const p=x.p,lt=late0(p,T),col=x.rel?"#1E7D32":lt?"#C62828":"",bg=x.rel?"#E8F5E9":lt?"#FDECEA":"",st=`color:${col};background:${bg}`;return`<tr>${td(i+1,st)}${td(p.name,st)}${td(rOwner(p),st)}${td(p.status,st)}${td("",st)}</tr>`}).join("");
+  const prow=R.ps.map((x,i)=>{const p=x.p,lt=late0(p,T),col=x.rel?"#1E7D32":lt?"#C62828":"",bg=x.rel?"#E8F5E9":lt?"#FDECEA":"",st=`color:${col};background:${bg}`;return`<tr>${td(i+1,st)}${td(p.name,st)}${td(rOwner(p),st)}${td(stOf(p),st)}${td(rDate(p),st)}</tr>`}).join("");
   const G={};R.pend.forEach(t=>{const k=nm(t.assignee);(G[k]=G[k]||{p:[],d:[]}).p.push(t)});R.done.forEach(t=>{const k=nm(t.assignee);(G[k]=G[k]||{p:[],d:[]}).d.push(t)});
   const flag=t=>t.due&&t.due<T?"OVERDUE "+fmtD(t.due):t.due===T?"Due today":t.due?"Due "+fmtD(t.due):"No due date";
   const RED="color:#C62828;background:#FDECEA",GRN="color:#1E7D32;background:#E8F5E9";
@@ -784,7 +1078,8 @@ ${devs||"<p>No tasks yet.</p>"}
 <ol style="margin:0 0 10px">${R.att.map(a=>`<li style="margin-bottom:6px">${esc(a)}</li>`).join("")}</ol>
 <p style="color:#5F6B7A;font-size:9pt">Generated from the live app data on ${fmtD(T)}.</p>`;
 }
-function late0(p,T){return p.status!=="Released"&&!!p.committed&&p.committed<T}
+const rDate=p=>p.actual?"Actual "+fmtD(p.actual):p.committed?"Committed "+fmtD(p.committed):"";
+function late0(p,T){return stOf(p)!=="Released"&&!!p.committed&&p.committed<T}
 function saveBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1000)}
 function dlWord(){
   const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>SWA Project Status Report</title><style>@page{size:A4;margin:2cm}body{font-family:Calibri,Arial,sans-serif;font-size:10pt;color:#222}</style></head><body>${reportHTML()}</body></html>`;
@@ -860,7 +1155,7 @@ function docxBody(){
   o.push(xp(xr(`Projects: ${R.S.projects} (${R.S.released} released)    Tasks done: ${R.S.done}    Tasks pending: ${R.S.pending}    Pending and overdue: ${R.S.overdue}`,{b:true,sz:20}),{after:200}));
   o.push(xp(xr("1. Projects",{b:true,c:"1F3864",sz:28}),{after:80}));
   o.push(xp(xr(`${R.S.released} of ${R.S.projects} projects are released. Released projects are green; projects past their committed date are red.`),{after:80}));
-  o.push(xtable(["#","Project","Owner","Status","Date"],[500,3200,2600,2200,2246],R.ps.map((x,i)=>{const p=x.p,lt=late0(p,T);return{cells:[String(i+1),p.name,rOwner(p),p.status,""],fill:x.rel?"E8F5E9":lt?"FDECEA":undefined,c:x.rel?"1E7D32":lt?"C62828":undefined}})));
+  o.push(xtable(["#","Project","Owner","Status","Date"],[500,3200,2600,2200,2246],R.ps.map((x,i)=>{const p=x.p,lt=late0(p,T);return{cells:[String(i+1),p.name,rOwner(p),stOf(p),rDate(p)],fill:x.rel?"E8F5E9":lt?"FDECEA":undefined,c:x.rel?"1E7D32":lt?"C62828":undefined}})));
   o.push(xp(xr("2. Work under each developer",{b:true,c:"1F3864",sz:28}),{after:80}));
   o.push(xp(xr("Pending tasks come first, in red, then completed tasks in green. Sorted by due date."),{after:80}));
   const G={};R.pend.forEach(t=>{const k=nm(t.assignee);(G[k]=G[k]||{p:[],d:[]}).p.push(t)});R.done.forEach(t=>{const k=nm(t.assignee);(G[k]=G[k]||{p:[],d:[]}).d.push(t)});
@@ -883,10 +1178,7 @@ function buildDocx(){
 }
 async function downloadDocx(msg){
   const name="SWA-Project-Status-"+today()+".docx",blob=buildDocx();
-  let dl=null;try{dl=typeof claude!=="undefined"&&claude.use?await claude.use("downloads"):null}catch(e){}
-  if(!dl){saveBlob(blob,name);msg.textContent="Download started. If nothing is saved, use Copy for Word instead.";return}
-  try{await dl.save({filename:name,data:blob});msg.textContent="Saved: "+name}
-  catch(e){const c=e&&e.code;msg.textContent=c==="declined"?"Save was cancelled.":c==="too_large"?"File too large to save.":"Download is not available here. Use Copy for Word instead."}
+  saveBlob(blob,name);msg.textContent="Download started. If nothing is saved, use Copy for Word instead.";
 }
 function dlPdf(){const pa=document.getElementById("printArea");pa.innerHTML=reportHTML();window.print()}
 function gTabs(){return`<div class="tabs" style="margin-bottom:12px">${GROUPS.map(g=>`<button data-act="ptab" data-k="${g}" class="${pgroup===g?"on":""}">${g} (${projects.filter(p=>grp(p)===g).length})</button>`).join("")}</div>`}
@@ -996,12 +1288,13 @@ function vMine(){
   return mine.map(p=>{
     const t=updates.find(u=>u.projectId===p.id&&u.date===today());
     return`<div class="card"><div class="row" style="justify-content:space-between"><button class="project-title" style="border:0;background:transparent;padding:0" data-act="openproj" data-id="${p.id}">${esc(p.name)}</button><span>${fl(p)} ${t?'<span class="fl ok">Updated today ✓</span>':'<span class="fl warn">Update due today</span>'}</span></div>
-    <div class="row" style="justify-content:space-between;margin-top:8px"><span class="mu">Committed date: ${dt(p.committed)} · ${t?"Updated today":"Update due today"}</span>${createTrigger("mineupdate","Create update",p.id)}</div></div>`}).join("");
+    <div class="row" style="justify-content:space-between;margin-top:12px"><span class="mu">Committed date: ${dt(p.committed)} · ${esc(stOf(p))}</span>${createTrigger("mineupdate",t?"Edit today’s update":"Add today’s update",p.id)}</div></div>`}).join("");
 }
 
 app.addEventListener("keydown",e=>{
   if(e.key==="Enter"&&e.target.id==="lp")doLogin();
-  if(e.key==="Escape"&&createDrawerKind){createDrawerKind="";createDrawerProjectId=null;render()}
+  if(e.key==="Escape"&&navOpen){navOpen=false;render()}
+  if(e.key==="Escape"&&createDrawerKind){blur();createDrawerKind="";createDrawerProjectId=null;render()}
 });
 let dragId=null;
 async function saveOrder(list){try{for(let i=0;i<list.length;i++){if(list[i].order!==i)await db.doc("projects/"+list[i].id).update({order:i})}}catch(err){alert("Could not save order: "+(err.message||err.code||err))}}
@@ -1025,11 +1318,16 @@ app.addEventListener("click",async e=>{
     return;
   }
   const a=b.dataset.act,id=b.dataset.id;note="";
+  if(delId&&delId!==id)delId=null;
+  if(b.dataset.busy)return;   // a second click while saving would create a copy
+  b.dataset.busy="1";
   try{
   if(a==="login")await doLogin();
-  else if(a==="logout"){try{await api("POST","/api/logout")}catch(x){}me=null;isAdmin=false;globalSearch="";createDrawerKind="";createDrawerProjectId=null;db.reset();render()}
-  else if(a==="searchclear"){globalSearch="";render();$("#globalSearch").focus()}
-  else if(a==="tab"){tab=b.dataset.k;assigning=null;selectedProjectId=null;editProjId=null;createDrawerKind="";createDrawerProjectId=null;render()}
+  else if(a==="logout"){try{await api("POST","/api/logout")}catch(x){}me=null;isAdmin=false;clearState();render()}
+  else if(a==="navopen"){navOpen=true;render()}
+  else if(a==="navclose"){navOpen=false;render()}
+  else if(a==="tab"){tab=b.dataset.k;navOpen=false;if(globalSearch)globalSearch="";bf={p:"",q:"active",d:"",pr:"",l:""};scrollTo(0,0);assigning=null;selectedProjectId=bugId=null;editProjId=null;createDrawerKind="";createDrawerProjectId=null;render()}
+  else if(a==="delcancel"){delId=null;render()}
   else if(a==="createopen"){createDrawerKind=b.dataset.k;createDrawerProjectId=b.dataset.id||null;render()}
   else if(a==="createclose"){createDrawerKind="";createDrawerProjectId=null;render()}
   else if(a==="openproj"){selectedProjectId=id;editProjId=null;render()}
@@ -1038,7 +1336,7 @@ app.addEventListener("click",async e=>{
   else if(a==="up"||a==="down"){const list=projects.slice().sort(byOrder),sub=list.filter(p=>grp(p)===pgroup),i=sub.findIndex(p=>p.id===id),j=a==="up"?i-1:i+1;if(i<0||j<0||j>=sub.length)return;const x=list.indexOf(sub[i]),y=list.indexOf(sub[j]);[list[x],list[y]]=[list[y],list[x]];await saveOrder(list)}
   else if(a==="ptab"){pgroup=b.dataset.k;assigning=null;render()}
   else if(a==="assign"){assigning=assigning===id?null:id;render()}
-  else if(a==="pick"){await db.doc("projects/"+id).update({assignee:b.dataset.uid});assigning=null}
+  else if(a==="pick"){await db.doc("projects/"+id).update({assignee:b.dataset.uid||null});assigning=null;render()}
   else if(a==="add"){
     const n=$("#np").value.trim(),d=$("#nd").value,url=$("#nurl").value.trim();
     if(!n){alert("Project name is required.");return}
@@ -1073,7 +1371,7 @@ app.addEventListener("click",async e=>{
   else if(a==="rview")openReport();
   else if(a==="exp"){if(b.dataset.k==="csv")exportCsv(exportRows,exportTitle);else exportPdf(exportRows,exportTitle)}
   else if(a==="df"){df=b.dataset.k;render()}
-  else if(a==="dfclear"){df="all";dfrom="";dto="";pf="";render()}
+  else if(a==="dfclear"){df="all";dfrom="";dto="";pf="";tf={p:"",d:""};render()}
   else if(a==="pf"){pf=b.dataset.k;render()}
   else if(a==="img"){
     const d=document.createElement("div"),im=document.createElement("img"),bar=document.createElement("div"),cb=document.createElement("button"),cl=document.createElement("button"),ms=document.createElement("span");
@@ -1102,13 +1400,65 @@ app.addEventListener("click",async e=>{
     if(!pid||!title){alert("Choose a project and enter the task.");return}
     const images=await upFiles($("#mi"));
     await db.collection("tasks").add({projectId:pid,title,assignee:me.id,images,createdBy:me.id,createdByRole:"developer",status:st,priority:$("#mpr").value,due:$("#md").value,note:$("#mn").value.trim(),createdOn:today(),doneOn:st==="Done"?today():"",updatedTs:Date.now()});note="Task added";createDrawerKind="";createDrawerProjectId=null;render()}
-  else if(a==="delproj"){if(delId!==id){delId=id;render();return}delId=null;selectedProjectId=null;await db.doc("projects/"+id).delete();toast("Project deleted")}
+  else if(a==="delproj"){if(delId!==id){delId=id;render();return}delId=null;selectedProjectId=null;await db.doc("projects/"+id).delete();if(editProjId===id)editProjId=null;toast("Project deleted");render()}
   else if(a==="addmeeting"){
     const pid=$("#m_proj").value, date=$("#m_date").value, mom=$("#m_mom").value.trim();
     if(!pid || !mom){alert("Select a project and enter MOM.");return}
     await db.collection("meetings").add({projectId:pid, date:date, mom:mom, createdBy:me.id, createdTs:Date.now()});
     note="Meeting added";createDrawerKind="";createDrawerProjectId=null;render();
   }
+  else if(a==="devsave"){
+    const name=$("#de_name").value.trim();if(!name){alert("Enter the developer’s name.");return}
+    await api("PATCH","/api/users/"+encodeURIComponent(id),{name});await sync("users");
+    note="Developer updated";createDrawerKind="";createDrawerProjectId=null;render();
+  }
+  else if(a==="meetingsave"){
+    const pid=$("#me_proj").value,date=$("#me_date").value,mom=$("#me_mom").value.trim(),m=meetings.find(x=>x.id===id);
+    if(!m||!mom){alert("Enter the minutes of the meeting.");return}
+    await db.doc("meetings/"+id).update(pid===m.projectId?{date,mom}:{projectId:pid,date,mom});
+    note="Meeting updated";createDrawerKind="";createDrawerProjectId=null;render();
+  }
+  else if(a==="updatesave"){
+    const d={};b.closest("[data-upd]").querySelectorAll("[name]").forEach(i=>d[i.name]=i.type==="number"&&i.value!==""?Number(i.value):i.value);
+    await db.doc("updates/"+id).update(d);note="Update saved";createDrawerKind="";createDrawerProjectId=null;render();
+  }
+  else if(a==="bfclear"){bf={...bf,d:"",pr:"",l:""};render()}
+  else if(a==="bugproj"){bugId=null;bf={p:id,q:"active",d:"",pr:"",l:""};scrollTo(0,0);render()}
+  else if(a==="bugback"){bf={p:"",q:"active",d:"",pr:"",l:""};render()}
+  else if(a==="bugview"){bugId=id;scrollTo(0,0);render()}
+  else if(a==="bugclose"){bugId=null;render()}
+  else if(a==="bugq"){bf.q=b.dataset.k;render()}
+  else if(a==="bugquick"){
+    const title=$("#b_quick").value.trim();if(!title){alert("Enter a title.");return}
+    blur();await db.collection("bugs").add({title,projectId:bf.p});bf={...bf,q:"active",d:"",pr:"",l:""};toast("Ticket added");render();
+  }
+  else if(a==="bugcomment"){
+    const text=$("#b_comment").value.trim(),f=$("#b_cfiles");if(!text&&!f.files.length){alert("Write a comment or add a screenshot first.");return}
+    await db.doc("bugs/"+id).update({comment:text,commentImages:await upFiles(f)});note="Comment added";render();
+  }
+  else if(a==="bugcsv")csvFile(["No","Title","Project","Developer","Label","Priority","Status","Steps to reproduce","Actual result","Expected result","Developer note","Reported by","Reported on"],
+    bugList().map(x=>[bugNo(x),x.title,pname(x.projectId),bugDev(x),x.label,x.priority,x.status,x.steps,x.actualResult,x.expectedResult,x.fixNote,x.reporterName,day(x.createdTs)]),(bf.p==="*"?"all":pname(bf.p))+"-bugs");
+  else if(a==="addbug"||a==="bugsave"){
+    const add=a==="addbug",old=add?null:bugs.find(x=>x.id===id),el=i=>document.getElementById(i),own=add||isAdmin||old.createdBy===me.id,d={};
+    if(own){
+      d.title=el("b_title").value.trim();d.label=el("b_label").value;d.priority=el("b_pri").value;d.steps=el("b_steps").value.trim();d.actualResult=el("b_actual").value.trim();d.expectedResult=el("b_expected").value.trim();
+      if(!d.title){alert("Enter a title.");return}
+      if(add&&!el("b_project").value){alert("Choose a project.");return}
+      const gone=new Set([...document.querySelectorAll("[data-rmshot]:checked")].map(x=>Number(x.dataset.rmshot)));
+      const left=((old&&old.images)||[]).filter((_,i)=>!gone.has(i));
+      if(left.length+el("b_files").files.length>10){alert("A bug can have no more than 10 screenshots.");return}
+      d.images=[...left,...await upFiles(el("b_files"))];
+    }
+    if(add||isAdmin)d.projectId=el("b_project").value;
+    if(isAdmin)d.assignee=el("b_dev").value||null;
+    if(!add&&el("b_status").value!==old.status)d.status=el("b_status").value;
+    if(el("b_note"))d.fixNote=el("b_note").value.trim();
+    if(add)await db.collection("bugs").add(d);else await db.doc("bugs/"+id).update(d);
+    note=add?"Bug reported":"Bug updated";createDrawerKind="";createDrawerProjectId=null;render();
+  }
+  else if(a==="delbug"){if(delId!==id){delId=id;render();return}delId=null;await db.doc("bugs/"+id).delete();if(bugId===id)bugId=null;toast("Bug deleted");render()}
+  else if(a==="deltask"){if(delId!==id){delId=id;render();return}delId=null;if(editId===id)editId=null;await db.doc("tasks/"+id).delete();toast("Task deleted");render()}
+  else if(a==="delupdate"){if(delId!==id){delId=id;render();return}delId=null;await db.doc("updates/"+id).delete();toast("Update deleted");render()}
   else if(a==="delmeeting"){
     if(delId!==id){delId=id;render();return}
     delId=null; await db.doc("meetings/"+id).delete(); toast("Meeting deleted"); render();
@@ -1132,39 +1482,43 @@ app.addEventListener("click",async e=>{
     const r=await api("POST","/api/users",{name:$("#dn").value.trim(),username:$("#du").value.trim(),password:$("#dp").value});
     await db.refresh();note=r.login?"Created login: "+r.id:"Added (no login): "+$("#dn").value.trim();createDrawerKind="";createDrawerProjectId=null;render();
   }
-  else if(a==="reset"){const pw=$("#rp_"+id).value;if(!pw){alert("Type a new password first.");return}
-    await api("POST","/api/users/"+encodeURIComponent(id)+"/password",{password:pw});note="Password reset";render()}
-  else if(a==="remove"){if(delId!==id){delId=id;render();return}delId=null;await api("DELETE","/api/users/"+encodeURIComponent(id));await db.refresh();toast("Developer removed")}
+  else if(a==="reset"){const pw=document.getElementById("rp_"+id).value;if(!pw){alert("Type a new password first.");return}
+    await api("POST","/api/users/"+encodeURIComponent(id)+"/password",{password:pw});document.getElementById("rp_"+id).value="";await db.refresh();note="Password saved. Username: "+id;render()}
+  else if(a==="remove"){if(delId!==id){delId=id;render();return}delId=null;await api("DELETE","/api/users/"+encodeURIComponent(id));await db.refresh();toast("Developer removed");render()}
   else if(a==="chpw"){const pw=$("#np1").value;if(pw.length<4){alert("Use at least 4 characters.");return}
-    await api("POST","/api/password",{password:pw});note="Password changed";render()}
+    await api("POST","/api/password",{password:pw});$("#np1").value="";note="Password changed";render()}
   else if(a==="save"){
     const card=b.closest(".card"),d={projectId:id,userId:me.id,date:today(),ts:Date.now()};
     card.querySelectorAll("[name]").forEach(i=>d[i.name]=(i.type==="number"&&i.value!=="")?Number(i.value):i.value);
     await db.doc("updates/"+id+"_"+today()).set(d);
     if(createDrawerKind==="mineupdate"){createDrawerKind="";createDrawerProjectId=null;note="Update saved";render()}
-    else{const m=card.querySelector("[data-msg]");if(m)m.textContent="Saved ✓"}
-  }}catch(err){alert("Could not save: "+(err.message||err.code||err))}
+      }
+  if(note)toast(note);
+  }catch(err){alert(err.message||String(err))}
+  finally{delete b.dataset.busy}
 });
 app.addEventListener("change",async e=>{
-  const f=e.target.dataset.f,id=e.target.dataset.id;if(!f||!isAdmin)return;const p=projects.find(x=>x.id===id),v=e.target.value;
+  const f=e.target.dataset.f,id=e.target.dataset.id;if(!f||!isAdmin||halfDate(e.target))return;const p=projects.find(x=>x.id===id),v=e.target.value;
   try{
     if(f==="committed")await db.doc("projects/"+id).update({committed:v,dateLog:[...(p.dateLog||[]),{on:today(),from:p.committed||"",to:v}]});
-    else await db.doc("projects/"+id).update({[f]:v});
-  }catch(err){alert("Could not save: "+(err.message||err.code||err))}
+    else await db.doc("projects/"+id).update(f==="status"?{status:v,statusTs:Date.now()}:{[f]:v});
+    if(e.target.tagName==="SELECT")e.target.blur();toast("Saved");render();
+  }catch(err){alert(err.message||String(err));blur();render()}
 });
 
 async function api(method,url,body){
   const r=await fetch(url,{method,headers:body!==undefined?{"Content-Type":"application/json"}:{},body:body!==undefined?JSON.stringify(body):undefined,credentials:"same-origin"});
   let j=null;try{j=await r.json()}catch(e){}
-  if(r.status===401&&me&&url!=="/api/login"){me=null;isAdmin=false;loginMsg="Your session expired. Please sign in again.";render()}
-  if(!r.ok)throw new Error((j&&j.error)||("Request failed ("+r.status+")"));
+  if(r.status===401&&me&&url!=="/api/login"){me=null;isAdmin=false;clearState();blur();loginMsg="Your session expired. Please sign in again.";render()}
+  if(!r.ok)throw Object.assign(new Error((j&&j.error)||("Request failed ("+r.status+")")),{status:r.status});
   return j;
 }
-const COLS=["users","projects","updates","tasks","meetings"];
-const subs={},lastSig={};
+const COLS=["users","projects","updates","tasks","meetings","bugs"];
+const subs={},lastSig={},turn={};
 async function sync(c){
+  const n=turn[c]=(turn[c]||0)+1;
   try{
-    const rows=await api("GET","/api/c/"+c);
+    const rows=await api("GET","/api/c/"+c);if(n!==turn[c]||!me)return;   // a newer request or a sign-out replaced this one
     const arr=rows.map(r=>({id:r.id,...r.data}));
     const sig=JSON.stringify(arr);
     if(sig===lastSig[c])return;
@@ -1177,7 +1531,7 @@ async function sync(c){
 function makeDb(){
   return{
     collection:c=>({
-      onSnapshot(cb){subs[c]=cb;sync(c)},
+      onSnapshot(cb){subs[c]=cb},
       get:()=>api("GET","/api/c/"+c),
       add:async d=>{const r=await api("POST","/api/c/"+c,d);await sync(c);return r}
     }),
@@ -1190,8 +1544,8 @@ function makeDb(){
         delete:async()=>{const r=await api("DELETE",base);await sync(c);return r}
       };
     },
-    reset(){for(const k in lastSig)delete lastSig[k]},
-    refresh:async()=>{for(const c of COLS)await sync(c)}
+    reset(){for(const k in lastSig)delete lastSig[k];for(const k in turn)turn[k]++},
+    refresh:()=>Promise.all(COLS.map(sync))
   };
 }
 (async()=>{
@@ -1201,8 +1555,9 @@ function makeDb(){
   db.collection("updates").onSnapshot(s=>{updates=s.docs.map(d=>({id:d.id,...d.data()}));render()});
   db.collection("tasks").onSnapshot(s=>{tasks=s.docs.map(d=>({id:d.id,...d.data()}));render()});
   db.collection("meetings").onSnapshot(s=>{meetings=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+  db.collection("bugs").onSnapshot(s=>{bugs=s.docs.map(d=>({id:d.id,...d.data()}));render()});
   setInterval(()=>{if(!document.hidden&&me)db.refresh()},5000);
-  try{const u=await api("GET","/api/me");me={id:u.id,name:u.name};isAdmin=u.role==="admin";tab=isAdmin?"today":"mine";await db.refresh()}catch(e){}
+  try{const u=await api("GET","/api/me");me={id:u.id,name:u.name};isAdmin=u.role==="admin";tab=isAdmin?"today":"mytasks";await db.refresh()}catch(e){if(e.status!==401)loginMsg="The app could not load. "+e.message}
   render();
 })();
 </script></body></html>
