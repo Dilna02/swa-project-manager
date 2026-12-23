@@ -939,7 +939,7 @@ app.addEventListener("change",async e=>{
   if(e.target.tagName==="SELECT")e.target.blur();
   try{await db.doc("tasks/"+id).update(u);toast("Saved")}catch(err){alert(err.message||String(err));render()}
 });
-function vAccount(){return`<div class="card" style="max-width:380px"><b>Change my password</b><label style="margin-top:8px">New password<input id="np1" data-keep="np1" type="password" autocomplete="new-password"></label><div class="row" style="margin-top:8px"><button class="pri" data-act="chpw">Save password</button></div></div>`}
+function vAccount(){const u=users.find(x=>x.id===me.id)||{};return`${isAdmin?`<div class="card" style="max-width:380px;margin-bottom:16px"><b>My sign-in email</b><label style="margin-top:8px">Email<input id="ac_email" data-keep="ac_email" type="email" value="${esc(u.email||"")}" autocapitalize="none" autocomplete="email"></label><div class="mu" style="margin-top:6px">Username: ${esc(me.id)}. You can sign in with either one.</div><div class="row" style="margin-top:8px"><button class="pri" data-act="chemail">Save email</button></div></div>`:""}<div class="card" style="max-width:380px"><b>Change my password</b><label style="margin-top:8px">New password<input id="np1" data-keep="np1" type="password" autocomplete="new-password"></label><div class="row" style="margin-top:8px"><button class="pri" data-act="chpw">Save password</button></div></div>`}
 function weekDays(){const d=[];for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()-i);d.push(iso(x))}return d}
 const openX=new Set();
 app.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.x){d.open?openX.add(d.dataset.x):openX.delete(d.dataset.x)}},true);
@@ -1530,6 +1530,8 @@ app.addEventListener("click",async e=>{
   else if(a==="reset"){const pw=document.getElementById("rp_"+id).value;if(!pw){alert("Type a new password first.");return}
     await api("POST","/api/users/"+encodeURIComponent(id)+"/password",{password:pw});document.getElementById("rp_"+id).value="";await db.refresh();note="Password saved. Username: "+id;render()}
   else if(a==="remove"){if(delId!==id){delId=id;render();return}delId=null;await api("DELETE","/api/users/"+encodeURIComponent(id));await db.refresh();toast("Developer removed");render()}
+  else if(a==="chemail"){const email=$("#ac_email").value.trim();
+    await api("PATCH","/api/users/"+encodeURIComponent(me.id),{name:me.name,email});await sync("users");$("#ac_email").removeAttribute("data-keep");note=email?"Email saved. You can now sign in with "+email.toLowerCase():"Email removed";render()}
   else if(a==="chpw"){const pw=$("#np1").value;if(pw.length<4){alert("Use at least 4 characters.");return}
     await api("POST","/api/password",{password:pw});$("#np1").value="";note="Password changed";render()}
   else if(a==="save"){
