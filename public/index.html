@@ -190,6 +190,7 @@ select.bst{background-color:var(--sc);color:#fff;border-color:transparent;font-w
 .bh{font-size:15px;margin:28px 0 12px}.count{background:var(--warn);border-radius:20px;padding:2px 10px;font-weight:700}
 .bug{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}.bpane{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:20px}
 .bpane h3{font-size:13px;margin:22px 0 6px}.bprops{display:flex;flex-direction:column;gap:18px}.bprops h3{margin:0 0 6px}.bprops select{width:100%}
+.team{border:0;padding:0;margin:14px 0 6px;display:flex;flex-wrap:wrap;gap:8px 18px}.team legend{font-size:13px;color:var(--mu);padding:0;margin-bottom:6px}.team label{display:flex;flex-direction:row;align-items:center;gap:8px;margin:0}
 .bprops fieldset{border:0;padding:0;margin:0}.bprops legend{font-size:13px;font-weight:700;padding:0;margin-bottom:6px}.bprops fieldset label{display:flex;flex-direction:row;align-items:center;gap:10px;padding:4px 0;margin:0}.bprops input[type=radio]{width:16px;height:16px;min-height:0;margin:0}.bprops .off{opacity:.4}
 .bmain h2{font-size:18px;margin:0;overflow-wrap:anywhere}.tlc{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--bd)}.tlc>div{min-width:0;flex:1}.tle{padding:10px 0;border-top:1px solid var(--bd);font-size:13px}
 .av{flex:0 0 32px;height:32px;border-radius:50%;background:var(--ac);color:var(--acx);display:grid;place-items:center;font-weight:700}
@@ -278,13 +279,17 @@ let db,me=null,isAdmin=false,projects=[],updates=[],users=[],tasks=[],meetings=[
 const byOrder=(a,b)=>(a.order??1e9)-(b.order??1e9)||a.name.localeCompare(b.name);
 const devs=()=>users.filter(u=>u.role==="developer");
 function nm(id){if(!id)return"Not assigned";const u=users.find(x=>x.id===id);return u?u.name:"Removed user"}
+// A project has a main developer ("assignee") and can have more developers ("team").
+const teamOf=p=>[...new Set([p.assignee,...(p.team||[])].filter(Boolean))];
+const worksOn=p=>teamOf(p).includes(me.id);
+const teamNm=p=>isAdmin?teamOf(p).map(nm).join(", ")||"Not assigned":(p.teamNames||[]).join(", ")||nm(p.assignee);
 function lastUp(pid){return updates.find(u=>u.projectId===pid)}
 // The newest of "status set by the admin" and "status in the latest daily update" wins.
 function stOf(p){const l=lastUp(p.id);return p.status==="Released"?"Released":l&&l.status&&(l.ts||0)>=(p.statusTs||0)?l.status:p.status}
 function flag(p){
   const s=stOf(p);
   if(s==="Released")return["DONE","ok"];
-  if(!p.assignee)return["ASSIGN DEVELOPER","warn"];
+  if(!teamOf(p).length)return["ASSIGN DEVELOPER","warn"];
   if(s==="Blocked / On Hold")return["BLOCKED","blk"];
   if(!p.committed)return["GET DATE","warn"];
   if(p.committed<today())return["OVERDUE","bad"];
@@ -430,9 +435,9 @@ function vToday(){
     const l=lastUp(p.id),ud=l&&l.date===today();
     const hist=updates.filter(u=>u.projectId===p.id).slice(0,5).map(u=>`<div class="mu">${esc(u.date)} · ${esc(nm(u.userId))} · ${esc(u.status)} · ${esc(u.task)} → ${esc(u.next)} (${dt(u.nextDate)}) · final ${dt(u.finalDate)}${u.blocker?" · blocker: "+esc(u.blocker):""}${u.remark?" · "+esc(u.remark):""}</div>`).join("");
     const useBtn=l&&l.finalDate&&l.finalDate!==p.committed?` <button data-act="use" data-id="${p.id}">Use ${esc(l.finalDate)}</button>`:"";
-    return`<tr><td><b>${esc(p.name)}</b></td><td>${esc(nm(p.assignee))}${!p.assignee&&p.devLabel?`<div class="mu">planned: ${esc(p.devLabel)}</div>`:""}</td><td>${esc(stOf(p))}</td><td>${dt(p.committed)}</td><td>${fl(p)}</td><td>${ud?"✓ Yes":"✗ No"}</td>
+    return`<tr><td><b>${esc(p.name)}</b></td><td>${esc(teamNm(p))}${!teamOf(p).length&&p.devLabel?`<div class="mu">planned: ${esc(p.devLabel)}</div>`:""}</td><td>${esc(stOf(p))}</td><td>${dt(p.committed)}</td><td>${fl(p)}</td><td>${ud?"✓ Yes":"✗ No"}</td>
     <td>${l?`<b>${esc(l.task||"(no task text)")}</b>${l.next?`<div>Next: ${esc(l.next)}</div>`:""}<div class="mu">${esc(nm(l.userId))} · ${esc(l.date)} · Dev ${l.dev===""||l.dev==null?"—":esc(l.dev)}% · QA ${l.qa===""||l.qa==null?"—":esc(l.qa)}% · final ${dt(l.finalDate)}${esc(l.blocker?" · blocker: "+l.blocker:"")}${esc(l.reason?" · reason: "+l.reason:"")}${esc(l.remark?" · "+l.remark:"")}</div>${useBtn}`:'<span class="mu">no update yet</span>'}<details><summary>History</summary>${hist||'<div class="mu">none</div>'}</details></td></tr>`}).join("");
-  const nu=projects.filter(p=>p.assignee&&stOf(p)!=="Released"&&!(lastUp(p.id)&&lastUp(p.id).date===today())).length;
+  const nu=projects.filter(p=>teamOf(p).length&&stOf(p)!=="Released"&&!(lastUp(p.id)&&lastUp(p.id).date===today())).length;
   return`<div class="mu" style="margin-bottom:8px">${nu} assigned project(s) have no update today.</div><div class="scroll"><table><tr><th>Project</th><th>Developer</th><th>Status</th><th>Committed</th><th>Flag</th><th>Updated today</th><th>Latest update</th></tr>${rows||'<tr><td colspan="7">No projects yet.</td></tr>'}</table></div>`;
 }
 function pOpen(p){return tasks.filter(t=>t.projectId===p.id&&t.status!=="Done").sort(tcmp)}
@@ -452,9 +457,9 @@ function vProjects(){
   const rows=sub.map(p=>`<tr data-row="${p.id}">
   <td class="ord"><span class="hd" draggable="true" data-drag="${p.id}" title="Drag to reorder">\u283f</span><button class="ic" data-act="up" data-id="${p.id}" title="Move up" aria-label="Move up">\u25b2</button><button class="ic" data-act="down" data-id="${p.id}" title="Move down" aria-label="Move down">\u25bc</button></td>
   <td class="pname"><button class="pn" data-act="openproj" data-id="${p.id}">${esc(p.name)}</button></td>
-  <td data-l="Developer">${p.assignee?esc(nm(p.assignee)):`<span class="mu">${p.devLabel?"Planned: "+esc(p.devLabel):"Not assigned"}</span>`}</td>
+  <td data-l="Developer">${teamOf(p).length?esc(teamNm(p)):`<span class="mu">${p.devLabel?"Planned: "+esc(p.devLabel):"Not assigned"}</span>`}</td>
   <td data-l="Status"><select data-f="status" data-id="${p.id}" aria-label="Status">${ST.map(s=>`<option ${s===stOf(p)?"selected":""}>${s}</option>`).join("")}</select></td>
-  <td data-l="Date" class="nw">${stOf(p)==="Released"?(p.actual?dt(p.actual):dt(p.committed)):p.committed&&p.assignee?dt(p.committed)+" "+(flag(p)[1]==="ok"?"":fl(p)):fl(p)}</td>
+  <td data-l="Date" class="nw">${stOf(p)==="Released"?(p.actual?dt(p.actual):dt(p.committed)):p.committed&&teamOf(p).length?dt(p.committed)+" "+(flag(p)[1]==="ok"?"":fl(p)):fl(p)}</td>
   <td data-l="Open tasks" class="tsk">${pRem(p)}</td>
   <td data-l="Pending" class="pwhy">${pWhy(p)}</td>
   <td><div class="cell-actions"><button data-act="editproj" data-id="${p.id}" class="btn-sm">Edit</button>${delBtn("delproj",p.id)}</div></td></tr>`).join("");
@@ -477,7 +482,7 @@ function vProjectDetail(){
   ${editProjPanel()}
   <div class="card">
     <div class="project-title">${esc(p.name)}</div>
-    <div class="mu" style="margin-top:4px">${esc(grp(p))} \u00b7 ${esc(stOf(p))} \u00b7 ${esc(nm(p.assignee))} \u00b7 ${tasksForProject.length} task(s)</div>
+    <div class="mu" style="margin-top:4px">${esc(grp(p))} \u00b7 ${esc(stOf(p))} \u00b7 ${esc(teamNm(p))} \u00b7 ${tasksForProject.length} task(s)</div>
     ${p.summary?`<h2>Overview</h2><div class="project-text">${esc(p.summary)}</div>`:""}
     ${url?`<h2>Project URL</h2><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)}</a>`:""}
     ${p.documentation?`<h2>Documentation</h2><div class="project-text">${esc(p.documentation)}</div>`:""}
@@ -488,7 +493,7 @@ function vProjectDetail(){
   </div>`;
 }
 function vDevs(){
-  const rows=devs().map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${esc(d.id)}${d.email?`<div class="mu">${esc(d.email)}</div>`:""}</td><td>${d.noLogin?'<span class="fl warn">No password yet</span>':'<span class="fl ok">Can sign in</span>'}</td><td>${projects.filter(p=>p.assignee===d.id).map(p=>esc(p.name)).join(", ")||"—"}</td>
+  const rows=devs().map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${esc(d.id)}${d.email?`<div class="mu">${esc(d.email)}</div>`:""}</td><td>${d.noLogin?'<span class="fl warn">No password yet</span>':'<span class="fl ok">Can sign in</span>'}</td><td>${projects.filter(p=>teamOf(p).includes(d.id)).map(p=>esc(p.name)).join(", ")||"—"}</td>
   <td><div class="cell-actions"><input type="text" id="rp_${esc(d.id)}" data-keep="rp:${esc(d.id)}" aria-label="New password for ${esc(d.name)}" autocomplete="off" placeholder="New password"><button class="btn-sm" data-act="reset" data-id="${esc(d.id)}">${d.noLogin?"Create login":"Reset"}</button>${editBtn("devedit",d.id)}${delBtn("remove",d.id,"Remove")}</div></td></tr>`).join("");
   return`<div class="list-toolbar">${createTrigger("developer","Create developer")}</div>
   <div class="scroll"><table><tr><th>Name</th><th>Username / email</th><th>Login</th><th>Assigned projects</th><th>Actions</th></tr>${rows||'<tr><td colspan="5">No developers yet.</td></tr>'}</table></div>
@@ -590,13 +595,13 @@ function editProjPanel(){
   return`<div class="card" data-keep="proj:${p.id}" style="border-color:var(--ac)"><b>Edit project</b><div class="grid" style="margin-top:8px">
     <label>Project Name<input id="ep_name" value="${esc(p.name)}"></label>
     <label>Group<select id="ep_group">${GROUPS.map(g=>`<option ${g===grp(p)?"selected":""}>${g}</option>`).join("")}</select></label>
-    <label>Developer<select id="ep_who"><option value="">Not assigned</option>${p.assignee&&!devs().some(d=>d.id===p.assignee)?`<option value="${esc(p.assignee)}" selected>${esc(nm(p.assignee))}</option>`:""}${devs().map(d=>`<option value="${esc(d.id)}" ${d.id===p.assignee?"selected":""}>${esc(d.name)}</option>`).join("")}</select></label>
+    <label>Main developer<select id="ep_who"><option value="">Not assigned</option>${p.assignee&&!devs().some(d=>d.id===p.assignee)?`<option value="${esc(p.assignee)}" selected>${esc(nm(p.assignee))}</option>`:""}${devs().map(d=>`<option value="${esc(d.id)}" ${d.id===p.assignee?"selected":""}>${esc(d.name)}</option>`).join("")}</select></label>
     <label>Planned Developer (If unassigned)<input id="ep_dev" value="${esc(p.devLabel||"")}"></label>
     <label>Baseline Date<input id="ep_base" type="date" value="${esc(p.baseline||"")}"></label>
     <label>Committed Date${(p.dateLog||[]).length?` (changed ${p.dateLog.length}\u00d7)`:""}<input id="ep_comm" type="date" value="${esc(p.committed||"")}"></label>
     <label>Actual Date<input id="ep_act" type="date" value="${esc(p.actual||"")}"></label>
     <label>Project URL<input id="ep_url" type="url" value="${esc(p.projectUrl||"")}" placeholder="https://"></label>
-  </div><div class="grid" style="margin-top:8px">
+  </div><fieldset class="team"><legend>More developers on this project</legend>${devs().map(d=>`<label><input type="checkbox" id="ep_t_${esc(d.id)}" data-team="${esc(d.id)}" ${(p.team||[]).includes(d.id)&&d.id!==p.assignee?"checked":""}>${esc(d.name)}</label>`).join("")||'<span class="mu">No developers yet.</span>'}</fieldset><div class="grid" style="margin-top:8px">
     <label>Overview / Summary<textarea id="ep_summary" rows="4">${esc(p.summary||"")}</textarea></label>
     <label>Documentation (URL or notes)<textarea id="ep_documentation" rows="4">${esc(p.documentation||"")}</textarea></label>
     <label>Credentials<textarea id="ep_credentials" rows="4" autocomplete="off">${esc(p.credentials||"")}</textarea></label>
@@ -825,7 +830,7 @@ function vBugHome(){
   const mine=act.filter(b=>b.assignee===me.id).sort(bugSort),recent=act.slice().sort((a,b)=>b.updatedTs-a.updatedTs).slice(0,10);
   return`<div class="tiles">${tile(act.length,"Active tickets",`in ${new Set(act.map(b=>b.projectId)).size} of ${projects.length} projects`)}${isAdmin?tile(act.filter(b=>!b.assignee).length,"Not assigned","need a developer"):tile(mine.length,"Assigned to me",mine.filter(b=>b.status==="In progress").length+" in progress")}
     ${tile(urg.length,"Urgent",urg.filter(b=>b.priority==="Emergency").length+" emergency",urg.length?"bad":"")}${tile(act.filter(b=>b.status==="Ready for Testing").length,"Ready to test","waiting for a check")}${tile("+"+bugs.filter(b=>b.createdTs>=wk).length+" / "+closed,"Last 7 days","created / closed")}${tile(avg,"Average age","of active tickets")}</div>
-  <h2 class="bh">Projects</h2><div class="pcards">${ps.map(p=>card(p.id,p.name,p.assignee?"Developer: "+nm(p.assignee):p.taskOnly?grp(p):"No developer assigned",bugs.filter(b=>b.projectId===p.id))).join("")}${card("*","All projects","Every ticket in one list",bugs)}</div>
+  <h2 class="bh">Projects</h2><div class="pcards">${ps.map(p=>card(p.id,p.name,teamOf(p).length?(teamOf(p).length>1?"Developers: ":"Developer: ")+teamNm(p):p.taskOnly?grp(p):"No developer assigned",bugs.filter(b=>b.projectId===p.id))).join("")}${card("*","All projects","Every ticket in one list",bugs)}</div>
   <h2 class="bh">${isAdmin?"Recently updated tickets":"My assigned tickets"}</h2>${bugTable(isAdmin?recent:mine,true,isAdmin?"No active tickets.":"Nothing is assigned to you.")}`;
 }
 function vBugs(){
@@ -922,7 +927,7 @@ function vMyTasks(){
     <label>Due from<input type="date" data-dr="from" value="${esc(dfrom)}"></label>
     <label>Due to<input type="date" data-dr="to" value="${esc(dto)}"></label>
     <button data-act="dfclear">Clear</button>
-    <div class="actions"><button data-act="exp" data-k="csv">Export CSV</button><button data-act="exp" data-k="pdf">PDF</button>${projects.some(p=>p.assignee===me.id)?createTrigger("task","Create task"):""}</div>
+    <div class="actions"><button data-act="exp" data-k="csv">Export CSV</button><button data-act="exp" data-k="pdf">PDF</button>${projects.some(p=>worksOn(p))?createTrigger("task","Create task"):""}</div>
   </div>
   ${exportBar("mine",list)}<div class="scroll"><table class="stack"><tr><th>Project</th><th>Task</th><th>Due</th><th>Priority</th><th>Status</th><th>Note</th><th></th></tr>${rows||`<tr><td colspan="7">${list.length?"No tasks match these filters.":"No tasks yet. Tasks your admin assigns appear here."}</td></tr>`}</table></div>`;
 }
@@ -972,7 +977,7 @@ function createFormContent(){
   }
   if(createDrawerKind==="meetingedit"){
     const m=meetings.find(x=>x.id===eid);if(!m)return"";
-    const po=projects.filter(p=>isAdmin||p.assignee===me.id).sort(byOrder).map(p=>[p.id,p.name]);
+    const po=projects.filter(p=>isAdmin||worksOn(p)).sort(byOrder).map(p=>[p.id,p.name]);
     if(!po.some(x=>x[0]===m.projectId))po.unshift([m.projectId,pname(m.projectId)]);
     return`<div class="card"><div class="grid"><label>Project<select id="me_proj">${opts(po,m.projectId)}</select></label><label>Date<input id="me_date" type="date" value="${esc(m.date)}"></label></div>
       <label>Minutes of Meeting (MOM)<textarea id="me_mom" rows="10">${esc(m.mom)}</textarea></label>
@@ -1001,7 +1006,7 @@ function createFormContent(){
       <div class="row" style="margin-top:12px"><button class="pri" data-act="addtask">Create task</button><button data-act="createclose">Cancel</button></div></div>`;
   }
   if(createDrawerKind==="task"&&!isAdmin){
-    const assigned=projects.filter(p=>p.assignee===me.id).sort(byOrder);
+    const assigned=projects.filter(p=>worksOn(p)).sort(byOrder);
     if(!assigned.length)return`<div class="card"><div class="mu">No projects are assigned to you yet.</div></div>`;
     return`<div class="card"><div class="grid">
       <label>Project<select id="mp">${assigned.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></label><label>Task<input id="mt"></label>
@@ -1015,7 +1020,7 @@ function createFormContent(){
     <div class="row" style="margin-top:12px"><button class="pri" data-act="adddev">Create developer</button><button data-act="createclose">Cancel</button></div>
     <div class="mu" style="margin-top:8px">Leave the password empty to add a developer by name only, with no login. If you add a password, they can sign in and update on their own.</div></div>`;
   if(createDrawerKind==="meeting"){
-    const po=projects.filter(p=>isAdmin||p.assignee===me.id).sort(byOrder).map(p=>[p.id,p.name]);
+    const po=projects.filter(p=>isAdmin||worksOn(p)).sort(byOrder).map(p=>[p.id,p.name]);
     return`<div class="card"><div class="grid"><label>Project<select id="m_proj"><option value="">Select Project…</option>${opts(po)}</select></label><label>Date<input id="m_date" type="date" value="${today()}"></label></div>
       <label>Minutes of Meeting (MOM)<textarea id="m_mom" rows="8" placeholder="Type meeting notes here..."></textarea></label>
       <div class="row" style="margin-top:12px"><button class="pri" data-act="addmeeting">Create meeting</button><button data-act="createclose">Cancel</button></div></div>`;
@@ -1034,7 +1039,7 @@ function createFormContent(){
   }
   if(createDrawerKind==="mineupdate"){
     const p=projects.find(x=>x.id===createDrawerProjectId);
-    if(!p||p.assignee!==me.id)return`<div class="card"><div class="mu">This project is not assigned to you.</div></div>`;
+    if(!p||!worksOn(p))return`<div class="card"><div class="mu">This project is not assigned to you.</div></div>`;
     const current=updates.find(u=>u.projectId===p.id&&u.date===today())||lastUp(p.id)||{};
     const f=(n,lb,ty="text")=>`<label>${lb}<input name="${n}" type="${ty}" ${ty==="number"?'min="0" max="100"':""} value="${esc(current[n]??"")}"></label>`;
     return`<div class="card" data-pid="${p.id}"><div class="mu" style="margin-bottom:8px">${esc(p.name)} · ${today()}</div><div class="grid">
@@ -1056,7 +1061,7 @@ function createDrawer(){
   </aside></div>`;
 }
 const fmtD=s=>{if(!s)return"\u2014";if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return String(s);const[y,m,d]=s.split("-");const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return(+d)+" "+M[+m-1]+" "+y};
-function rOwner(p){if(p.assignee){const n=nm(p.assignee);if(n!=="Removed user")return n}return p.devLabel?p.devLabel+" (not assigned in app)":"Not assigned"}
+function rOwner(p){if(teamOf(p).length){const n=teamNm(p);if(n!=="Removed user")return n}return p.devLabel?p.devLabel+" (not assigned in app)":"Not assigned"}
 function rData(){
   const _P=allP(),_T=allT(),_gid=new Set(_P.filter(p=>grp(p)===pgroup).map(p=>p.id));
   const projects=_P.filter(p=>_gid.has(p.id)),tasks=_T.filter(t=>_gid.has(t.projectId));
@@ -1067,7 +1072,7 @@ function rData(){
   const S={projects:projects.length,released:ps.filter(x=>x.rel).length,done:done.length,pending:pend.length,overdue:od.length,dueToday:dt.length};
   const att=[];
   if(od.length)att.push(`${od.length} pending task(s) are past their due date. Each one is listed in red under its developer. Ask for a new date today.`);
-  const lnd=ps.filter(x=>late(x.p)&&!x.p.assignee).map(x=>x.p.name);
+  const lnd=ps.filter(x=>late(x.p)&&!teamOf(x.p).length).map(x=>x.p.name);
   if(lnd.length)att.push(`${lnd.join(", ")} passed the committed date and has no developer assigned. Assign a developer and confirm a new date.`);
   const rna=ps.filter(x=>x.rel&&!x.p.actual).map(x=>x.p.name);
   if(rna.length)att.push(`Released with no actual release date: ${rna.join(", ")}. Enter the dates.`);
@@ -1225,7 +1230,7 @@ function vWeeklyFriendly(){
     if(o)att.push(["bad",p.name,o+" overdue task"+(o>1?"s":"")]);
     if(p.committed&&p.committed<T)att.push(["bad",p.name,"is past its committed date ("+fd(p.committed)+")"]);
     if(lastAct(p)<since)att.push(["warn",p.name,"has no activity this week"]);
-    if(!p.assignee)att.push(["warn",p.name,"has no developer assigned"]);
+    if(!teamOf(p).length)att.push(["warn",p.name,"has no developer assigned"]);
   });
   const tile=(n,l,c="")=>`<div class="tile ${c}"><div class="tn">${n}</div><div class="tl">${l}</div></div>`;
   const head=`<div class="mu" style="margin-bottom:8px">Last 7 days · ${fd(days[6])} to ${fd(days[0])} · updates automatically</div>
@@ -1239,7 +1244,7 @@ function vWeeklyFriendly(){
     const ev=ups.map(u=>`<div class="ev"><span class="dt">${fd(u.date)}</span><div><b>${esc(u.task||"Update")}</b> <span class="mu">· ${esc(nm(u.userId))}${u.byAdmin?" (entered by admin)":""} · ${esc(u.status)}${u.dev!==""&&u.dev!=null?" · Dev "+esc(u.dev)+"%":""}${u.qa!==""&&u.qa!=null?" · QA "+esc(u.qa)+"%":""}</span>${u.next?`<div>Next: ${esc(u.next)}${u.nextDate?" by "+fd(u.nextDate):""}</div>`:""}${(u.blocker||u.reason||u.remark)?`<div class="mu">${esc([u.blocker&&"Blocker: "+u.blocker,u.reason&&"Reason: "+u.reason,u.remark].filter(Boolean).join(" · "))}</div>`:""}</div></div>`).join("");
     const tk=tl.map(t=>{const dn=t.status==="Done",o=!dn&&t.due&&t.due<T;return`<div class="tk"><span class="ck ${dn?"ok":o?"bad":""}">${dn?"✓":"○"}</span><div><b>${esc(t.title)}</b>${t.priority==="High"?' <span class="fl bad">HIGH</span>':""} <span class="mu">· ${esc(nm(t.assignee))} · ${t.createdByRole==="admin"?"from admin":"added by developer"}${t.due?" · due "+fd(t.due):""}${o?" · overdue":""} · ${esc(t.status)}</span>${dn?"":`<div class="mu">Why pending: ${esc(why(t))}</div>`}<div>${imgs(t)}</div></div></div>`}).join("");
     const why1=reason||(pend.length?(pend.map(why).find(x=>x!=="No reason given")||"No reason given yet"):(hot?"":"No update received this week"));
-    return`<details class="xr" data-x="${p.id}" style="${hot?"":"opacity:.7"}" ${openX.has(p.id)?"open":""}><summary><span class="sn">${esc(p.name)}</span><span class="st">${esc(nm(p.assignee))}</span><span class="st">${hot?"Last activity "+ago(la):"No activity this week"}</span><span class="st">${pend.length} pending${odn?", "+odn+" overdue":""} · ${done.length} done</span>${hot?"":'<span class="fl warn">NOT TOUCHED</span>'}<span>${fl(p)}</span></summary><div class="xb">
+    return`<details class="xr" data-x="${p.id}" style="${hot?"":"opacity:.7"}" ${openX.has(p.id)?"open":""}><summary><span class="sn">${esc(p.name)}</span><span class="st">${esc(teamNm(p))}</span><span class="st">${hot?"Last activity "+ago(la):"No activity this week"}</span><span class="st">${pend.length} pending${odn?", "+odn+" overdue":""} · ${done.length} done</span>${hot?"":'<span class="fl warn">NOT TOUCHED</span>'}<span>${fl(p)}</span></summary><div class="xb">
     ${stOf(p)!=="Released"&&why1?`<div class="why"><b>Why it is pending:</b> ${esc(why1)}</div>`:""}
     <h3>What happened this week</h3>${ev||'<div class="mu">No updates this week.</div>'}
     <h3>Tasks</h3>${tk||'<div class="mu">No tasks.</div>'}</div></details>`}).join("");
@@ -1262,8 +1267,8 @@ function vWeeklyProj(){
     const dr=ups.map(u=>`<tr><td>${esc(u.date)}</td><td>${esc(nm(u.userId))}</td><td>${esc(u.task||"—")}${u.next?`<div class="mu">Next: ${esc(u.next)}${u.nextDate?" ("+esc(u.nextDate)+")":""}</div>`:""}</td><td>${esc(u.status)}</td><td>${u.dev===""||u.dev==null?"—":esc(u.dev)}% / ${u.qa===""||u.qa==null?"—":esc(u.qa)}%</td><td>${esc([u.blocker&&"Blocker: "+u.blocker,u.reason&&"Reason: "+u.reason,u.remark].filter(Boolean).join(" · ")||"—")}</td></tr>`).join("");
     const ar=adm.map(t=>`<tr><td>${esc(t.title)}<div>${imgs(t)}</div></td><td>${esc(nm(t.assignee))}</td><td>${dt(t.due)}${t.status!=="Done"&&t.due&&t.due<T?' <span class="fl bad">OVERDUE</span>':""}</td><td>${esc(t.status)}</td><td>${t.status==="Done"?"—":esc(why(t))}</td></tr>`).join("");
     const or=own.map(t=>`<tr><td>${esc(t.title)}<div>${imgs(t)}</div></td><td>${esc(nm(t.assignee))}</td><td>${dt(t.createdOn)}</td><td>${esc(t.status)}</td><td>${esc(t.note||"—")}</td></tr>`).join("");
-    return`<details class="xr" data-x="${p.id}" style="${touched?"":"opacity:.7"}" ${openX.has(p.id)?"open":""}><summary><span class="sn">${esc(p.name)}</span><span class="st">${esc(nm(p.assignee))}</span><span class="st">${touched?"Last activity "+iso(new Date(la)):"No activity this week"}</span><span class="st">${ups.length} update(s)</span><span class="st">Assigned: ${adm.length}</span><span class="st">Done: ${done.length}</span><span class="st">Pending: ${pend.length}${od.length?" ("+od.length+" overdue)":""}</span><span class="st">Developer added: ${own.length}</span>${touched?"":'<span class="fl warn">NOT TOUCHED</span>'}<span>${fl(p)}</span></summary><div class="xb">
-    <div class="mu">Developer: ${esc(nm(p.assignee))} · Status: ${esc(stOf(p))} · Committed: ${dt(p.committed)}</div>
+    return`<details class="xr" data-x="${p.id}" style="${touched?"":"opacity:.7"}" ${openX.has(p.id)?"open":""}><summary><span class="sn">${esc(p.name)}</span><span class="st">${esc(teamNm(p))}</span><span class="st">${touched?"Last activity "+iso(new Date(la)):"No activity this week"}</span><span class="st">${ups.length} update(s)</span><span class="st">Assigned: ${adm.length}</span><span class="st">Done: ${done.length}</span><span class="st">Pending: ${pend.length}${od.length?" ("+od.length+" overdue)":""}</span><span class="st">Developer added: ${own.length}</span>${touched?"":'<span class="fl warn">NOT TOUCHED</span>'}<span>${fl(p)}</span></summary><div class="xb">
+    <div class="mu">Developer: ${esc(teamNm(p))} · Status: ${esc(stOf(p))} · Committed: ${dt(p.committed)}</div>
     <div style="margin:8px 0">${sum}${stOf(p)!=="Released"?`<div><b>Why pending:</b> ${esc(reason||"No blocker or reason given")}</div>`:""}</div>
     <b>Daily log (what happened)</b>${tbl(["Date","By","Work done","Status","Dev % / QA %","Blocker / reason / remark"],dr,"No daily updates this week.")}
     <b>Assigned by admin</b>${tbl(["Task","Developer","Due","Status","Why pending"],ar,"No admin tasks.")}
@@ -1296,23 +1301,23 @@ function vWeeklyDev(){
   const miss=devs().filter(d=>!updates.some(u=>u.userId===d.id&&u.date===T)).length;
   const head=`<div class="card"><b>Auto summary · ${days[6]} to ${days[0]}</b><div style="margin-top:6px">${allPend.length} admin-assigned task(s) pending (${allOd.length} overdue). ${own7.length} task(s) added by developers this week. ${miss} developer(s) have not sent today’s update.</div><div class="mu">Generated automatically from developers’ daily updates and tasks. Nothing to type here.</div></div>`;
   const prow=projects.slice().sort(byOrder).map(p=>{const w=updates.filter(u=>u.projectId===p.id&&in7(u.date)),l=w[0];
-    return`<tr><td><b>${esc(p.name)}</b></td><td>${esc(nm(p.assignee))}</td><td>${w.length}</td><td>${esc(stOf(p))}</td><td>${fl(p)}</td><td>${dt(p.committed)}</td><td>${[...new Set(w.map(u=>u.reason).filter(Boolean))].map(esc).join("; ")||"—"}</td><td>${l&&l.blocker?esc(l.blocker):"—"}</td></tr>`}).join("");
+    return`<tr><td><b>${esc(p.name)}</b></td><td>${esc(teamNm(p))}</td><td>${w.length}</td><td>${esc(stOf(p))}</td><td>${fl(p)}</td><td>${dt(p.committed)}</td><td>${[...new Set(w.map(u=>u.reason).filter(Boolean))].map(esc).join("; ")||"—"}</td><td>${l&&l.blocker?esc(l.blocker):"—"}</td></tr>`}).join("");
   return head+(cards||'<div class="card">No developers yet.</div>')+`<h2>Project overview</h2>`+tbl(["Project","Developer","Updates","Status","Flag","Committed","Delay reasons","Blocker"],prow,"No projects.");
 }
 function vWeeklyOld(){
   const days=weekDays(),wd=days.filter(d=>{const g=new Date(d+"T00:00:00").getDay();return g>0&&g<6});
-  const ids=[...new Set(projects.map(p=>p.assignee).filter(Boolean))];
+  const ids=[...new Set(projects.flatMap(teamOf))];
   const drows=ids.map(id=>{
-    const mine=projects.filter(p=>p.assignee===id),done=wd.filter(d=>updates.some(u=>u.userId===id&&u.date===d)).length;
+    const mine=projects.filter(p=>teamOf(p).includes(id)),done=wd.filter(d=>updates.some(u=>u.userId===id&&u.date===d)).length;
     return`<tr><td><b>${esc(nm(id))}</b></td><td>${mine.map(p=>esc(p.name)).join(", ")}</td><td>${done} of ${wd.length}</td><td>${mine.filter(p=>flag(p)[0]==="OVERDUE").length}</td><td>${mine.filter(p=>flag(p)[0]==="BLOCKED").length}</td></tr>`}).join("");
   const prow=projects.slice().sort(byOrder).map(p=>{
     const w=updates.filter(u=>u.projectId===p.id&&days.includes(u.date)),l=w[0];
-    return`<tr><td><b>${esc(p.name)}</b></td><td>${esc(nm(p.assignee))}</td><td>${w.length}</td><td>${esc(stOf(p))}</td><td>${fl(p)}</td><td>${dt(p.committed)}</td><td>${l?dt(l.finalDate):"—"}</td><td>${[...new Set(w.map(u=>u.reason).filter(Boolean))].map(esc).join("; ")||"—"}</td><td>${l&&l.blocker?esc(l.blocker):"—"}</td></tr>`}).join("");
+    return`<tr><td><b>${esc(p.name)}</b></td><td>${esc(teamNm(p))}</td><td>${w.length}</td><td>${esc(stOf(p))}</td><td>${fl(p)}</td><td>${dt(p.committed)}</td><td>${l?dt(l.finalDate):"—"}</td><td>${[...new Set(w.map(u=>u.reason).filter(Boolean))].map(esc).join("; ")||"—"}</td><td>${l&&l.blocker?esc(l.blocker):"—"}</td></tr>`}).join("");
   return`<h2>By developer (last 7 days: ${days[6]} to ${days[0]})</h2><div class="scroll"><table><tr><th>Developer</th><th>Projects</th><th>Days updated</th><th>Overdue</th><th>Blocked</th></tr>${drows||'<tr><td colspan="5">No projects assigned yet.</td></tr>'}</table></div>
   <h2>By project</h2><div class="scroll"><table><tr><th>Project</th><th>Developer</th><th>Updates</th><th>Status</th><th>Flag</th><th>Committed</th><th>Dev final date</th><th>Delay reasons</th><th>Blocker</th></tr>${prow}</table></div>`;
 }
 function vMine(){
-  const mine=projects.filter(p=>p.assignee===me.id);
+  const mine=projects.filter(p=>worksOn(p));
   if(!mine.length)return`<div class="card">No projects are assigned to you yet. Ask your admin to assign them.</div>`;
   return mine.map(p=>{
     const t=updates.find(u=>u.projectId===p.id&&u.date===today());
@@ -1378,9 +1383,9 @@ app.addEventListener("click",async e=>{
   else if(a==="adminupd"){
     const pid=$("#ap").value,date=$("#adt").value||today(),p=projects.find(x=>x.id===pid);let uid=$("#ad").value;
     if(!p){alert("Choose a project.");return}
-    if(!uid)uid=p.assignee||"";if(!uid){alert("Choose a developer, or assign one to the project first.");return}
+    if(!uid)uid=teamOf(p)[0]||"";if(!uid){alert("Choose a developer, or assign one to the project first.");return}
     const nv=i=>{const v=$("#"+i).value;return v===""?"":Number(v)},sv=i=>$("#"+i).value.trim();
-    await db.doc("updates/"+pid+"_"+date).set({projectId:pid,userId:uid,date,ts:Date.now(),byAdmin:true,enteredBy:me.id,task:sv("at"),status:$("#as").value,dev:nv("adv"),qa:nv("aq"),blocker:sv("ab"),reason:sv("ar"),next:sv("an"),nextDate:$("#and").value,finalDate:$("#af").value,remark:sv("am")});
+    await db.doc("updates/"+((updates.find(u=>u.projectId===pid&&u.date===date&&u.userId===uid)||{}).id||pid+"_"+date+"_"+uid)).set({projectId:pid,userId:uid,date,ts:Date.now(),byAdmin:true,enteredBy:me.id,task:sv("at"),status:$("#as").value,dev:nv("adv"),qa:nv("aq"),blocker:sv("ab"),reason:sv("ar"),next:sv("an"),nextDate:$("#and").value,finalDate:$("#af").value,remark:sv("am")});
     note="Update saved";createDrawerKind="";createDrawerProjectId=null;render()}
   else if(a==="edit"){editId=id;render();window.scrollTo(0,0)}
   else if(a==="editcancel"){editId=null;render()}
@@ -1503,6 +1508,12 @@ app.addEventListener("click",async e=>{
     const more={},g=$("#ep_group"),w=$("#ep_who"),cm=$("#ep_comm"),ac=$("#ep_act");
     if(!g.selectedOptions[0].defaultSelected)more.group=g.value;
     if(w.value!==(([...w.options].find(o=>o.defaultSelected)||{}).value||""))more.assignee=w.value||null;
+    const tk=[...document.querySelectorAll("[data-team]")];
+    if("assignee" in more||tk.some(x=>x.checked!==x.defaultChecked)){
+      const main="assignee" in more?more.assignee:p.assignee||null,gone=(p.team||[]).filter(u=>!tk.some(x=>x.dataset.team===u));
+      const t=[...tk.filter(x=>x.checked).map(x=>x.dataset.team),...gone].filter(u=>u!==main);
+      if(main)more.team=t;else{more.assignee=t[0]||null;more.team=t.slice(1)}   // with no main developer chosen, the first one ticked becomes it
+    }
     if(cm.value!==cm.defaultValue){more.committed=cm.value;more.dateLog=[...(p.dateLog||[]),{on:today(),from:p.committed||"",to:cm.value}]}
     if(ac.value!==ac.defaultValue)more.actual=ac.value;
     const removed=new Set([...document.querySelectorAll("[data-remove-file]:checked")].map(x=>Number(x.dataset.removeFile)));
@@ -1524,7 +1535,7 @@ app.addEventListener("click",async e=>{
   else if(a==="save"){
     const card=b.closest(".card"),d={projectId:id,userId:me.id,date:today(),ts:Date.now()};
     card.querySelectorAll("[name]").forEach(i=>d[i.name]=(i.type==="number"&&i.value!=="")?Number(i.value):i.value);
-    await db.doc("updates/"+id+"_"+today()).set(d);
+    await db.doc("updates/"+((updates.find(u=>u.projectId===id&&u.date===today()&&u.userId===me.id)||{}).id||id+"_"+today()+"_"+me.id)).set(d);
     if(createDrawerKind==="mineupdate"){createDrawerKind="";createDrawerProjectId=null;note="Update saved";render()}
       }
   if(note)toast(note);
